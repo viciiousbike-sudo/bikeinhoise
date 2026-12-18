@@ -1269,6 +1269,28 @@
     .shake-anim {
       animation: shakeBox 0.4s ease-in-out;
     }
+
+    /* Botao flutuante da musica de fundo (aparece apos o primeiro clique) */
+    #btn-musica {
+      position: fixed;
+      right: 14px;
+      bottom: 14px;
+      z-index: 9000;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      border: 2px solid #4ade80;
+      background: rgba(5, 10, 7, 0.88);
+      color: #4ade80;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.6), 0 0 12px rgba(74, 222, 128, 0.35);
+      -webkit-tap-highlight-color: transparent;
+    }
+    #btn-musica.visivel { display: flex; }
+    #btn-musica:active { transform: scale(0.94); }
   </style>
 </head>
 <body class="env-1">
@@ -3529,6 +3551,90 @@
         }, 500);
       });
     };
+  </script>
+
+  <!-- MUSICA DE FUNDO: "Oficina na Bagagem" — toca em loop, volume subindo
+       gradualmente ate o maximo em 2 segundos, somente apos o primeiro
+       clique/toque do usuario (sem autoplay). -->
+  <audio id="musica-fundo" src="assets/musica-bikeinhouse.mp3" loop preload="none"></audio>
+  <button id="btn-musica" type="button" aria-label="Pausar música" aria-pressed="false" title="Pausar música">
+    <svg id="icone-pausar" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <rect x="5" y="4" width="5" height="16" rx="1"/>
+      <rect x="14" y="4" width="5" height="16" rx="1"/>
+    </svg>
+    <svg id="icone-tocar" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="display:none;">
+      <polygon points="6 3 20 12 6 21 6 3"/>
+    </svg>
+  </button>
+  <script>
+    (function () {
+      var audio = document.getElementById('musica-fundo');
+      var btn = document.getElementById('btn-musica');
+      var iconePausar = document.getElementById('icone-pausar');
+      var iconeTocar = document.getElementById('icone-tocar');
+      var VOLUME_ALVO = 1.0;
+      var iniciou = false;
+
+      function atualizarBotao() {
+        var tocando = !audio.paused;
+        iconePausar.style.display = tocando ? '' : 'none';
+        iconeTocar.style.display = tocando ? 'none' : '';
+        btn.setAttribute('aria-label', tocando ? 'Pausar música' : 'Retomar música');
+        btn.setAttribute('title', tocando ? 'Pausar música' : 'Retomar música');
+        btn.setAttribute('aria-pressed', tocando ? 'false' : 'true');
+      }
+
+      function subirVolume() {
+        var passo = setInterval(function () {
+          if (audio.paused || audio.volume >= VOLUME_ALVO) {
+            audio.volume = VOLUME_ALVO;
+            clearInterval(passo);
+            return;
+          }
+          audio.volume = Math.min(VOLUME_ALVO, audio.volume + 0.05);
+        }, 100);
+      }
+
+      function iniciarMusica() {
+        if (iniciou) return;
+        audio.volume = 0;
+        var promessa = audio.play();
+        if (promessa && promessa.then) {
+          promessa.then(function () {
+            iniciou = true;
+            btn.classList.add('visivel');
+            atualizarBotao();
+            subirVolume();
+            removerOuvintes();
+          }).catch(function () {
+            /* navegador ainda nao permitiu: tenta de novo no proximo clique */
+          });
+        }
+      }
+
+      function removerOuvintes() {
+        document.removeEventListener('pointerdown', iniciarMusica);
+        document.removeEventListener('click', iniciarMusica);
+        document.removeEventListener('keydown', iniciarMusica);
+      }
+
+      document.addEventListener('pointerdown', iniciarMusica);
+      document.addEventListener('click', iniciarMusica);
+      document.addEventListener('keydown', iniciarMusica);
+
+      btn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        if (audio.paused) {
+          audio.volume = VOLUME_ALVO;
+          audio.play();
+        } else {
+          audio.pause();
+        }
+        atualizarBotao();
+      });
+      audio.addEventListener('play', atualizarBotao);
+      audio.addEventListener('pause', atualizarBotao);
+    })();
   </script>
 </body>
 </html>
