@@ -2382,7 +2382,14 @@
       return true;
     }
 
-    function switchEnvironment(stepNumber, playBell = true) {
+    function scrollPageToTop() {
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      requestAnimationFrame(() => {
+        window.scrollTo({ top: 0, left: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
+      });
+    }
+
+    function switchEnvironment(stepNumber, playBell = true, scrollToTop = false) {
       if (stepNumber > appState.unlockedStep) {
         if (playBell) soundEngine.ringBikeBell(false);
         const currentPanel = document.querySelector('.stage-panel:not(.hidden)');
@@ -2424,6 +2431,7 @@
       if (stepNumber === 5) {
         document.getElementById('whatsapp-preview').textContent = buildWhatsAppMessage();
       }
+      if (scrollToTop) scrollPageToTop();
     }
 
     function syncOrderData() {
@@ -2569,6 +2577,7 @@
 
         document.getElementById('splash-screen').classList.add('hidden');
         document.getElementById('rules-screen').classList.remove('hidden');
+        scrollPageToTop();
 
       });
 
@@ -2583,7 +2592,7 @@
         appState.rulesAccepted = true;
         document.getElementById('rules-screen').classList.add('hidden');
         document.getElementById('workshop-screen').classList.remove('hidden');
-        switchEnvironment(1, true);
+        switchEnvironment(1, true, true);
         showToast('✅ Condições aceitas! Preencha 01 Cadastro para liberar as etapas.', 'success');
       });
 
@@ -2597,7 +2606,9 @@
       document.querySelectorAll('.nav-box-btn').forEach((btn) => {
         btn.addEventListener('click', () => {
           const targetStep = Number(btn.getAttribute('data-step'));
-          switchEnvironment(targetStep, true);
+          const currentPanel = document.querySelector('.stage-panel:not(.hidden)');
+          const currentStep = currentPanel ? Number(currentPanel.id.replace('panel-', '')) : 0;
+          switchEnvironment(targetStep, true, targetStep > currentStep);
         });
       });
 
@@ -2613,7 +2624,7 @@
             }
             unlockThrough(targetStep);
           }
-          switchEnvironment(targetStep, true);
+          switchEnvironment(targetStep, true, targetStep > currentStep);
         });
       });
 
@@ -2638,7 +2649,7 @@
 
         unlockThrough(2);
         showToast('✅ Dados salvos! Avançando para 02 Local e Hora...', 'success');
-        switchEnvironment(2, true);
+        switchEnvironment(2, true, true);
       });
 
       document.querySelectorAll('.preset-time-btn').forEach((btn) => {
