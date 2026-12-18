@@ -1,4 +1,4 @@
-const CACHE_NAME = 'bikeinhouse-v7-musica-campainha';
+const CACHE_NAME = 'bikeinhouse-v8-rolagem-topo';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
