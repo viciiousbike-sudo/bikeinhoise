@@ -775,24 +775,21 @@
       }
     }
 
+    /* Cards horizontais 1600x1000 (8:5): destaque usa a largura toda,
+       sem cortar texto e legível no celular. */
     .featured-photo-box {
       position: relative;
-      height: 235px;
+      width: 100%;
+      aspect-ratio: 8 / 5;
+      height: auto;
       overflow: hidden;
       background: #090c0a;
       border-bottom: 1px solid rgba(255, 255, 255, 0.12);
     }
 
-    @media (min-width: 640px) {
-      .featured-photo-box {
-        height: 285px;
-      }
-    }
-
     @media (min-width: 900px) {
       .featured-photo-box {
-        height: auto;
-        min-height: 268px;
+        align-self: center;
         border-bottom: none;
         border-right: 1px solid rgba(255, 255, 255, 0.12);
       }
@@ -804,6 +801,98 @@
       object-fit: contain;
       background: #000000;
       display: block;
+    }
+
+    /* Imagem em destaque GRANDE: no celular ocupa a largura toda da tela,
+       de ponta a ponta, sem ficar pequena encolhida no meio. */
+    @media (max-width: 639px) {
+      .showcase-grid {
+        margin-left: -14px;
+        margin-right: -14px;
+        border-radius: 0;
+        border-left: none;
+        border-right: none;
+      }
+      .featured-photo-box {
+        width: 100vw;
+        max-width: 100vw;
+      }
+    }
+    .featured-photo-box img { cursor: zoom-in; }
+    .zoom-hint-badge {
+      position: absolute;
+      right: 10px;
+      bottom: 10px;
+      z-index: 3;
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(74, 222, 128, 0.65);
+      background: rgba(5, 10, 7, 0.82);
+      color: #ffffff;
+      font-size: 0.8rem;
+      font-weight: 800;
+      cursor: zoom-in;
+    }
+    /* Zoom da imagem: overlay em tela cheia com pinca (dois dedos),
+       arrastar para mover e toque duplo para ampliar/reduzir. */
+    #image-zoom-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 10000;
+      background: rgba(0, 0, 0, 0.96);
+      display: none;
+      overflow: hidden;
+      touch-action: none;
+      overscroll-behavior: contain;
+    }
+    #image-zoom-overlay.open { display: block; }
+    #image-zoom-img {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 100vw;
+      max-width: 100vw;
+      max-height: 100dvh;
+      object-fit: contain;
+      transform-origin: center center;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-user-drag: none;
+      touch-action: none;
+    }
+    #image-zoom-close {
+      position: absolute;
+      top: calc(14px + env(safe-area-inset-top));
+      right: 14px;
+      z-index: 2;
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      border: 1px solid rgba(74, 222, 128, 0.7);
+      background: rgba(5, 10, 7, 0.85);
+      color: #ffffff;
+      font-size: 1.5rem;
+      font-weight: 900;
+      line-height: 1;
+      cursor: pointer;
+    }
+    #image-zoom-tip {
+      position: absolute;
+      left: 50%;
+      bottom: calc(16px + env(safe-area-inset-bottom));
+      transform: translateX(-50%);
+      z-index: 2;
+      width: max-content;
+      max-width: 92vw;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(5, 10, 7, 0.82);
+      border: 1px solid rgba(74, 222, 128, 0.45);
+      color: #ffffff;
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-align: center;
+      pointer-events: none;
     }
 
     .showcase-body {
@@ -841,7 +930,9 @@
     .bike-thumb-btn {
       position: relative;
       padding: 0;
-      height: 76px;
+      width: 100%;
+      aspect-ratio: 8 / 5;
+      height: auto;
       border-radius: 9px;
       overflow: hidden;
       border: 1.5px solid rgba(255, 255, 255, 0.18);
@@ -849,12 +940,6 @@
       cursor: pointer;
       box-shadow: 0 4px 10px rgba(0, 0, 0, 0.6);
       transition: border-color 0.2s ease, transform 0.2s ease;
-    }
-
-    @media (min-width: 640px) {
-      .bike-thumb-btn {
-        height: 90px;
-      }
     }
 
     .bike-thumb-btn:hover {
@@ -1543,6 +1628,7 @@
                alt="BikeIn'House — O mecânico vai até você. Bem vindo, faça seu cadastro abaixo."
                onerror="this.onerror=null; this.src=FALLBACK_BIKE_SVG;"
                class="bike-photo-live" />
+          <button type="button" id="zoom-hint-badge" class="zoom-hint-badge" aria-label="Ampliar imagem">🔍 Toque para ampliar</button>
         </div>
 
         <div class="showcase-body">
@@ -1593,7 +1679,7 @@
             </button>
             <button type="button" data-card="6" data-bike-photo="assets/cards/card-6.webp" class="bike-thumb-btn locked" aria-label="Card 6 de 6 (bloqueado — conclua a etapa anterior para liberar)" aria-disabled="true">
               <img src="assets/cards/card-6.webp"
-                   alt="Marcas de bicicletas atendidas pela BikeIn'House."
+                   alt="20 marcas de bicicletas mais populares no Brasil atendidas pela BikeIn'House."
                    loading="lazy"
                    onerror="this.onerror=null; this.src=FALLBACK_BIKE_SVG;"
                    class="bike-photo-live" />
@@ -1881,6 +1967,13 @@
 
     </div>
   <footer class="container" style="padding:0 20px 28px;text-align:center;color:#94a3b8;font-size:13px;line-height:1.6"><p>BikeIn'House (bikeinhoise, também Bike In House / bikeinhouse) — oficina de bicicletas a domicílio em Porto Alegre: revisão completa, manutenção, conserto de bike e montagem de bicicleta nova em casa, incluindo e-bike.</p></footer></main>
+
+  <!-- ZOOM DA IMAGEM EM DESTAQUE (pinca com dois dedos) -->
+  <div id="image-zoom-overlay" role="dialog" aria-modal="true" aria-label="Imagem ampliada" aria-hidden="true">
+    <img id="image-zoom-img" alt="Imagem ampliada" draggable="false" />
+    <button type="button" id="image-zoom-close" aria-label="Fechar imagem ampliada">✕</button>
+    <div id="image-zoom-tip">Afaste dois dedos para ampliar • aproxime para reduzir • arraste para mover</div>
+  </div>
 
   <script>
     /* =========================================================================
@@ -3278,6 +3371,136 @@
           }
         });
       });
+
+      /* ===== Zoom da imagem em destaque: pinca com dois dedos =====
+         Afastar os dedos amplia, aproximar reduz (como foto no celular).
+         Arrastar move quando ampliada; toque duplo alterna ampliar/reduzir.
+         Card bloqueado (cadeado) nao abre zoom. */
+      (function setupImageZoom() {
+        const overlay = document.getElementById('image-zoom-overlay');
+        const zoomImg = document.getElementById('image-zoom-img');
+        const closeBtn = document.getElementById('image-zoom-close');
+        const featured = document.getElementById('env-featured-photo');
+        const hint = document.getElementById('zoom-hint-badge');
+        if (!overlay || !zoomImg || !featured) return;
+
+        let scale = 1, tx = 0, ty = 0;
+        const pointers = new Map();
+        let pinchStartDist = 0, pinchStartScale = 1;
+        let panStartX = 0, panStartY = 0, panStartTx = 0, panStartTy = 0;
+        let lastTapAt = 0, moved = false;
+
+        function clampPan() {
+          const maxX = Math.max(0, (zoomImg.clientWidth * scale - window.innerWidth) / 2);
+          const maxY = Math.max(0, (zoomImg.clientHeight * scale - window.innerHeight) / 2);
+          tx = Math.min(maxX, Math.max(-maxX, tx));
+          ty = Math.min(maxY, Math.max(-maxY, ty));
+          if (scale <= 1) { tx = 0; ty = 0; }
+        }
+        function applyTransform() {
+          clampPan();
+          zoomImg.style.transform = `translate(-50%, -50%) translate(${tx}px, ${ty}px) scale(${scale})`;
+        }
+        function resetZoom() { scale = 1; tx = 0; ty = 0; applyTransform(); }
+
+        function currentCardNumber() {
+          const m = (featured.getAttribute('src') || '').match(/card-(\d+)\.webp/);
+          return m ? Number(m[1]) : 1;
+        }
+        function openZoom() {
+          if (currentCardNumber() > appState.unlockedCard) {
+            soundEngine.ringBikeBell(false);
+            showToast('🔒 Conclua a etapa atual para liberar esta imagem.', 'error');
+            return;
+          }
+          zoomImg.src = featured.src;
+          zoomImg.alt = featured.alt || 'Imagem ampliada';
+          overlay.classList.add('open');
+          overlay.setAttribute('aria-hidden', 'false');
+          document.body.style.overflow = 'hidden';
+          resetZoom();
+        }
+        function closeZoom() {
+          overlay.classList.remove('open');
+          overlay.setAttribute('aria-hidden', 'true');
+          document.body.style.overflow = '';
+          pointers.clear();
+          resetZoom();
+        }
+
+        featured.addEventListener('click', openZoom);
+        if (hint) hint.addEventListener('click', (e) => { e.stopPropagation(); openZoom(); });
+        closeBtn.addEventListener('click', (e) => { e.stopPropagation(); closeZoom(); });
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape' && overlay.classList.contains('open')) closeZoom();
+        });
+
+        overlay.addEventListener('pointerdown', (e) => {
+          if (e.target === closeBtn) return;
+          overlay.setPointerCapture(e.pointerId);
+          pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+          moved = false;
+          if (pointers.size === 2) {
+            const pts = [...pointers.values()];
+            pinchStartDist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+            pinchStartScale = scale;
+          } else if (pointers.size === 1) {
+            panStartX = e.clientX; panStartY = e.clientY;
+            panStartTx = tx; panStartTy = ty;
+          }
+        });
+
+        overlay.addEventListener('pointermove', (e) => {
+          if (!pointers.has(e.pointerId)) return;
+          pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+          if (pointers.size === 2 && pinchStartDist > 0) {
+            const pts = [...pointers.values()];
+            const dist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+            scale = Math.min(4, Math.max(1, pinchStartScale * (dist / pinchStartDist)));
+            moved = true;
+            applyTransform();
+          } else if (pointers.size === 1 && scale > 1) {
+            const dx = e.clientX - panStartX, dy = e.clientY - panStartY;
+            if (Math.abs(dx) + Math.abs(dy) > 6) moved = true;
+            tx = panStartTx + dx; ty = panStartTy + dy;
+            applyTransform();
+          }
+        });
+
+        function endPointer(e) {
+          const wasPinching = pointers.size === 2;
+          pointers.delete(e.pointerId);
+          if (pointers.size === 1) {
+            const pt = [...pointers.values()][0];
+            panStartX = pt.x; panStartY = pt.y; panStartTx = tx; panStartTy = ty;
+          }
+          if (wasPinching) { pinchStartDist = 0; return; }
+          if (e.type === 'pointerup' && !moved && e.target !== closeBtn) {
+            const now = Date.now();
+            if (now - lastTapAt < 320) {
+              // toque duplo: alterna ampliar / reduzir
+              if (scale > 1) { resetZoom(); }
+              else { scale = 2.5; applyTransform(); }
+              lastTapAt = 0;
+            } else {
+              lastTapAt = now;
+              // toque simples fora da imagem ampliada fecha facil
+              if (scale <= 1 && e.target === overlay) {
+                setTimeout(() => { if (Date.now() - lastTapAt >= 320) closeZoom(); }, 330);
+              }
+            }
+          }
+        }
+        overlay.addEventListener('pointerup', endPointer);
+        overlay.addEventListener('pointercancel', endPointer);
+
+        // roda do mouse (desktop): Ctrl+roda ou roda amplia/reduz
+        overlay.addEventListener('wheel', (e) => {
+          e.preventDefault();
+          scale = Math.min(4, Math.max(1, scale * (e.deltaY < 0 ? 1.12 : 0.89)));
+          applyTransform();
+        }, { passive: false });
+      })();
 
       document.getElementById('btn-send-whatsapp').addEventListener('click', () => {
         if (!appState.personalSaved) {
