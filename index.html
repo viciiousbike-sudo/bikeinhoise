@@ -349,7 +349,8 @@
 
     .splash-bikes-strip {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: minmax(0, 340px);
+      justify-content: center;
       gap: 10px;
       margin-bottom: 20px;
       padding: 6px;
@@ -361,7 +362,7 @@
 
     .splash-bike-slot {
       position: relative;
-      height: 112px;
+      height: min(58vh, 425px);
       border-radius: 10px;
       overflow: hidden;
       background: #0d120f;
@@ -370,14 +371,15 @@
 
     @media (min-width: 640px) {
       .splash-bike-slot {
-        height: 142px;
+        height: min(58vh, 425px);
       }
     }
 
     .splash-bike-slot img {
       width: 100%;
       height: 100%;
-      object-fit: cover;
+      object-fit: contain;
+      background: #000000;
       display: block;
     }
 
@@ -601,7 +603,7 @@
 
     #nav-grid {
       display: grid;
-      grid-template-columns: repeat(6, minmax(0, 1fr));
+      grid-template-columns: repeat(5, minmax(0, 1fr));
       gap: 6px;
       padding: 4px 0 12px 0;
     }
@@ -799,7 +801,8 @@
     .featured-photo-box img {
       width: 100%;
       height: 100%;
-      object-fit: cover;
+      object-fit: contain;
+      background: #000000;
       display: block;
     }
 
@@ -836,6 +839,7 @@
     }
 
     .bike-thumb-btn {
+      position: relative;
       padding: 0;
       height: 76px;
       border-radius: 9px;
@@ -861,8 +865,33 @@
     .bike-thumb-btn img {
       width: 100%;
       height: 100%;
-      object-fit: cover;
+      object-fit: contain;
+      background: #000000;
       display: block;
+    }
+
+    .bike-thumb-btn.locked {
+      cursor: not-allowed;
+    }
+
+    .bike-thumb-btn.locked:hover {
+      border-color: rgba(255, 255, 255, 0.18);
+      transform: none;
+    }
+
+    .bike-thumb-btn.locked img {
+      filter: grayscale(1) brightness(0.4) blur(1px);
+    }
+
+    .bike-thumb-btn.locked::after {
+      content: "🔒";
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.35rem;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9);
     }
 
     .progress-box {
@@ -1091,39 +1120,8 @@
       margin-bottom: 24px;
     }
 
-    .pix-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 20px;
-      margin-bottom: 24px;
-      align-items: center;
-    }
 
-    @media (min-width: 900px) {
-      .pix-grid {
-        grid-template-columns: 7fr 5fr;
-      }
-    }
 
-    .pix-warning-box {
-      padding: 15px;
-      border-radius: var(--radius-md);
-      background: linear-gradient(180deg, rgba(21, 128, 61, 0.22), rgba(10, 24, 15, 0.36));
-      border: 1.5px solid rgba(74, 222, 128, 0.45);
-      color: #dcfce7;
-      font-size: 0.875rem;
-    }
-
-    .qr-box {
-      width: 158px;
-      height: 158px;
-      border-radius: 14px;
-      background: #ffffff;
-      padding: 12px;
-      margin: 0 auto 14px auto;
-      border: 3px solid #4ade80;
-      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.72), 0 0 16px rgba(74, 222, 128, 0.25);
-    }
 
     .whatsapp-preview-pre {
       white-space: pre-wrap;
@@ -1193,8 +1191,8 @@
   <!-- FUNDO FOTOGRÁFICO REALISTA (E-BIKES & DOWNHILL) -->
   <div id="realistic-backdrop">
     <img id="realistic-bg-img"
-      src="https://images.unsplash.com/photo-1544191696-102dbdaeeaa0?auto=format&fit=crop&w=1600&q=85"
-      alt="Bicicleta Elétrica e Downhill em Trilha"
+      src="assets/cards/card-1.webp"
+      alt="BikeIn'House — O mecânico vai até você. Bem vindo, faça seu cadastro abaixo."
       onerror="this.onerror=null; this.src=FALLBACK_BIKE_SVG;" />
     <div id="realistic-bg-shade"></div>
   </div>
@@ -1214,22 +1212,10 @@
 
       <div class="splash-bikes-strip">
         <div class="splash-bike-slot">
-          <img src="https://images.unsplash.com/photo-1544191696-102dbdaeeaa0?auto=format&fit=crop&w=800&q=85"
-               alt="Bicicleta na Trilha"
+          <img src="assets/cards/card-1.webp"
+               alt="BikeIn'House — O mecânico vai até você. Bem vindo, faça seu cadastro abaixo."
                onerror="this.onerror=null; this.src=FALLBACK_BIKE_SVG;"
                class="bike-photo-live" />
-        </div>
-        <div class="splash-bike-slot">
-          <img src="https://images.unsplash.com/photo-1618762044398-ec1e7e048bbd?auto=format&fit=crop&w=800&q=85"
-               alt="Bicicleta Elétrica E-Bike"
-               onerror="this.onerror=null; this.src=FALLBACK_BIKE_SVG;"
-               class="bike-photo-live" style="animation-delay: -3s;" />
-        </div>
-        <div class="splash-bike-slot">
-          <img src="https://images.unsplash.com/photo-1505705694340-019e1e335916?auto=format&fit=crop&w=800&q=85"
-               alt="Bicicleta Mountain Bike"
-               onerror="this.onerror=null; this.src=FALLBACK_BIKE_SVG;"
-               class="bike-photo-live" style="animation-delay: -6s;" />
         </div>
       </div>
 
@@ -1537,33 +1523,19 @@
             </span>
           </button>
 
+
           <button type="button" data-step="5" class="nav-box-btn locked">
             <div class="nav-btn-meta">
               <span class="neon-text">05</span>
               <span id="badge-step-5" class="led-indicator">🔒</span>
             </div>
             <svg viewBox="0 0 64 64" class="nav-btn-icon neon-text" fill="none" stroke="currentColor" stroke-width="2.5">
-              <path d="M32 10L52 30 32 50 12 30 32 10z" stroke-linejoin="round"/>
-              <path d="M22 24l10 10 10-10M22 36l10-10 10 10" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-            <span class="nav-btn-label">
-              <span class="label-mobile">05 Custos de Deslocamento</span>
-              <span class="label-desktop">05 Custos de Deslocamento</span>
-            </span>
-          </button>
-
-          <button type="button" data-step="6" class="nav-box-btn locked">
-            <div class="nav-btn-meta">
-              <span class="neon-text">06</span>
-              <span id="badge-step-6" class="led-indicator">🔒</span>
-            </div>
-            <svg viewBox="0 0 64 64" class="nav-btn-icon neon-text" fill="none" stroke="currentColor" stroke-width="2.5">
               <path d="M32 10c-12.15 0-22 9.4-22 21 0 4.3 1.35 8.3 3.68 11.64L10 54l11.88-3.42A22.6 22.6 0 0032 52c12.15 0 22-9.4 22-21s-9.85-21-22-21z" stroke-linejoin="round"/>
               <path d="M24 32h16M33 25l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
             <span class="nav-btn-label">
-              <span class="label-mobile">06 WhatsApp</span>
-              <span class="label-desktop">06 WhatsApp</span>
+              <span class="label-mobile">05 WhatsApp</span>
+              <span class="label-desktop">05 WhatsApp</span>
             </span>
           </button>
         </nav>
@@ -1576,8 +1548,8 @@
       <div class="carbon-panel showcase-grid">
         <div class="featured-photo-box">
           <img id="env-featured-photo"
-               src="https://images.unsplash.com/photo-1544191696-102dbdaeeaa0?auto=format&fit=crop&w=1200&q=85"
-               alt="Downhill e E-Bike em Destaque"
+               src="assets/cards/card-1.webp"
+               alt="BikeIn'House — O mecânico vai até você. Bem vindo, faça seu cadastro abaixo."
                onerror="this.onerror=null; this.src=FALLBACK_BIKE_SVG;"
                class="bike-photo-live" />
         </div>
@@ -1588,46 +1560,52 @@
               Bem vindo a <span style="color:#ffffff;">BikeIn'</span><span class="neon-text">House</span>, aguardamos a sua confirmação.
             </h2>
             <p id="reception-hint" style="margin:0; font-size:0.875rem; color:#e2e8f0;">
-              Etapa 01 obrigatória: preencha e salve seus dados pessoais e o modelo da sua bicicleta ou e-bike para liberar os demais botões.
+              Etapa 01 obrigatória: preencha e salve seus dados pessoais e o modelo da sua bicicleta ou e-bike. Cada etapa concluída libera a próxima imagem e o próximo passo.
             </p>
           </div>
 
           <div class="bike-thumbs-grid">
-            <button type="button" data-bike-photo="https://images.unsplash.com/photo-1544191696-102dbdaeeaa0?auto=format&fit=crop&w=1400&q=85" class="bike-thumb-btn" aria-label="Foto Downhill 1">
-              <img src="https://images.unsplash.com/photo-1544191696-102dbdaeeaa0?auto=format&fit=crop&w=600&q=80"
-                   alt="Downhill Trilha"
+            <button type="button" data-card="1" data-bike-photo="assets/cards/card-1.webp" class="bike-thumb-btn" aria-label="Card 1 de 6">
+              <img src="assets/cards/card-1.webp"
+                   alt="BikeIn'House — O mecânico vai até você. Bem vindo, faça seu cadastro abaixo."
+                   loading="lazy"
                    onerror="this.onerror=null; this.src=FALLBACK_BIKE_SVG;"
                    class="bike-photo-live" />
             </button>
-            <button type="button" data-bike-photo="https://images.unsplash.com/photo-1571068316344-75bc76f77890?auto=format&fit=crop&w=1400&q=85" class="bike-thumb-btn" aria-label="Foto E-Bike 1">
-              <img src="https://images.unsplash.com/photo-1571068316344-75bc76f77890?auto=format&fit=crop&w=600&q=80"
-                   alt="E-Bike Elétrica"
+            <button type="button" data-card="2" data-bike-photo="assets/cards/card-2.webp" class="bike-thumb-btn locked" aria-label="Card 2 de 6 (bloqueado — conclua a etapa anterior para liberar)" aria-disabled="true">
+              <img src="assets/cards/card-2.webp"
+                   alt="BikeIn'House — Revisão completa. Role para baixo, escolha o horário e preencha os requisitos."
+                   loading="lazy"
                    onerror="this.onerror=null; this.src=FALLBACK_BIKE_SVG;"
-                   class="bike-photo-live" style="animation-delay: -1.5s;" />
+                   class="bike-photo-live" />
             </button>
-            <button type="button" data-bike-photo="https://images.unsplash.com/photo-1505705694340-019e1e335916?auto=format&fit=crop&w=1400&q=85" class="bike-thumb-btn" aria-label="Foto MTB Full Suspension">
-              <img src="https://images.unsplash.com/photo-1505705694340-019e1e335916?auto=format&fit=crop&w=600&q=80"
-                   alt="MTB Suspensão Total"
+            <button type="button" data-card="3" data-bike-photo="assets/cards/card-3.webp" class="bike-thumb-btn locked" aria-label="Card 3 de 6 (bloqueado — conclua a etapa anterior para liberar)" aria-disabled="true">
+              <img src="assets/cards/card-3.webp"
+                   alt="BikeIn'House — Montamos sua bike nova. Selecione abaixo os serviços desejados."
+                   loading="lazy"
                    onerror="this.onerror=null; this.src=FALLBACK_BIKE_SVG;"
-                   class="bike-photo-live" style="animation-delay: -3s;" />
+                   class="bike-photo-live" />
             </button>
-            <button type="button" data-bike-photo="https://images.unsplash.com/photo-1532298229144-0ec0c57515c7?auto=format&fit=crop&w=1400&q=85" class="bike-thumb-btn" aria-label="Foto E-Bike Adventure">
-              <img src="https://images.unsplash.com/photo-1532298229144-0ec0c57515c7?auto=format&fit=crop&w=600&q=80"
-                   alt="E-Bike Aventura"
+            <button type="button" data-card="4" data-bike-photo="assets/cards/card-4.webp" class="bike-thumb-btn locked" aria-label="Card 4 de 6 (bloqueado — conclua a etapa anterior para liberar)" aria-disabled="true">
+              <img src="assets/cards/card-4.webp"
+                   alt="BikeIn'House — E-bike também é com a gente. Confira sua lista de solicitações."
+                   loading="lazy"
                    onerror="this.onerror=null; this.src=FALLBACK_BIKE_SVG;"
-                   class="bike-photo-live" style="animation-delay: -4.5s;" />
+                   class="bike-photo-live" />
             </button>
-            <button type="button" data-bike-photo="https://images.unsplash.com/photo-1511994298241-608e28f14fde?auto=format&fit=crop&w=1400&q=85" class="bike-thumb-btn" aria-label="Foto Bike Off-Road">
-              <img src="https://images.unsplash.com/photo-1511994298241-608e28f14fde?auto=format&fit=crop&w=600&q=80"
-                   alt="Bike Off-Road"
+            <button type="button" data-card="5" data-bike-photo="assets/cards/card-5.webp" class="bike-thumb-btn locked" aria-label="Card 5 de 6 (bloqueado — conclua a etapa anterior para liberar)" aria-disabled="true">
+              <img src="assets/cards/card-5.webp"
+                   alt="BikeIn'House — Sua MTB pronta pra trilha. Finalize pelo WhatsApp, clique no botão."
+                   loading="lazy"
                    onerror="this.onerror=null; this.src=FALLBACK_BIKE_SVG;"
-                   class="bike-photo-live" style="animation-delay: -6s;" />
+                   class="bike-photo-live" />
             </button>
-            <button type="button" data-bike-photo="https://images.unsplash.com/photo-1559348349-86f1f65817fe?auto=format&fit=crop&w=1400&q=85" class="bike-thumb-btn" aria-label="Foto Enduro MTB">
-              <img src="https://images.unsplash.com/photo-1559348349-86f1f65817fe?auto=format&fit=crop&w=600&q=80"
-                   alt="Enduro MTB"
+            <button type="button" data-card="6" data-bike-photo="assets/cards/card-6.webp" class="bike-thumb-btn locked" aria-label="Card 6 de 6 (bloqueado — conclua a etapa anterior para liberar)" aria-disabled="true">
+              <img src="assets/cards/card-6.webp"
+                   alt="Marcas de bicicletas atendidas pela BikeIn'House."
+                   loading="lazy"
                    onerror="this.onerror=null; this.src=FALLBACK_BIKE_SVG;"
-                   class="bike-photo-live" style="animation-delay: -7.5s;" />
+                   class="bike-photo-live" />
             </button>
           </div>
 
@@ -1689,7 +1667,7 @@
 
           <div class="span-2 panel-footer-row">
             <span style="font-size:0.8rem; color:#cbd5e1;">
-              * Salve seus dados para desbloquear as etapas 02 a 06.
+              * Salve seus dados para liberar a próxima imagem e a etapa 02.
             </span>
             <button type="submit" class="neon-btn" style="padding:15px 28px; font-size:0.95rem; text-transform:uppercase;">
               <span>SALVAR DADOS E AVANÇAR</span>
@@ -1863,7 +1841,7 @@
             ← Alterar Serviços
           </button>
           <button type="button" data-goto="5" class="neon-btn" style="padding:14px 26px; font-size:0.92rem; text-transform:uppercase;">
-            <span>IR PARA 05 CUSTOS DE DESLOCAMENTO</span>
+            <span>IR PARA 05 WHATSAPP</span>
             <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
               <path d="M5 12h14M12 5l7 7-7 7"/>
             </svg>
@@ -1871,7 +1849,7 @@
         </div>
       </section>
 
-      <!-- PAINEL 05: PAGAMENTO PIX -->
+      <!-- PAINEL 05: WHATSAPP -->
       <section id="panel-5" class="hidden carbon-panel stage-panel">
         <span class="rivet-corner rivet-tl"></span>
         <span class="rivet-corner rivet-tr"></span>
@@ -1880,106 +1858,14 @@
 
         <div class="panel-header">
           <div>
-            <span class="panel-kicker neon-text">05 Custos de Deslocamento</span>
-            <h3 class="panel-title">Deslocamento & Montagem da Oficina</h3>
-          </div>
-          <span class="pill-badge neon-pill">Custos: verifique com o mecânico</span>
-        </div>
-
-        <div class="pix-grid">
-          <div class="carbon-card" style="padding:22px; display:flex; flex-direction:column; gap:14px;">
-            <div style="display:flex; align-items:center; gap:12px;">
-              <div style="width:48px; height:48px; border-radius:12px; background:rgba(34,197,94,0.18); border:1.5px solid #4ade80; display:flex; align-items:center; justify-content:center; color:#4ade80; flex-shrink:0;">
-                <svg viewBox="0 0 64 64" width="30" height="30" fill="none" stroke="currentColor" stroke-width="3">
-                  <path d="M32 10L52 30 32 50 12 30 32 10z"/>
-                  <path d="M22 24l10 10 10-10M22 36l10-10 10 10"/>
-                </svg>
-              </div>
-              <div>
-                <div style="font-size:0.75rem; font-weight:800; text-transform:uppercase; color:#86efac;">
-                  Chave Pix (Celular)
-                </div>
-                <div style="font-family:var(--font-mono); font-size:1.5rem; font-weight:900; color:#ffffff; letter-spacing:0.04em;">
-                  51995556632
-                </div>
-              </div>
-            </div>
-
-            <div style="padding:14px; border-radius:12px; background:rgba(7,10,8,0.78); border:1px solid rgba(74,222,128,0.34); display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px;">
-              <div>
-                <div style="font-size:0.75rem; color:#cbd5e1;">Favorecido:</div>
-                <div style="font-size:1.05rem; font-weight:900; color:#4ade80;">Vinicius Marquês</div>
-              </div>
-              <div>
-                <div style="font-size:0.75rem; color:#cbd5e1;">Custos de deslocamento e montagem:</div>
-                <div style="font-family:var(--font-mono); font-size:1.05rem; font-weight:900; color:#4ade80;">Verifique com o mecânico</div>
-              </div>
-            </div>
-
-            <button id="btn-copy-pix" type="button" class="neon-btn" style="width:100%; padding:14px 20px; font-size:0.9rem; text-transform:uppercase;">
-              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
-                <rect x="9" y="9" width="13" height="13" rx="2"/>
-                <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/>
-              </svg>
-              <span id="copy-pix-label">COPIAR CHAVE PIX: 51995556632</span>
-            </button>
-
-            <div class="pix-warning-box">
-              <strong style="color:#4ade80; display:block; margin-bottom:4px;">BikeIn'House agradece:</strong>
-              Verifique custos de deslocamento e montagem da oficina na sua residência diretamente com o mecânico, Vinícius Marques. BikeIn'House agradece.
-            </div>
-          </div>
-
-          <div class="carbon-card" style="padding:22px; text-align:center;">
-            <div class="qr-box">
-              <svg viewBox="0 0 120 120" width="100%" height="100%">
-                <rect width="120" height="120" fill="#ffffff"/>
-                <rect x="10" y="10" width="30" height="30" fill="none" stroke="#090c0a" stroke-width="6"/>
-                <rect x="18" y="18" width="14" height="14" fill="#090c0a"/>
-                <rect x="80" y="10" width="30" height="30" fill="none" stroke="#090c0a" stroke-width="6"/>
-                <rect x="88" y="18" width="14" height="14" fill="#090c0a"/>
-                <rect x="10" y="80" width="30" height="30" fill="none" stroke="#090c0a" stroke-width="6"/>
-                <rect x="18" y="88" width="14" height="14" fill="#090c0a"/>
-                <path d="M52 14h16v16H52zM52 46h16v28H52zM14 52h28v16H14zM78 52h28v16H78zM52 86h16v20H52zM82 82h24v24H82z" fill="#090c0a"/>
-                <rect x="46" y="46" width="28" height="28" rx="6" fill="#15803d"/>
-                <path d="M60 51l9 9-9 9-9-9 9-9z" fill="#ffffff"/>
-              </svg>
-            </div>
-            <p style="margin:0 0 14px 0; font-size:0.82rem; color:#e2e8f0;">
-              Combine os custos diretamente com o mecânico pelo WhatsApp na próxima etapa para confirmar o horário.
-            </p>
-            <label for="pix-confirmed-check" class="check-card-label" style="background:rgba(7,10,8,0.72); border:1px solid rgba(74,222,128,0.25); border-radius:10px; padding:12px; text-align:left;">
-              <input id="pix-confirmed-check" type="checkbox" />
-              <span style="font-size:0.82rem; font-weight:700; color:#dcfce7;">
-                Confirmo que vou verificar os custos de deslocamento e montagem diretamente com o mecânico
-              </span>
-            </label>
-          </div>
-        </div>
-
-        <div class="panel-footer-row" style="justify-content:flex-end;">
-          <button type="button" data-goto="6" class="neon-btn" style="padding:14px 26px; font-size:0.92rem; text-transform:uppercase;">
-            <span>AVANÇAR PARA 06 WHATSAPP</span>
-            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-              <path d="M5 12h14M12 5l7 7-7 7"/>
-            </svg>
-          </button>
-        </div>
-      </section>
-
-      <!-- PAINEL 06: WHATSAPP -->
-      <section id="panel-6" class="hidden carbon-panel stage-panel">
-        <span class="rivet-corner rivet-tl"></span>
-        <span class="rivet-corner rivet-tr"></span>
-        <span class="rivet-corner rivet-bl"></span>
-        <span class="rivet-corner rivet-br"></span>
-
-        <div class="panel-header">
-          <div>
-            <span class="panel-kicker neon-text">06 WhatsApp • Confirmação Direta</span>
+            <span class="panel-kicker neon-text">05 WhatsApp • Confirmação Direta</span>
             <h3 class="panel-title">Enviar Pedido Detalhado no WhatsApp</h3>
           </div>
           <span class="pill-badge neon-pill" style="font-family:var(--font-mono);">Destino: +55 51 99555-6632</span>
+        </div>
+
+        <div class="carbon-card" style="padding:16px 18px; margin-bottom:16px; font-size:0.9rem; color:#dcfce7;">
+          Verifique custos de deslocamento e montagem da oficina na sua residência diretamente com o mecânico, Vinícius Marques. BikeIn'House agradece.
         </div>
 
         <div class="carbon-card" style="padding:18px; margin-bottom:22px;">
@@ -2058,33 +1944,28 @@
     const REALISTIC_SCENES = {
       1: {
         badge: "WhatsApp: (51) 99555-6632",
-        bgPhoto: "https://images.unsplash.com/photo-1544191696-102dbdaeeaa0?auto=format&fit=crop&w=1600&q=85",
-        cardPhoto: "https://images.unsplash.com/photo-1544191696-102dbdaeeaa0?auto=format&fit=crop&w=1200&q=85"
+        bgPhoto: "assets/cards/card-1.webp",
+        cardPhoto: "assets/cards/card-1.webp"
       },
       2: {
         badge: "WhatsApp: (51) 99555-6632",
-        bgPhoto: "https://images.unsplash.com/photo-1571068316344-75bc76f77890?auto=format&fit=crop&w=1600&q=85",
-        cardPhoto: "https://images.unsplash.com/photo-1571068316344-75bc76f77890?auto=format&fit=crop&w=1200&q=85"
+        bgPhoto: "assets/cards/card-2.webp",
+        cardPhoto: "assets/cards/card-2.webp"
       },
       3: {
         badge: "WhatsApp: (51) 99555-6632",
-        bgPhoto: "https://images.unsplash.com/photo-1505705694340-019e1e335916?auto=format&fit=crop&w=1600&q=85",
-        cardPhoto: "https://images.unsplash.com/photo-1505705694340-019e1e335916?auto=format&fit=crop&w=1200&q=85"
+        bgPhoto: "assets/cards/card-3.webp",
+        cardPhoto: "assets/cards/card-3.webp"
       },
       4: {
         badge: "WhatsApp: (51) 99555-6632",
-        bgPhoto: "https://images.unsplash.com/photo-1532298229144-0ec0c57515c7?auto=format&fit=crop&w=1600&q=85",
-        cardPhoto: "https://images.unsplash.com/photo-1532298229144-0ec0c57515c7?auto=format&fit=crop&w=1200&q=85"
+        bgPhoto: "assets/cards/card-4.webp",
+        cardPhoto: "assets/cards/card-4.webp"
       },
       5: {
         badge: "WhatsApp: (51) 99555-6632",
-        bgPhoto: "https://images.unsplash.com/photo-1511994298241-608e28f14fde?auto=format&fit=crop&w=1600&q=85",
-        cardPhoto: "https://images.unsplash.com/photo-1511994298241-608e28f14fde?auto=format&fit=crop&w=1200&q=85"
-      },
-      6: {
-        badge: "WhatsApp: (51) 99555-6632",
-        bgPhoto: "https://images.unsplash.com/photo-1559348349-86f1f65817fe?auto=format&fit=crop&w=1600&q=85",
-        cardPhoto: "https://images.unsplash.com/photo-1559348349-86f1f65817fe?auto=format&fit=crop&w=1200&q=85"
+        bgPhoto: "assets/cards/card-5.webp",
+        cardPhoto: "assets/cards/card-5.webp"
       }
     };
 
@@ -2953,7 +2834,7 @@
     });
 
     /* =========================================================================
-       6. ESTADO, SERVIÇOS, RESUMO, PIX E WHATSAPP
+       6. ESTADO, SERVIÇOS, RESUMO E WHATSAPP
        ========================================================================= */
     const appState = {
       rulesAccepted: false,
@@ -2970,7 +2851,8 @@
         conditions: []
       },
       selectedServices: new Set(),
-      pixConfirmed: false
+      unlockedStep: 1,
+      unlockedCard: 1
     };
 
     function showToast(message, type = 'success') {
@@ -3025,16 +2907,25 @@
       });
     }
 
+    function unlockThrough(step) {
+      appState.unlockedStep = Math.max(appState.unlockedStep, Math.min(step, 5));
+      // Card N abre ao concluir a etapa N-1; concluir o resumo (04) libera os cards 05 e 06.
+      appState.unlockedCard = Math.max(appState.unlockedCard, Math.min(step, 5));
+      if (step >= 5) appState.unlockedCard = 6;
+      updateProgressAndBadges();
+    }
+
     function updateProgressAndBadges() {
       const b1 = document.getElementById('badge-step-1');
       if (appState.personalSaved) {
         b1.innerHTML = '<span class="led-dot led-green"></span>';
       }
 
-      [2, 3, 4, 5, 6].forEach((step) => {
+      [2, 3, 4, 5].forEach((step) => {
         const btn = document.querySelector(`.nav-box-btn[data-step="${step}"]`);
         const badge = document.getElementById(`badge-step-${step}`);
-        if (appState.personalSaved) {
+        if (!btn || !badge) return;
+        if (step <= appState.unlockedStep) {
           btn.classList.remove('locked');
           if (step === 3 && appState.selectedServices.size > 0) {
             badge.textContent = `${appState.selectedServices.size}`;
@@ -3048,26 +2939,62 @@
         }
       });
 
+      document.querySelectorAll('.bike-thumb-btn').forEach((btn) => {
+        const card = Number(btn.getAttribute('data-card'));
+        const locked = card > appState.unlockedCard;
+        btn.classList.toggle('locked', locked);
+        if (locked) {
+          btn.setAttribute('aria-disabled', 'true');
+          btn.setAttribute('aria-label', `Card ${card} de 6 (bloqueado — conclua a etapa anterior para liberar)`);
+        } else {
+          btn.removeAttribute('aria-disabled');
+          btn.setAttribute('aria-label', `Card ${card} de 6`);
+        }
+      });
+
       document.getElementById('services-counter').textContent = `${appState.selectedServices.size} de 20 selecionados`;
 
       let score = 0;
-      if (appState.personalSaved) score += 35;
-      if (appState.schedule.date) score += 20;
-      if (appState.selectedServices.size > 0) score += 30;
-      if (appState.pixConfirmed) score += 15;
+      if (appState.personalSaved) score += 25;
+      if (appState.schedule.date && appState.schedule.time && appState.schedule.conditions.length > 0) score += 25;
+      if (appState.selectedServices.size > 0) score += 25;
+      if (appState.unlockedStep >= 5) score += 25;
 
       document.getElementById('progress-percent').textContent = `${score}%`;
       document.getElementById('progress-bar').style.width = `${score}%`;
     }
 
+    function validateStep(step) {
+      syncOrderData();
+      if (step === 1) {
+        if (!appState.personalSaved) {
+          showToast('⚠️ Preencha e salve seus dados em 01 Cadastro antes de avançar.', 'error');
+          return false;
+        }
+      } else if (step === 2) {
+        if (!appState.schedule.date || !appState.schedule.time || appState.schedule.conditions.length === 0) {
+          showToast('⚠️ Escolha o dia e o horário e marque ao menos uma condição do local para avançar.', 'error');
+          return false;
+        }
+      } else if (step === 3) {
+        if (appState.selectedServices.size === 0) {
+          showToast('⚠️ Selecione ao menos um serviço para avançar.', 'error');
+          return false;
+        }
+      }
+      return true;
+    }
+
     function switchEnvironment(stepNumber, playBell = true) {
-      if (stepNumber > 1 && !appState.personalSaved) {
+      if (stepNumber > appState.unlockedStep) {
         if (playBell) soundEngine.ringBikeBell(false);
-        const panel1 = document.getElementById('panel-1');
-        panel1.classList.remove('shake-anim');
-        void panel1.offsetWidth;
-        panel1.classList.add('shake-anim');
-        showToast('⚠️ Preencha e salve seus dados em 01 Cadastro antes de avançar.', 'error');
+        const currentPanel = document.querySelector('.stage-panel:not(.hidden)');
+        if (currentPanel) {
+          currentPanel.classList.remove('shake-anim');
+          void currentPanel.offsetWidth;
+          currentPanel.classList.add('shake-anim');
+        }
+        showToast('🔒 Conclua a etapa atual para liberar a próxima imagem e o próximo passo.', 'error');
         return;
       }
 
@@ -3075,7 +3002,7 @@
         soundEngine.ringBikeBell(false);
       }
 
-      document.body.classList.remove('env-1', 'env-2', 'env-3', 'env-4', 'env-5', 'env-6');
+      document.body.classList.remove('env-1', 'env-2', 'env-3', 'env-4', 'env-5');
       document.body.classList.add(`env-${stepNumber}`);
 
       const scene = REALISTIC_SCENES[stepNumber] || REALISTIC_SCENES[1];
@@ -3090,14 +3017,14 @@
         btn.classList.toggle('active', s === stepNumber);
       });
 
-      for (let i = 1; i <= 6; i++) {
+      for (let i = 1; i <= 5; i++) {
         const p = document.getElementById(`panel-${i}`);
-        p.classList.toggle('hidden', i !== stepNumber);
+        if (p) p.classList.toggle('hidden', i !== stepNumber);
       }
 
       syncOrderData();
       if (stepNumber === 4) renderOrderSummary();
-      if (stepNumber === 6) {
+      if (stepNumber === 5) {
         document.getElementById('whatsapp-preview').textContent = buildWhatsAppMessage();
       }
     }
@@ -3108,7 +3035,6 @@
       const checkedLocals = [];
       document.querySelectorAll('.local-check:checked').forEach((cb) => checkedLocals.push(cb.value));
       appState.schedule.conditions = checkedLocals;
-      appState.pixConfirmed = document.getElementById('pix-confirmed-check').checked;
       updateProgressAndBadges();
     }
 
@@ -3181,7 +3107,7 @@
             <div style="font-size:0.78rem; color:#cbd5e1;">Custos de Deslocamento e Montagem da Oficina:</div>
             <div style="font-size:1.15rem; font-weight:900; color:#4ade80;">Verifique diretamente com o mecânico, Vinícius Marques</div>
           </div>
-          <span class="pill-badge neon-pill" style="font-family:var(--font-mono);">Pix: 51995556632</span>
+          <span class="pill-badge neon-pill">BikeIn'House agradece</span>
         </div>
       `;
     }
@@ -3197,9 +3123,7 @@
         ? appState.schedule.conditions.map(c => `✅ ${c}`).join('\n')
         : '• A informar no atendimento';
 
-      const pixNote = appState.pixConfirmed
-        ? '✅ Vou verificar custos de deslocamento e montagem da oficina na minha residência diretamente com o mecânico, Vinícius Marques.'
-        : '📌 Vou verificar custos de deslocamento e montagem da oficina na minha residência diretamente com o mecânico, Vinícius Marques.';
+      const custosNote = '📌 Verifique custos de deslocamento e montagem da oficina na sua residência diretamente com o mecânico, Vinícius Marques. BikeIn\'House agradece.';
 
       return [
         `🚲 *PEDIDO DE ATENDIMENTO DOMICILIAR — BIKEIN'HOUSE* 🏠`,
@@ -3219,9 +3143,8 @@
         `⚙️ *03 SERVIÇOS SELECIONADOS (${selectedList.length}):*`,
         servicesText,
         ``,
-        `💰 *05 CUSTOS DE DESLOCAMENTO E MONTAGEM:*`,
-        pixNote,
-        `_(Verificarei os custos de deslocamento e montagem diretamente com o mecânico aqui no WhatsApp.)_`
+        `💰 *CUSTOS DE DESLOCAMENTO E MONTAGEM:*`,
+        custosNote
       ].join('\n');
     }
 
@@ -3233,6 +3156,7 @@
       initParticles();
       animateCanvas();
       renderServicesCatalog();
+      updateProgressAndBadges();
       loadSavedCustomVoice();
 
       try {
@@ -3295,6 +3219,15 @@
       document.querySelectorAll('[data-goto]').forEach((btn) => {
         btn.addEventListener('click', () => {
           const targetStep = Number(btn.getAttribute('data-goto'));
+          const currentPanel = btn.closest('.stage-panel');
+          const currentStep = currentPanel ? Number(currentPanel.id.replace('panel-', '')) : 0;
+          if (targetStep > currentStep) {
+            if (!validateStep(currentStep)) {
+              soundEngine.ringBikeBell(false);
+              return;
+            }
+            unlockThrough(targetStep);
+          }
           switchEnvironment(targetStep, true);
         });
       });
@@ -3316,9 +3249,9 @@
         appState.personalSaved = true;
 
         document.getElementById('reception-hint').innerHTML =
-          `Cadastro de <strong style="color:#ffffff;">${escapeHTML(name)}</strong> salvo! Etapas 02 a 06 liberadas.`;
+          `Cadastro de <strong style="color:#ffffff;">${escapeHTML(name)}</strong> salvo! Imagem 02 e etapa 02 liberadas.`;
 
-        updateProgressAndBadges();
+        unlockThrough(2);
         showToast('✅ Dados salvos! Avançando para 02 Local e Hora...', 'success');
         switchEnvironment(2, true);
       });
@@ -3333,7 +3266,6 @@
       document.getElementById('input-date').addEventListener('change', syncOrderData);
       document.getElementById('input-time').addEventListener('change', syncOrderData);
       document.querySelectorAll('.local-check').forEach((cb) => cb.addEventListener('change', syncOrderData));
-      document.getElementById('pix-confirmed-check').addEventListener('change', syncOrderData);
 
       document.getElementById('service-search').addEventListener('input', (e) => {
         renderServicesCatalog(e.target.value);
@@ -3341,6 +3273,12 @@
 
       document.querySelectorAll('.bike-thumb-btn').forEach((btn) => {
         btn.addEventListener('click', () => {
+          const card = Number(btn.getAttribute('data-card'));
+          if (card > appState.unlockedCard) {
+            soundEngine.ringBikeBell(false);
+            showToast('🔒 Conclua a etapa atual para liberar esta imagem.', 'error');
+            return;
+          }
           const photoUrl = btn.getAttribute('data-bike-photo');
           if (photoUrl) {
             soundEngine.ringBikeBell(false);
@@ -3348,29 +3286,6 @@
             document.getElementById('realistic-bg-img').src = photoUrl;
           }
         });
-      });
-
-      document.getElementById('btn-copy-pix').addEventListener('click', () => {
-        soundEngine.ringBikeBell(false);
-        const pixKey = '51995556632';
-        try {
-          const tempInput = document.createElement('textarea');
-          tempInput.value = pixKey;
-          tempInput.style.position = 'fixed';
-          tempInput.style.opacity = '0';
-          document.body.appendChild(tempInput);
-          tempInput.select();
-          document.execCommand('copy');
-          document.body.removeChild(tempInput);
-
-          document.getElementById('copy-pix-label').textContent = '✓ CHAVE PIX COPIADA!';
-          showToast('✅ Chave Pix 51995556632 (Vinicius Marquês) copiada!', 'success');
-          setTimeout(() => {
-            document.getElementById('copy-pix-label').textContent = 'COPIAR CHAVE PIX: 51995556632';
-          }, 3000);
-        } catch (err) {
-          showToast('Chave Pix: 51995556632 (Vinicius Marquês)', 'info');
-        }
       });
 
       document.getElementById('btn-send-whatsapp').addEventListener('click', () => {
