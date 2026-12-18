@@ -1270,6 +1270,7 @@
       animation: shakeBox 0.4s ease-in-out;
     }
 
+
     /* Botao flutuante da musica de fundo (aparece apos o primeiro clique) */
     #btn-musica {
       position: fixed;
@@ -1544,12 +1545,6 @@
             <span id="env-badge-label" class="pill-badge neon-pill">
               WhatsApp: (51) 99555-6632
             </span>
-            <button id="btn-test-voice" type="button" class="ghost-btn" title="Ouvir locução agora">
-              🔊 Ouvir
-            </button>
-            <button id="btn-voice-recorder" type="button" class="ghost-btn" title="Gravar ou usar sua própria voz">
-              🎙️ Minha Voz
-            </button>
             <button id="btn-show-rules" type="button" class="ghost-btn">
               Regras
             </button>
@@ -2076,18 +2071,15 @@
     };
 
     /* =========================================================================
-       3. MOTOR DE ÁUDIO WEB AUDIO API — ACÚSTICA COM GAITA, ÁGUA, FOGO E AVES
+       3. CAMPAINHA DE BICICLETA (WEB AUDIO API) — UNICO SOM DO SITE
+       Sem musica de fundo, sem voz e sem sons de ambiente:
+       apenas o "trim-trim" da campainha a cada clique.
        ========================================================================= */
-    class TrailSoundEngine {
+    class BikeBellEngine {
       constructor() {
         this.ctx = null;
         this.masterGain = null;
-        this.outdoorReverb = null;
-        this.isRunning = false;
-        this.currentTheme = 0;
-        this.step = 0;
-        this.stepIntervalMs = 158;
-        this.timerId = null;
+        this.lastRingAt = 0;
       }
 
       initAndStart() {
@@ -2105,776 +2097,75 @@
             limiter.release.value = 0.25;
 
             this.masterGain = this.ctx.createGain();
-            this.masterGain.gain.value = 0.80;
+            this.masterGain.gain.value = 0.55;
             this.masterGain.connect(limiter);
             limiter.connect(this.ctx.destination);
-
-            this.buildOutdoorReverb();
           }
-
           if (this.ctx.state === 'suspended') {
             this.ctx.resume().catch(() => {});
           }
-          if (this.isRunning) return;
-          this.isRunning = true;
-
-          this.startWaterAndBreeze();
-          this.startCampfireAmbience();
-          this.startForestBirds();
-          this.startAcousticAdventureWithHarmonica();
         } catch (err) {}
-      }
-
-      buildOutdoorReverb() {
-        try {
-          const sampleRate = this.ctx.sampleRate;
-          const length = Math.floor(sampleRate * 2.4);
-          const impulse = this.ctx.createBuffer(2, length, sampleRate);
-
-          for (let ch = 0; ch < 2; ch++) {
-            const data = impulse.getChannelData(ch);
-            let smooth = 0;
-            for (let i = 0; i < length; i++) {
-              const t = i / length;
-              const env = Math.pow(1 - t, 2.7);
-              const white = Math.random() * 2 - 1;
-              smooth = smooth * 0.72 + white * 0.28;
-              data[i] = smooth * env * 0.42;
-            }
-          }
-
-          this.outdoorReverb = this.ctx.createConvolver();
-          this.outdoorReverb.buffer = impulse;
-
-          const airFilter = this.ctx.createBiquadFilter();
-          airFilter.type = 'lowpass';
-          airFilter.frequency.value = 2400;
-
-          const reverbReturn = this.ctx.createGain();
-          reverbReturn.gain.value = 0.40;
-
-          this.outdoorReverb.connect(airFilter);
-          airFilter.connect(reverbReturn);
-          reverbReturn.connect(this.masterGain);
-        } catch (err) {}
-      }
-
-      createPanner(panValue) {
-        if (typeof this.ctx.createStereoPanner === 'function') {
-          const panner = this.ctx.createStereoPanner();
-          panner.pan.value = Math.max(-1, Math.min(1, panValue));
-          return panner;
-        }
-        return this.ctx.createGain();
       }
 
       setTheme(themeIndex) {
+        // Sem temas sonoros: mantido apenas para compatibilidade das chamadas.
         try {
-          this.currentTheme = themeIndex;
           if (this.ctx && this.ctx.state === 'suspended') {
             this.ctx.resume().catch(() => {});
           }
         } catch (err) {}
       }
 
-      // Fallback suave de áudio / campainha de bicicleta
+      // Campainha de bicicleta: dois toques metalicos curtos ("trim-trim")
       ringBikeBell(softOnly = false) {
         try {
+          const nowMs = Date.now();
+          // Evita toque duplicado quando o clique global e um botao
+          // especifico disparam a campainha no mesmo clique.
+          if (nowMs - this.lastRingAt < 300) return;
+          this.lastRingAt = nowMs;
+
           if (!this.ctx) this.initAndStart();
           if (!this.ctx) return;
           if (this.ctx.state === 'suspended') this.ctx.resume().catch(() => {});
 
           const now = this.ctx.currentTime;
-          const partials = softOnly
-            ? [
-                { ratio: 1.0, amp: 0.09, decay: 0.75 },
-                { ratio: 1.5, amp: 0.04, decay: 0.55 }
-              ]
-            : [
-                { ratio: 1.0, amp: 0.20, decay: 0.85 },
-                { ratio: 2.01, amp: 0.11, decay: 0.55 },
-                { ratio: 2.76, amp: 0.07, decay: 0.36 }
-              ];
-          const baseFreq = softOnly ? 1320 : 1820;
+          const partials = [
+            { ratio: 1.0, amp: 0.20, decay: 0.85 },
+            { ratio: 2.01, amp: 0.11, decay: 0.55 },
+            { ratio: 2.76, amp: 0.07, decay: 0.36 }
+          ];
+          const baseFreq = 1820;
 
-          const strikes = softOnly ? [0] : [0, 0.14];
-          strikes.forEach((offset) => {
+          [0, 0.14].forEach((offset) => {
             const t = now + offset;
-            partials.forEach((p) => {
+            partials.forEach((partial) => {
               const osc = this.ctx.createOscillator();
               const gain = this.ctx.createGain();
               osc.type = 'sine';
-              osc.frequency.setValueAtTime(baseFreq * p.ratio, t);
+              osc.frequency.setValueAtTime(baseFreq * partial.ratio, t);
 
               gain.gain.setValueAtTime(0.0005, t);
-              gain.gain.linearRampToValueAtTime(p.amp, t + 0.006);
-              gain.gain.exponentialRampToValueAtTime(0.0002, t + p.decay);
+              gain.gain.linearRampToValueAtTime(partial.amp, t + 0.006);
+              gain.gain.exponentialRampToValueAtTime(0.0002, t + partial.decay);
 
               osc.connect(gain);
               gain.connect(this.masterGain);
-              if (this.outdoorReverb) gain.connect(this.outdoorReverb);
 
               osc.start(t);
-              osc.stop(t + p.decay + 0.03);
+              osc.stop(t + partial.decay + 0.03);
             });
           });
         } catch (err) {}
       }
-
-      createNaturalNoiseBuffers(durationSec = 6) {
-        const sr = this.ctx.sampleRate;
-        const len = sr * durationSec;
-        const pinkBuf = this.ctx.createBuffer(2, len, sr);
-        const brownBuf = this.ctx.createBuffer(2, len, sr);
-
-        for (let ch = 0; ch < 2; ch++) {
-          const pData = pinkBuf.getChannelData(ch);
-          const bData = brownBuf.getChannelData(ch);
-          let b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0;
-          let lastBrown = 0;
-
-          for (let i = 0; i < len; i++) {
-            const white = Math.random() * 2 - 1;
-            b0 = 0.99886 * b0 + white * 0.0555179;
-            b1 = 0.99332 * b1 + white * 0.0750759;
-            b2 = 0.96900 * b2 + white * 0.1538520;
-            b3 = 0.86650 * b3 + white * 0.3104856;
-            b4 = 0.55000 * b4 + white * 0.5329522;
-            b5 = -0.7616 * b5 - white * 0.0168980;
-            pData[i] = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + white * 0.5362) * 0.045;
-            b6 = white * 0.115926;
-
-            lastBrown = (lastBrown + 0.025 * white) / 1.025;
-            bData[i] = lastBrown * 1.6;
-          }
-        }
-        return { pinkBuf, brownBuf };
-      }
-
-      startWaterAndBreeze() {
-        try {
-          const { pinkBuf, brownBuf } = this.createNaturalNoiseBuffers(6);
-
-          const streamPink = this.ctx.createBufferSource();
-          streamPink.buffer = pinkBuf;
-          streamPink.loop = true;
-
-          const streamFilter = this.ctx.createBiquadFilter();
-          streamFilter.type = 'bandpass';
-          streamFilter.frequency.value = 560;
-          streamFilter.Q.value = 0.55;
-
-          const streamGain = this.ctx.createGain();
-          streamGain.gain.value = 0.15;
-
-          const waterLfo = this.ctx.createOscillator();
-          waterLfo.type = 'sine';
-          waterLfo.frequency.value = 0.11;
-          const waterLfoGain = this.ctx.createGain();
-          waterLfoGain.gain.value = 115;
-          waterLfo.connect(waterLfoGain);
-          waterLfoGain.connect(streamFilter.frequency);
-
-          streamPink.connect(streamFilter);
-          streamFilter.connect(streamGain);
-          streamGain.connect(this.masterGain);
-          if (this.outdoorReverb) streamGain.connect(this.outdoorReverb);
-
-          const waterfallLow = this.ctx.createBufferSource();
-          waterfallLow.buffer = brownBuf;
-          waterfallLow.loop = true;
-
-          const lowWaterFilter = this.ctx.createBiquadFilter();
-          lowWaterFilter.type = 'lowpass';
-          lowWaterFilter.frequency.value = 220;
-
-          const lowWaterGain = this.ctx.createGain();
-          lowWaterGain.gain.value = 0.16;
-
-          waterfallLow.connect(lowWaterFilter);
-          lowWaterFilter.connect(lowWaterGain);
-          lowWaterGain.connect(this.masterGain);
-
-          const breezeSrc = this.ctx.createBufferSource();
-          breezeSrc.buffer = pinkBuf;
-          breezeSrc.loop = true;
-
-          const breezeFilter = this.ctx.createBiquadFilter();
-          breezeFilter.type = 'bandpass';
-          breezeFilter.frequency.value = 340;
-          breezeFilter.Q.value = 1.3;
-
-          const breezeGain = this.ctx.createGain();
-          breezeGain.gain.value = 0.075;
-
-          const windLfo = this.ctx.createOscillator();
-          windLfo.type = 'sine';
-          windLfo.frequency.value = 0.07;
-          const windFreqDepth = this.ctx.createGain();
-          windFreqDepth.gain.value = 130;
-          windLfo.connect(windFreqDepth);
-          windFreqDepth.connect(breezeFilter.frequency);
-
-          breezeSrc.connect(breezeFilter);
-          breezeFilter.connect(breezeGain);
-          breezeGain.connect(this.masterGain);
-          if (this.outdoorReverb) breezeGain.connect(this.outdoorReverb);
-
-          streamPink.start();
-          waterfallLow.start();
-          breezeSrc.start();
-          waterLfo.start();
-          windLfo.start();
-        } catch (err) {}
-      }
-
-      startCampfireAmbience() {
-        try {
-          const { brownBuf } = this.createNaturalNoiseBuffers(4);
-
-          const emberSrc = this.ctx.createBufferSource();
-          emberSrc.buffer = brownBuf;
-          emberSrc.loop = true;
-
-          const emberFilter = this.ctx.createBiquadFilter();
-          emberFilter.type = 'lowpass';
-          emberFilter.frequency.value = 135;
-
-          const emberGain = this.ctx.createGain();
-          emberGain.gain.value = 0.13;
-
-          emberSrc.connect(emberFilter);
-          emberFilter.connect(emberGain);
-          emberGain.connect(this.masterGain);
-          emberSrc.start();
-
-          const triggerFirePop = () => {
-            try {
-              if (!this.isRunning || !this.ctx) return;
-              const now = this.ctx.currentTime;
-              const crackles = 1 + Math.floor(Math.random() * 3);
-
-              for (let c = 0; c < crackles; c++) {
-                const delay = Math.random() * 0.35;
-                const t = now + delay;
-                const dur = 0.014 + Math.random() * 0.022;
-                const len = Math.max(32, Math.floor(this.ctx.sampleRate * dur));
-                const popBuf = this.ctx.createBuffer(1, len, this.ctx.sampleRate);
-                const ch = popBuf.getChannelData(0);
-
-                for (let i = 0; i < len; i++) {
-                  const env = Math.exp((-i / len) * 6.5);
-                  ch[i] = (Math.random() * 2 - 1) * env;
-                }
-
-                const src = this.ctx.createBufferSource();
-                src.buffer = popBuf;
-
-                const bp = this.ctx.createBiquadFilter();
-                bp.type = 'bandpass';
-                bp.frequency.value = 1300 + Math.random() * 2600;
-                bp.Q.value = 1.8;
-
-                const gain = this.ctx.createGain();
-                gain.gain.value = 0.075 + Math.random() * 0.09;
-
-                const pan = this.createPanner((Math.random() - 0.5) * 0.5);
-
-                src.connect(bp);
-                bp.connect(gain);
-                gain.connect(pan);
-                pan.connect(this.masterGain);
-                if (this.outdoorReverb) pan.connect(this.outdoorReverb);
-
-                src.start(t);
-              }
-            } catch (e) {}
-
-            setTimeout(triggerFirePop, 400 + Math.random() * 950);
-          };
-
-          setTimeout(triggerFirePop, 500);
-        } catch (err) {}
-      }
-
-      startForestBirds() {
-        const triggerBirdSong = () => {
-          try {
-            if (!this.isRunning || !this.ctx) return;
-            const now = this.ctx.currentTime;
-            const pan = this.createPanner((Math.random() * 1.5) - 0.75);
-            pan.connect(this.masterGain);
-            if (this.outdoorReverb) pan.connect(this.outdoorReverb);
-
-            const phrases = [
-              [
-                { f1: 2150, f2: 2680, dur: 0.22, gap: 0.28 },
-                { f1: 2540, f2: 1980, dur: 0.26, gap: 0.34 },
-                { f1: 2320, f2: 2890, dur: 0.24, gap: 0.32 }
-              ],
-              [
-                { f1: 1920, f2: 2450, dur: 0.20, gap: 0.26 },
-                { f1: 2480, f2: 2780, dur: 0.18, gap: 0.24 },
-                { f1: 2380, f2: 1840, dur: 0.32, gap: 0.40 }
-              ]
-            ];
-            const song = phrases[Math.floor(Math.random() * phrases.length)];
-            let cursor = now;
-
-            song.forEach((syllable) => {
-              const osc = this.ctx.createOscillator();
-              const vib = this.ctx.createOscillator();
-              const vibGain = this.ctx.createGain();
-              const gain = this.ctx.createGain();
-
-              osc.type = 'sine';
-              osc.frequency.setValueAtTime(syllable.f1, cursor);
-              osc.frequency.exponentialRampToValueAtTime(syllable.f2, cursor + syllable.dur);
-
-              vib.type = 'sine';
-              vib.frequency.value = 7.2;
-              vibGain.gain.value = 16;
-              vib.connect(vibGain);
-              vibGain.connect(osc.frequency);
-
-              gain.gain.setValueAtTime(0.0005, cursor);
-              gain.gain.linearRampToValueAtTime(0.038, cursor + 0.03);
-              gain.gain.exponentialRampToValueAtTime(0.0004, cursor + syllable.dur);
-
-              osc.connect(gain);
-              gain.connect(pan);
-
-              osc.start(cursor);
-              vib.start(cursor);
-              osc.stop(cursor + syllable.dur + 0.02);
-              vib.stop(cursor + syllable.dur + 0.02);
-
-              cursor += syllable.gap;
-            });
-          } catch (e) {}
-
-          setTimeout(triggerBirdSong, 3400 + Math.random() * 4200);
-        };
-        setTimeout(triggerBirdSong, 1600);
-      }
-
-      startAcousticAdventureWithHarmonica() {
-        const N = {
-          D2: 73.42, F2: 87.31, G2: 98.00, A2: 110.00, Bb2: 116.54, C3: 130.81,
-          D3: 146.83, E3: 164.81, F3: 174.61, G3: 196.00, A3: 220.00, Bb3: 233.08, C4: 261.63,
-          D4: 293.66, E4: 329.63, F4: 349.23, G4: 392.00, A4: 440.00, Bb4: 466.16, C5: 523.25, D5: 587.33
-        };
-
-        const bassLine = [
-          N.D2, 0, N.A2, N.D3, 0, N.A2,
-          N.Bb2, 0, N.F2, N.Bb2, 0, N.F2,
-          N.F2, 0, N.C3, N.C3, 0, N.G2,
-          N.D2, 0, N.A2, N.A2, 0, N.E2
-        ];
-
-        const guitarLine = [
-          N.A3, N.C4, N.D4, 0, N.D4, 0,
-          N.D4, N.E4, N.F4, 0, N.F4, 0,
-          N.F4, N.G4, N.E4, 0, N.E4, 0,
-          N.D4, N.C4, N.C4, N.D4, 0, 0
-        ];
-
-        // Linha expressiva de gaita de boca (blues/folk de estrada e trilha)
-        const harmonicaLine = [
-          0, 0, 0, N.D4, N.F4, N.A4,
-          0, 0, N.G4, N.F4, N.E4, 0,
-          0, 0, 0, N.F4, N.G4, N.A4,
-          N.G4, 0, N.F4, N.D4, 0, 0
-        ];
-
-        this.timerId = setInterval(() => {
-          try {
-            if (!this.isRunning || !this.ctx) return;
-            const now = this.ctx.currentTime;
-            const idx = this.step % 24;
-
-            const beatInBar = this.step % 6;
-            if (beatInBar === 0 || beatInBar === 3) {
-              this.playAcousticWoodBeat(now, beatInBar === 0 ? 82 : 68, 0.10);
-            }
-
-            const bassFreq = bassLine[idx];
-            if (bassFreq > 0) {
-              this.playAcousticGuitarPluck(now, bassFreq, 0.11, 0.34, 520, -0.18);
-            }
-
-            const guitarFreq = guitarLine[idx];
-            if (guitarFreq > 0) {
-              this.playAcousticGuitarPluck(now, guitarFreq, 0.085, 0.40, 1280, 0.18);
-            }
-
-            // Gaita de boca suave com leve vibrato e palheta dupla
-            const harpFreq = harmonicaLine[idx];
-            if (harpFreq > 0 && (this.step % 48 < 36)) {
-              this.playHarmonicaReed(now, harpFreq, 0.052, 0.46, 0.08);
-            }
-
-            this.step++;
-          } catch (e) {}
-        }, this.stepIntervalMs);
-      }
-
-      playHarmonicaReed(time, freq, volume, duration, panPos) {
-        const reed1 = this.ctx.createOscillator();
-        const reed2 = this.ctx.createOscillator();
-        const reed2Gain = this.ctx.createGain();
-        const vibrato = this.ctx.createOscillator();
-        const vibratoGain = this.ctx.createGain();
-        const bandpass = this.ctx.createBiquadFilter();
-        const env = this.ctx.createGain();
-        const pan = this.createPanner(panPos);
-
-        reed1.type = 'sawtooth';
-        reed1.frequency.setValueAtTime(freq * 0.985, time);
-        reed1.frequency.exponentialRampToValueAtTime(freq, time + 0.05);
-
-        reed2.type = 'triangle';
-        reed2.frequency.setValueAtTime(freq * 1.004, time);
-        reed2Gain.gain.value = 0.55;
-
-        vibrato.type = 'sine';
-        vibrato.frequency.value = 5.6;
-        vibratoGain.gain.value = freq * 0.012;
-        vibrato.connect(vibratoGain);
-        vibratoGain.connect(reed1.frequency);
-        vibratoGain.connect(reed2.frequency);
-
-        bandpass.type = 'bandpass';
-        bandpass.frequency.setValueAtTime(freq * 2.1, time);
-        bandpass.Q.value = 1.4;
-
-        env.gain.setValueAtTime(0.0004, time);
-        env.gain.linearRampToValueAtTime(volume, time + 0.055);
-        env.gain.setValueAtTime(volume * 0.85, time + duration * 0.65);
-        env.gain.exponentialRampToValueAtTime(0.0003, time + duration);
-
-        reed1.connect(bandpass);
-        reed2.connect(reed2Gain);
-        reed2Gain.connect(bandpass);
-        bandpass.connect(env);
-        env.connect(pan);
-        pan.connect(this.masterGain);
-        if (this.outdoorReverb) pan.connect(this.outdoorReverb);
-
-        reed1.start(time);
-        reed2.start(time);
-        vibrato.start(time + 0.08);
-        reed1.stop(time + duration + 0.03);
-        reed2.stop(time + duration + 0.03);
-        vibrato.stop(time + duration + 0.03);
-      }
-
-      playAcousticGuitarPluck(time, freq, volume, duration, brightness, panPos) {
-        const oscFund = this.ctx.createOscillator();
-        const oscHarm = this.ctx.createOscillator();
-        const harmGain = this.ctx.createGain();
-        const filter = this.ctx.createBiquadFilter();
-        const envGain = this.ctx.createGain();
-        const pan = this.createPanner(panPos);
-
-        oscFund.type = 'triangle';
-        oscFund.frequency.setValueAtTime(freq, time);
-
-        oscHarm.type = 'sine';
-        oscHarm.frequency.setValueAtTime(freq * 2, time);
-        harmGain.gain.value = 0.24;
-
-        filter.type = 'lowpass';
-        filter.frequency.setValueAtTime(Math.max(freq * 3.6, brightness), time);
-        filter.frequency.exponentialRampToValueAtTime(Math.max(180, freq * 1.35), time + duration);
-
-        envGain.gain.setValueAtTime(0.0005, time);
-        envGain.gain.linearRampToValueAtTime(volume, time + 0.012);
-        envGain.gain.exponentialRampToValueAtTime(0.0004, time + duration);
-
-        oscFund.connect(filter);
-        oscHarm.connect(harmGain);
-        harmGain.connect(filter);
-        filter.connect(envGain);
-        envGain.connect(pan);
-        pan.connect(this.masterGain);
-        if (this.outdoorReverb) pan.connect(this.outdoorReverb);
-
-        oscFund.start(time);
-        oscHarm.start(time);
-        oscFund.stop(time + duration + 0.03);
-        oscHarm.stop(time + duration + 0.03);
-      }
-
-      playAcousticWoodBeat(time, startFreq, volume) {
-        const osc = this.ctx.createOscillator();
-        const gain = this.ctx.createGain();
-        osc.type = 'sine';
-        osc.frequency.setValueAtTime(startFreq, time);
-        osc.frequency.exponentialRampToValueAtTime(38, time + 0.12);
-
-        gain.gain.setValueAtTime(volume, time);
-        gain.gain.exponentialRampToValueAtTime(0.0006, time + 0.13);
-
-        osc.connect(gain);
-        gain.connect(this.masterGain);
-        osc.start(time);
-        osc.stop(time + 0.14);
-      }
     }
 
-    const soundEngine = new TrailSoundEngine();
+    const soundEngine = new BikeBellEngine();
 
-    /* =========================================================================
-       4. LOCUTOR NATURAL EM PT-BR (PRONÚNCIA "BIKE IN HOUSE" + SUA VOZ)
-       ========================================================================= */
-    const CUSTOM_VOICE_STORAGE_KEY = 'bikeinhouse_custom_voice_v1';
-    let customVoiceAudioUrl = null;
-    let customVoicePlayer = null;
-    let activeMediaRecorder = null;
-    let recordedChunks = [];
-
-    function normalizeBrandPronunciationForSpeech(text) {
-      // Garante que o sintetizador pronuncie "Bike in House" com clareza em vez de "biquinhouze"
-      return String(text || '')
-        .replace(/BikeIn'House/gi, 'Bike in House')
-        .replace(/Bike-In-House/gi, 'Bike in House')
-        .replace(/BikeInHouse/gi, 'Bike in House')
-        .replace(/\s+/g, ' ')
-        .trim();
-    }
-
-    function loadSavedCustomVoice() {
-      try {
-        const savedDataUrl = localStorage.getItem(CUSTOM_VOICE_STORAGE_KEY);
-        if (savedDataUrl && savedDataUrl.startsWith('data:audio')) {
-          customVoiceAudioUrl = savedDataUrl;
-        }
-      } catch (e) {}
-    }
-
-    function playCustomVoiceIfAvailable() {
-      try {
-        if (!customVoiceAudioUrl) return false;
-        if (window.speechSynthesis && typeof window.speechSynthesis.cancel === 'function') {
-          window.speechSynthesis.cancel();
-        }
-        if (customVoicePlayer) {
-          customVoicePlayer.pause();
-          customVoicePlayer.currentTime = 0;
-        }
-        customVoicePlayer = new Audio(customVoiceAudioUrl);
-        customVoicePlayer.volume = 1.0;
-        customVoicePlayer.play().catch(() => {
-          soundEngine.ringBikeBell(true);
-        });
-        return true;
-      } catch (e) {
-        return false;
-      }
-    }
-
-    async function toggleVoiceRecording() {
-      try {
-        // Se já existe uma voz gravada e não está gravando agora, permite regravar ou reproduzir
-        if (activeMediaRecorder && activeMediaRecorder.state === 'recording') {
-          activeMediaRecorder.stop();
-          return;
-        }
-
-        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof MediaRecorder === 'undefined') {
-          showToast('Seu navegador não suporta gravação de áudio direta. A locução clara está ativa.', 'info');
-          return;
-        }
-
-        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-        recordedChunks = [];
-        const recorder = new MediaRecorder(stream);
-        activeMediaRecorder = recorder;
-
-        const btn = document.getElementById('btn-voice-recorder');
-        if (btn) btn.textContent = '⏹️ Parar Gravação';
-
-        showToast('🎙️ Gravando sua voz... Fale: "Olá, bem-vindo à Bike in House, a oficina que vai até você."', 'info');
-
-        recorder.ondataavailable = (event) => {
-          if (event.data && event.data.size > 0) {
-            recordedChunks.push(event.data);
-          }
-        };
-
-        recorder.onstop = () => {
-          try {
-            stream.getTracks().forEach(track => track.stop());
-          } catch (e) {}
-
-          if (btn) btn.textContent = '🎙️ Minha Voz';
-          activeMediaRecorder = null;
-
-          if (recordedChunks.length === 0) return;
-
-          const blob = new Blob(recordedChunks, { type: recorder.mimeType || 'audio/webm' });
-          const reader = new FileReader();
-          reader.onloadend = () => {
-            const base64Audio = reader.result;
-            if (typeof base64Audio === 'string') {
-              customVoiceAudioUrl = base64Audio;
-              try {
-                localStorage.setItem(CUSTOM_VOICE_STORAGE_KEY, base64Audio);
-              } catch (storageErr) {
-                // Caso o áudio seja grande para o localStorage, mantém na sessão atual
-              }
-              showToast('✅ Sua voz foi salva! Tocando agora...', 'success');
-              playCustomVoiceIfAvailable();
-            }
-          };
-          reader.readAsDataURL(blob);
-        };
-
-        recorder.start();
-
-        // Encerra automaticamente após 7 segundos caso o usuário não clique em parar
-        setTimeout(() => {
-          if (activeMediaRecorder && activeMediaRecorder.state === 'recording') {
-            activeMediaRecorder.stop();
-          }
-        }, 7000);
-      } catch (err) {
-        const btn = document.getElementById('btn-voice-recorder');
-        if (btn) btn.textContent = '🎙️ Minha Voz';
-        activeMediaRecorder = null;
-        showToast('Não foi possível acessar o microfone. Mantendo a locução clara padrão.', 'error');
-      }
-    }
-
-    function selectBestPtBrVoice(voices) {
-      if (!Array.isArray(voices) || voices.length === 0) return null;
-
-      const ptVoices = voices.filter(v => {
-        const lang = (v.lang || '').toLowerCase();
-        return lang === 'pt-br' || lang.startsWith('pt-') || lang === 'pt';
-      });
-
-      if (ptVoices.length === 0) return null;
-
-      const isClearlyRobotic = (name) => {
-        const n = (name || '').toLowerCase();
-        return n.includes('espeak') || n.includes('festival') || n.includes('robot') || n.includes('flite');
-      };
-
-      const nonRobotic = ptVoices.filter(v => !isClearlyRobotic(v.name));
-      const pool = nonRobotic.length > 0 ? nonRobotic : ptVoices;
-
-      const priorityMatchers = [
-        (n) => n.includes('natural') && n.includes('pt-br'),
-        (n) => n.includes('natural'),
-        (n) => n.includes('neural'),
-        (n) => n.includes('google') && (n.includes('brasil') || n.includes('português') || n.includes('portugues')),
-        (n) => n.includes('google'),
-        (n) => n.includes('microsoft') && (n.includes('francisca') || n.includes('antonio') || n.includes('antônio') || n.includes('thalita')),
-        (n) => n.includes('microsoft'),
-        (n) => n.includes('luciana') || n.includes('felipe') || n.includes('fernanda') || n.includes('vitoria') || n.includes('vitória')
-      ];
-
-      for (const matchFn of priorityMatchers) {
-        const found = pool.find(v => matchFn((v.name || '').toLowerCase()));
-        if (found) return found;
-      }
-
-      const exactBr = pool.find(v => (v.lang || '').toLowerCase() === 'pt-br');
-      return exactBr || pool[0];
-    }
-
-    function splitIntoNaturalChunks(text) {
-      const normalized = normalizeBrandPronunciationForSpeech(text);
-      if (!normalized) return [];
-
-      // Mantém a frase inteira quando curta para evitar cortes ou gagueiras entre trechos
-      if (normalized.length <= 125) {
-        return [normalized];
-      }
-
-      return normalized
-        .split(/(?<=[.!?])\s+/)
-        .map(s => s.trim())
-        .filter(Boolean);
-    }
-
-    function speakAnnouncer(text, options = {}) {
-      const { preferCustomVoice = false } = options;
-      try {
-        if (preferCustomVoice && playCustomVoiceIfAvailable()) {
-          return;
-        }
-
-        const cleanText = normalizeBrandPronunciationForSpeech(text);
-        if (!cleanText) return;
-
-        // Toca um sinal suave de confirmação para garantir feedback auditivo no preview
-        soundEngine.ringBikeBell(true);
-
-        if (!('speechSynthesis' in window) || typeof SpeechSynthesisUtterance === 'undefined') {
-          showToast(`🔊 ${cleanText}`, 'info');
-          return;
-        }
-
-        const chunks = splitIntoNaturalChunks(cleanText);
-        if (chunks.length === 0) return;
-
-        try {
-          window.speechSynthesis.cancel();
-          window.speechSynthesis.resume();
-        } catch (e) {}
-
-        const voices = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
-        const chosenVoice = selectBestPtBrVoice(voices);
-
-        let index = 0;
-
-        const speakNext = () => {
-          if (index >= chunks.length) return;
-          const chunk = chunks[index++];
-
-          try {
-            const utterance = new SpeechSynthesisUtterance(chunk);
-            utterance.lang = chosenVoice && chosenVoice.lang ? chosenVoice.lang : 'pt-BR';
-            if (chosenVoice) {
-              utterance.voice = chosenVoice;
-            }
-            utterance.rate = 0.95;
-            utterance.pitch = 1.0;
-            utterance.volume = 1.0;
-
-            utterance.onend = () => {
-              if (index < chunks.length) {
-                setTimeout(speakNext, 180);
-              }
-            };
-
-            utterance.onerror = () => {
-              if (index < chunks.length) {
-                setTimeout(speakNext, 160);
-              }
-            };
-
-            window.speechSynthesis.speak(utterance);
-          } catch (err) {}
-        };
-
-        // Pequeno atraso após resume/cancel evita engolir a primeira sílaba em alguns navegadores
-        setTimeout(speakNext, 90);
-      } catch (err) {
-        soundEngine.ringBikeBell(true);
-      }
-    }
-
-    try {
-      if ('speechSynthesis' in window) {
-        window.speechSynthesis.onvoiceschanged = () => {
-          try { window.speechSynthesis.getVoices(); } catch (e) {}
-        };
-      }
-    } catch (err) {}
+    // Campainha em qualquer clique/toque na pagina
+    document.addEventListener('click', () => {
+      soundEngine.ringBikeBell(false);
+    }, true);
 
     /* =========================================================================
        5. PARTÍCULAS DE AMBIENTE (VERDE NÉON & CARBONO)
@@ -3263,22 +2554,13 @@
       animateCanvas();
       renderServicesCatalog();
       updateProgressAndBadges();
-      loadSavedCustomVoice();
 
       try {
         const todayIso = new Date().toISOString().split('T')[0];
         document.getElementById('input-date').setAttribute('min', todayIso);
       } catch (err) {}
 
-      document.getElementById('btn-voice-recorder').addEventListener('click', () => {
-        soundEngine.initAndStart();
-        toggleVoiceRecording();
-      });
 
-      document.getElementById('btn-test-voice').addEventListener('click', () => {
-        soundEngine.initAndStart();
-        speakAnnouncer("Olá, bem-vindo à Bike in House, a oficina que vai até você.", { preferCustomVoice: true });
-      });
 
       document.getElementById('btn-start-app').addEventListener('click', () => {
         soundEngine.initAndStart();
@@ -3288,9 +2570,6 @@
         document.getElementById('splash-screen').classList.add('hidden');
         document.getElementById('rules-screen').classList.remove('hidden');
 
-        setTimeout(() => {
-          speakAnnouncer("Olá, bem-vindo à Bike in House, a oficina que vai até você.", { preferCustomVoice: true });
-        }, 320);
       });
 
       document.getElementById('btn-accept-rules').addEventListener('click', () => {
@@ -3532,7 +2811,6 @@
         }
 
         soundEngine.ringBikeBell(false);
-        speakAnnouncer("Obrigado pela confiança! Vamos deixar sua bike in house pronta para rodar.");
 
         const message = buildWhatsAppMessage();
         const waUrl = `https://wa.me/5551995556632?text=${encodeURIComponent(message)}`;
@@ -3552,6 +2830,7 @@
       });
     };
   </script>
+
 
   <!-- MUSICA DE FUNDO: "Oficina na Bagagem" — toca em loop, volume subindo
        gradualmente ate o maximo em 2 segundos, somente apos o primeiro
