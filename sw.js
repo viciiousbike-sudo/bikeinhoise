@@ -1,10 +1,11 @@
-const CACHE_NAME = 'bikeinhouse-v5-enquadramento';
+const CACHE_NAME = 'bikeinhouse-v6-musica';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
   './manifest.json',
   './privacidade.html',
-  './icon-512.png'
+  './icon-512.png',
+  './assets/musica-bikeinhouse.mp3'
 ];
 
 self.addEventListener('install', (event) => {
