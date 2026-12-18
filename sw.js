@@ -1,4 +1,4 @@
-const CACHE_NAME = 'bikeinhouse-v8-rolagem-topo';
+const CACHE_NAME = 'bikeinhouse-v9-selo-ampliar-pequeno';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
