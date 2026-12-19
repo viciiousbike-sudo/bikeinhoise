@@ -1412,6 +1412,8 @@
       .loja-comprar { font-size: 14px; padding: 12px 10px; }
       .loja-selo { font-size: 12px; padding: 4px 9px; top: 8px; left: 8px; }
     }
+    .loja-frete { margin: 0; color: #39ff14; font-size: 10px; font-weight: 800; }
+    @media (min-width: 560px) { .loja-frete { font-size: 12px; } }
     .loja-card.oculto { display: none; }
     /* Busca + botão Filtrar da loja (pedido 2026-12-19) */
     .loja-filtrar-wrap { margin-top: 12px; }
@@ -1630,7 +1632,7 @@
             </button>
             <div class="loja-filtrar-painel" id="loja-filtrar-painel" role="group" aria-label="Opções de filtro" hidden>
               <button type="button" class="loja-filtro-btn ativo" data-filtro="padrao" data-rotulo="Todos" aria-pressed="true"><span>Todos</span><span class="loja-filtro-check" aria-hidden="true">✓</span></button>
-              <button type="button" class="loja-filtro-btn" data-filtro="promocoes" data-rotulo="Promoções" aria-pressed="false"><span>Promoções (maior desconto primeiro)</span><span class="loja-filtro-check" aria-hidden="true">✓</span></button>
+              <button type="button" class="loja-filtro-btn" data-filtro="promocoes" data-rotulo="Promoções" aria-pressed="false"><span>Promoções</span><span class="loja-filtro-check" aria-hidden="true">✓</span></button>
               <button type="button" class="loja-filtro-btn" data-filtro="menor" data-rotulo="Menor preço" aria-pressed="false"><span>Menor preço</span><span class="loja-filtro-check" aria-hidden="true">✓</span></button>
               <button type="button" class="loja-filtro-btn" data-filtro="maior" data-rotulo="Maior preço" aria-pressed="false"><span>Maior preço</span><span class="loja-filtro-check" aria-hidden="true">✓</span></button>
             </div>
@@ -1648,6 +1650,7 @@
               <p class="loja-de">De <s>R$ 1.499,00</s></p>
               <p class="loja-por">R$ 944,10 <small>no Pix</small></p>
               <p class="loja-obs">R$ 1.049,00 em até 12x de R$ 87,42 sem juros</p>
+              <p class="loja-frete">Frete grátis</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
@@ -1661,6 +1664,7 @@
               <p class="loja-de">De <s>R$ 799,00</s></p>
               <p class="loja-por">R$ 494,10 <small>no Pix</small></p>
               <p class="loja-obs">R$ 549,00 em até 12x de R$ 45,75 sem juros</p>
+              <p class="loja-frete">Frete grátis</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
@@ -1674,6 +1678,7 @@
               <p class="loja-de">De <s>R$ 1.199,00</s></p>
               <p class="loja-por">R$ 755,10 <small>no Pix</small></p>
               <p class="loja-obs">R$ 839,00 em até 12x de R$ 69,92 sem juros</p>
+              <p class="loja-frete">Frete grátis</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
@@ -1685,6 +1690,7 @@
               <p class="loja-nome">Camiseta Columbia Basica Bordado Masculina Preta</p>
               <p class="loja-por">R$ 206,10 <small>no Pix</small></p>
               <p class="loja-obs">R$ 229,00 em até 12x de R$ 19,08 sem juros</p>
+              <p class="loja-frete">Frete grátis</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
@@ -1698,6 +1704,7 @@
               <p class="loja-de">De <s>R$ 1.399,00</s></p>
               <p class="loja-por">R$ 755,10 <small>no Pix</small></p>
               <p class="loja-obs">R$ 839,00 em até 12x de R$ 69,92 sem juros</p>
+              <p class="loja-frete">Frete grátis</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
@@ -1711,6 +1718,7 @@
               <p class="loja-de">De <s>R$ 799,00</s></p>
               <p class="loja-por">R$ 494,10 <small>no Pix</small></p>
               <p class="loja-obs">R$ 549,00 em até 12x de R$ 45,75 sem juros</p>
+              <p class="loja-frete">Frete grátis</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
@@ -1724,6 +1732,7 @@
               <p class="loja-de">De <s>R$ 1.199,00</s></p>
               <p class="loja-por">R$ 755,10 <small>no Pix</small></p>
               <p class="loja-obs">R$ 839,00 em até 12x de R$ 69,92 sem juros</p>
+              <p class="loja-frete">Frete grátis</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
@@ -1737,6 +1746,7 @@
               <p class="loja-de">De <s>R$ 1.399,00</s></p>
               <p class="loja-por">R$ 881,10 <small>no Pix</small></p>
               <p class="loja-obs">R$ 979,00 em até 12x de R$ 81,58 sem juros</p>
+              <p class="loja-frete">Frete grátis</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
@@ -1750,6 +1760,7 @@
               <p class="loja-de">De <s>R$ 1.399,00</s></p>
               <p class="loja-por">R$ 881,10 <small>no Pix</small></p>
               <p class="loja-obs">R$ 979,00 em até 12x de R$ 81,58 sem juros</p>
+              <p class="loja-frete">Frete grátis</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
@@ -1763,6 +1774,7 @@
               <p class="loja-de">De <s>R$ 1.399,00</s></p>
               <p class="loja-por">R$ 881,10 <small>no Pix</small></p>
               <p class="loja-obs">R$ 979,00 em até 12x de R$ 81,58 sem juros</p>
+              <p class="loja-frete">Frete grátis</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
@@ -1776,6 +1788,7 @@
               <p class="loja-de">De <s>R$ 1.399,00</s></p>
               <p class="loja-por">R$ 881,10 <small>no Pix</small></p>
               <p class="loja-obs">R$ 979,00 em até 12x de R$ 81,58 sem juros</p>
+              <p class="loja-frete">Frete grátis</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
@@ -1789,6 +1802,7 @@
               <p class="loja-de">De <s>R$ 1.399,00</s></p>
               <p class="loja-por">R$ 881,10 <small>no Pix</small></p>
               <p class="loja-obs">R$ 979,00 em até 12x de R$ 81,58 sem juros</p>
+              <p class="loja-frete">Frete grátis</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
@@ -1802,6 +1816,7 @@
               <p class="loja-de">De <s>R$ 1.399,00</s></p>
               <p class="loja-por">R$ 881,10 <small>no Pix</small></p>
               <p class="loja-obs">R$ 979,00 em até 12x de R$ 81,58 sem juros</p>
+              <p class="loja-frete">Frete grátis</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
@@ -1815,6 +1830,7 @@
               <p class="loja-de">De <s>R$ 599,00</s></p>
               <p class="loja-por">R$ 404,10 <small>no Pix</small></p>
               <p class="loja-obs">R$ 449,00 em até 12x de R$ 37,42 sem juros</p>
+              <p class="loja-frete">Frete grátis</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
@@ -1828,6 +1844,7 @@
               <p class="loja-de">De <s>R$ 599,00</s></p>
               <p class="loja-por">R$ 404,10 <small>no Pix</small></p>
               <p class="loja-obs">R$ 449,00 em até 12x de R$ 37,42 sem juros</p>
+              <p class="loja-frete">Frete grátis</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
@@ -1841,6 +1858,7 @@
               <p class="loja-de">De <s>R$ 599,00</s></p>
               <p class="loja-por">R$ 404,10 <small>no Pix</small></p>
               <p class="loja-obs">R$ 449,00 em até 12x de R$ 37,42 sem juros</p>
+              <p class="loja-frete">Frete grátis</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
@@ -1854,6 +1872,7 @@
               <p class="loja-de">De <s>R$ 1.199,00</s></p>
               <p class="loja-por">R$ 809,10 <small>no Pix</small></p>
               <p class="loja-obs">R$ 899,00 em até 12x de R$ 74,92 sem juros</p>
+              <p class="loja-frete">Frete grátis</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
@@ -1867,6 +1886,7 @@
               <p class="loja-de">De <s>R$ 1.199,00</s></p>
               <p class="loja-por">R$ 809,10 <small>no Pix</small></p>
               <p class="loja-obs">R$ 899,00 em até 12x de R$ 74,92 sem juros</p>
+              <p class="loja-frete">Frete grátis</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
@@ -1880,6 +1900,7 @@
               <p class="loja-de">De <s>R$ 1.299,00</s></p>
               <p class="loja-por">R$ 899,10 <small>no Pix</small></p>
               <p class="loja-obs">R$ 999,00 em até 12x de R$ 83,25 sem juros</p>
+              <p class="loja-frete">Frete grátis</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
@@ -1893,6 +1914,7 @@
               <p class="loja-de">De <s>R$ 1.299,00</s></p>
               <p class="loja-por">R$ 899,10 <small>no Pix</small></p>
               <p class="loja-obs">R$ 999,00 em até 12x de R$ 83,25 sem juros</p>
+              <p class="loja-frete">Frete grátis</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
@@ -1906,6 +1928,7 @@
               <p class="loja-de">De <s>R$ 1.299,00</s></p>
               <p class="loja-por">R$ 899,10 <small>no Pix</small></p>
               <p class="loja-obs">R$ 999,00 em até 12x de R$ 83,25 sem juros</p>
+              <p class="loja-frete">Frete grátis</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
@@ -1919,6 +1942,7 @@
               <p class="loja-de">De <s>R$ 1.299,00</s></p>
               <p class="loja-por">R$ 899,10 <small>no Pix</small></p>
               <p class="loja-obs">R$ 999,00 em até 12x de R$ 83,25 sem juros</p>
+              <p class="loja-frete">Frete grátis</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
@@ -1932,6 +1956,7 @@
               <p class="loja-de">De <s>R$ 1.299,00</s></p>
               <p class="loja-por">R$ 899,10 <small>no Pix</small></p>
               <p class="loja-obs">R$ 999,00 em até 12x de R$ 83,25 sem juros</p>
+              <p class="loja-frete">Frete grátis</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
@@ -1945,6 +1970,7 @@
               <p class="loja-de">De <s>R$ 1.299,00</s></p>
               <p class="loja-por">R$ 899,10 <small>no Pix</small></p>
               <p class="loja-obs">R$ 999,00 em até 12x de R$ 83,25 sem juros</p>
+              <p class="loja-frete">Frete grátis</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
@@ -1958,6 +1984,7 @@
               <p class="loja-de">De <s>R$ 1.299,00</s></p>
               <p class="loja-por">R$ 899,10 <small>no Pix</small></p>
               <p class="loja-obs">R$ 999,00 em até 12x de R$ 83,25 sem juros</p>
+              <p class="loja-frete">Frete grátis</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
@@ -1971,6 +1998,7 @@
               <p class="loja-de">De <s>R$ 1.299,00</s></p>
               <p class="loja-por">R$ 899,10 <small>no Pix</small></p>
               <p class="loja-obs">R$ 999,00 em até 12x de R$ 83,25 sem juros</p>
+              <p class="loja-frete">Frete grátis</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
@@ -1984,6 +2012,7 @@
               <p class="loja-de">De <s>R$ 1.299,00</s></p>
               <p class="loja-por">R$ 899,10 <small>no Pix</small></p>
               <p class="loja-obs">R$ 999,00 em até 12x de R$ 83,25 sem juros</p>
+              <p class="loja-frete">Frete grátis</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
@@ -1997,6 +2026,7 @@
               <p class="loja-de">De <s>R$ 1.299,00</s></p>
               <p class="loja-por">R$ 899,10 <small>no Pix</small></p>
               <p class="loja-obs">R$ 999,00 em até 12x de R$ 83,25 sem juros</p>
+              <p class="loja-frete">Frete grátis</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
@@ -2010,6 +2040,7 @@
               <p class="loja-de">De <s>R$ 1.299,00</s></p>
               <p class="loja-por">R$ 899,10 <small>no Pix</small></p>
               <p class="loja-obs">R$ 999,00 em até 12x de R$ 83,25 sem juros</p>
+              <p class="loja-frete">Frete grátis</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
@@ -2023,6 +2054,7 @@
               <p class="loja-de">De <s>R$ 1.299,00</s></p>
               <p class="loja-por">R$ 899,10 <small>no Pix</small></p>
               <p class="loja-obs">R$ 999,00 em até 12x de R$ 83,25 sem juros</p>
+              <p class="loja-frete">Frete grátis</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
@@ -2036,6 +2068,7 @@
               <p class="loja-de">De <s>R$ 1.299,00</s></p>
               <p class="loja-por">R$ 899,10 <small>no Pix</small></p>
               <p class="loja-obs">R$ 999,00 em até 12x de R$ 83,25 sem juros</p>
+              <p class="loja-frete">Frete grátis</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
@@ -2049,6 +2082,7 @@
               <p class="loja-de">De <s>R$ 1.399,00</s></p>
               <p class="loja-por">R$ 989,10 <small>no Pix</small></p>
               <p class="loja-obs">R$ 1.099,00 em até 12x de R$ 91,58 sem juros</p>
+              <p class="loja-frete">Frete grátis</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
@@ -2062,6 +2096,7 @@
               <p class="loja-de">De <s>R$ 1.399,00</s></p>
               <p class="loja-por">R$ 989,10 <small>no Pix</small></p>
               <p class="loja-obs">R$ 1.099,00 em até 12x de R$ 91,58 sem juros</p>
+              <p class="loja-frete">Frete grátis</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
@@ -2075,6 +2110,7 @@
               <p class="loja-de">De <s>R$ 1.399,00</s></p>
               <p class="loja-por">R$ 989,10 <small>no Pix</small></p>
               <p class="loja-obs">R$ 1.099,00 em até 12x de R$ 91,58 sem juros</p>
+              <p class="loja-frete">Frete grátis</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
@@ -2088,6 +2124,7 @@
               <p class="loja-de">De <s>R$ 1.399,00</s></p>
               <p class="loja-por">R$ 989,10 <small>no Pix</small></p>
               <p class="loja-obs">R$ 1.099,00 em até 12x de R$ 91,58 sem juros</p>
+              <p class="loja-frete">Frete grátis</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
@@ -2101,6 +2138,7 @@
               <p class="loja-de">De <s>R$ 999,00</s></p>
               <p class="loja-por">R$ 719,10 <small>no Pix</small></p>
               <p class="loja-obs">R$ 799,00 em até 12x de R$ 66,58 sem juros</p>
+              <p class="loja-frete">Frete grátis</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
@@ -2114,6 +2152,7 @@
               <p class="loja-de">De <s>R$ 999,00</s></p>
               <p class="loja-por">R$ 719,10 <small>no Pix</small></p>
               <p class="loja-obs">R$ 799,00 em até 12x de R$ 66,58 sem juros</p>
+              <p class="loja-frete">Frete grátis</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
@@ -2127,6 +2166,7 @@
               <p class="loja-de">De <s>R$ 1.199,00</s></p>
               <p class="loja-por">R$ 863,10 <small>no Pix</small></p>
               <p class="loja-obs">R$ 959,00 em até 12x de R$ 79,92 sem juros</p>
+              <p class="loja-frete">Frete grátis</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
@@ -2140,6 +2180,7 @@
               <p class="loja-de">De <s>R$ 1.399,00</s></p>
               <p class="loja-por">R$ 1.007,10 <small>no Pix</small></p>
               <p class="loja-obs">R$ 1.119,00 em até 12x de R$ 93,25 sem juros</p>
+              <p class="loja-frete">Frete grátis</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
@@ -2153,6 +2194,7 @@
               <p class="loja-de">De <s>R$ 1.399,00</s></p>
               <p class="loja-por">R$ 1.007,10 <small>no Pix</small></p>
               <p class="loja-obs">R$ 1.119,00 em até 12x de R$ 93,25 sem juros</p>
+              <p class="loja-frete">Frete grátis</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
@@ -2166,6 +2208,7 @@
               <p class="loja-de">De <s>R$ 1.399,00</s></p>
               <p class="loja-por">R$ 1.007,10 <small>no Pix</small></p>
               <p class="loja-obs">R$ 1.119,00 em até 12x de R$ 93,25 sem juros</p>
+              <p class="loja-frete">Frete grátis</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
@@ -2179,6 +2222,7 @@
               <p class="loja-de">De <s>R$ 1.399,00</s></p>
               <p class="loja-por">R$ 1.007,10 <small>no Pix</small></p>
               <p class="loja-obs">R$ 1.119,00 em até 12x de R$ 93,25 sem juros</p>
+              <p class="loja-frete">Frete grátis</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
@@ -2192,6 +2236,7 @@
               <p class="loja-de">De <s>R$ 1.399,00</s></p>
               <p class="loja-por">R$ 1.007,10 <small>no Pix</small></p>
               <p class="loja-obs">R$ 1.119,00 em até 12x de R$ 93,25 sem juros</p>
+              <p class="loja-frete">Frete grátis</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
@@ -2205,6 +2250,7 @@
               <p class="loja-de">De <s>R$ 1.499,00</s></p>
               <p class="loja-por">R$ 1.079,10 <small>no Pix</small></p>
               <p class="loja-obs">R$ 1.199,00 em até 12x de R$ 99,92 sem juros</p>
+              <p class="loja-frete">Frete grátis</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
@@ -2218,6 +2264,7 @@
               <p class="loja-de">De <s>R$ 1.399,00</s></p>
               <p class="loja-por">R$ 1.007,10 <small>no Pix</small></p>
               <p class="loja-obs">R$ 1.119,00 em até 12x de R$ 93,25 sem juros</p>
+              <p class="loja-frete">Frete grátis</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
@@ -2231,6 +2278,7 @@
               <p class="loja-de">De <s>R$ 1.499,00</s></p>
               <p class="loja-por">R$ 1.079,10 <small>no Pix</small></p>
               <p class="loja-obs">R$ 1.199,00 em até 12x de R$ 99,92 sem juros</p>
+              <p class="loja-frete">Frete grátis</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
@@ -2244,6 +2292,7 @@
               <p class="loja-de">De <s>R$ 1.099,00</s></p>
               <p class="loja-por">R$ 809,10 <small>no Pix</small></p>
               <p class="loja-obs">R$ 899,00 em até 12x de R$ 74,92 sem juros</p>
+              <p class="loja-frete">Frete grátis</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
@@ -2257,6 +2306,7 @@
               <p class="loja-de">De <s>R$ 1.299,00</s></p>
               <p class="loja-por">R$ 989,10 <small>no Pix</small></p>
               <p class="loja-obs">R$ 1.099,00 em até 12x de R$ 91,58 sem juros</p>
+              <p class="loja-frete">Frete grátis</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
@@ -2270,6 +2320,7 @@
               <p class="loja-de">De <s>R$ 1.299,00</s></p>
               <p class="loja-por">R$ 989,10 <small>no Pix</small></p>
               <p class="loja-obs">R$ 1.099,00 em até 12x de R$ 91,58 sem juros</p>
+              <p class="loja-frete">Frete grátis</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
@@ -2283,6 +2334,7 @@
               <p class="loja-de">De <s>R$ 1.299,00</s></p>
               <p class="loja-por">R$ 989,10 <small>no Pix</small></p>
               <p class="loja-obs">R$ 1.099,00 em até 12x de R$ 91,58 sem juros</p>
+              <p class="loja-frete">Frete grátis</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
@@ -2296,6 +2348,7 @@
               <p class="loja-de">De <s>R$ 1.299,00</s></p>
               <p class="loja-por">R$ 989,10 <small>no Pix</small></p>
               <p class="loja-obs">R$ 1.099,00 em até 12x de R$ 91,58 sem juros</p>
+              <p class="loja-frete">Frete grátis</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
@@ -2309,6 +2362,7 @@
               <p class="loja-de">De <s>R$ 1.299,00</s></p>
               <p class="loja-por">R$ 989,10 <small>no Pix</small></p>
               <p class="loja-obs">R$ 1.099,00 em até 12x de R$ 91,58 sem juros</p>
+              <p class="loja-frete">Frete grátis</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
@@ -2322,6 +2376,7 @@
               <p class="loja-de">De <s>R$ 1.299,00</s></p>
               <p class="loja-por">R$ 989,10 <small>no Pix</small></p>
               <p class="loja-obs">R$ 1.099,00 em até 12x de R$ 91,58 sem juros</p>
+              <p class="loja-frete">Frete grátis</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
@@ -2335,6 +2390,7 @@
               <p class="loja-de">De <s>R$ 1.299,00</s></p>
               <p class="loja-por">R$ 989,10 <small>no Pix</small></p>
               <p class="loja-obs">R$ 1.099,00 em até 12x de R$ 91,58 sem juros</p>
+              <p class="loja-frete">Frete grátis</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
@@ -2348,6 +2404,7 @@
               <p class="loja-de">De <s>R$ 1.299,00</s></p>
               <p class="loja-por">R$ 989,10 <small>no Pix</small></p>
               <p class="loja-obs">R$ 1.099,00 em até 12x de R$ 91,58 sem juros</p>
+              <p class="loja-frete">Frete grátis</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
@@ -2361,6 +2418,7 @@
               <p class="loja-de">De <s>R$ 1.299,00</s></p>
               <p class="loja-por">R$ 989,10 <small>no Pix</small></p>
               <p class="loja-obs">R$ 1.099,00 em até 12x de R$ 91,58 sem juros</p>
+              <p class="loja-frete">Frete grátis</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
@@ -2372,6 +2430,7 @@
               <p class="loja-nome">Tênis On Running Cloud 6 Masculino Preto</p>
               <p class="loja-por">R$ 899,10 <small>no Pix</small></p>
               <p class="loja-obs">R$ 999,00 em até 12x de R$ 83,25 sem juros</p>
+              <p class="loja-frete">Frete grátis</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
@@ -2383,6 +2442,7 @@
               <p class="loja-nome">Tênis New Balance 530 Feminino Cinza</p>
               <p class="loja-por">R$ 674,10 <small>no Pix</small></p>
               <p class="loja-obs">R$ 749,00 em até 12x de R$ 62,42 sem juros</p>
+              <p class="loja-frete">Frete grátis</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
@@ -2394,6 +2454,7 @@
               <p class="loja-nome">Tênis Olympikus Corre 5 Bege</p>
               <p class="loja-por">R$ 539,10 <small>no Pix</small></p>
               <p class="loja-obs">R$ 599,00 em até 12x de R$ 49,92 sem juros</p>
+              <p class="loja-frete">Frete grátis</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
@@ -2405,6 +2466,7 @@
               <p class="loja-nome">Bota Skechers Escape Plan Feminina Preta</p>
               <p class="loja-por">R$ 539,10 <small>no Pix</small></p>
               <p class="loja-obs">R$ 599,00 em até 12x de R$ 49,92 sem juros</p>
+              <p class="loja-frete">Frete grátis</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
@@ -2416,6 +2478,7 @@
               <p class="loja-nome">Tênis Adidas Duramo Speed 2 Preto</p>
               <p class="loja-por">R$ 539,10 <small>no Pix</small></p>
               <p class="loja-obs">R$ 599,00 em até 12x de R$ 49,92 sem juros</p>
+              <p class="loja-frete">Frete grátis</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
@@ -2427,6 +2490,7 @@
               <p class="loja-nome">Jaqueta Columbia Watertight II Masculina Preta</p>
               <p class="loja-por">R$ 854,10 <small>no Pix</small></p>
               <p class="loja-obs">R$ 949,00 em até 12x de R$ 79,08 sem juros</p>
+              <p class="loja-frete">Frete grátis</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
@@ -2438,6 +2502,7 @@
               <p class="loja-nome">Tênis Asics Gel-Nagoya 8 Masculino Cinza</p>
               <p class="loja-por">R$ 494,10 <small>no Pix</small></p>
               <p class="loja-obs">R$ 549,00 em até 12x de R$ 45,75 sem juros</p>
+              <p class="loja-frete">Frete grátis</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
@@ -2449,6 +2514,7 @@
               <p class="loja-nome">Chuteira Futsal Joma Top Flex Jr Infantil Preta</p>
               <p class="loja-por">R$ 296,10 <small>no Pix</small></p>
               <p class="loja-obs">R$ 329,00 em até 12x de R$ 27,42 sem juros</p>
+              <p class="loja-frete">Frete grátis</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
@@ -2460,6 +2526,7 @@
               <p class="loja-nome">Tênis Fila Racer Speedzone Feminino Azul e Rosa</p>
               <p class="loja-por">R$ 539,10 <small>no Pix</small></p>
               <p class="loja-obs">R$ 599,00 em até 12x de R$ 49,92 sem juros</p>
+              <p class="loja-frete">Frete grátis</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
@@ -2471,6 +2538,7 @@
               <p class="loja-nome">Tênis Mizuno CSD Sport Feminino Branco</p>
               <p class="loja-por">R$ 449,10 <small>no Pix</small></p>
               <p class="loja-obs">R$ 499,00 em até 12x de R$ 41,58 sem juros</p>
+              <p class="loja-frete">Frete grátis</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
@@ -2482,6 +2550,7 @@
               <p class="loja-nome">Bota Salomon X Ultra Pioneer MID GTX Masculina Preta</p>
               <p class="loja-por">R$ 1.349,10 <small>no Pix</small></p>
               <p class="loja-obs">R$ 1.499,00 em até 12x de R$ 124,92 sem juros</p>
+              <p class="loja-frete">Frete grátis</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
@@ -2493,6 +2562,7 @@
               <p class="loja-nome">Tênis Puma Carina Feminino Rosa</p>
               <p class="loja-por">R$ 386,10 <small>no Pix</small></p>
               <p class="loja-obs">R$ 429,00 em até 12x de R$ 35,75 sem juros</p>
+              <p class="loja-frete">Frete grátis</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
@@ -2504,6 +2574,7 @@
               <p class="loja-nome">Tênis On Running Cloud 6 Masculino Preto e Branco</p>
               <p class="loja-por">R$ 899,10 <small>no Pix</small></p>
               <p class="loja-obs">R$ 999,00 em até 12x de R$ 83,25 sem juros</p>
+              <p class="loja-frete">Frete grátis</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
@@ -2515,6 +2586,7 @@
               <p class="loja-nome">Tênis New Balance 530 Cinza</p>
               <p class="loja-por">R$ 674,10 <small>no Pix</small></p>
               <p class="loja-obs">R$ 749,00 em até 12x de R$ 62,42 sem juros</p>
+              <p class="loja-frete">Frete grátis</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
@@ -2526,6 +2598,7 @@
               <p class="loja-nome">Tênis Olympikus Corre 5 Cinza</p>
               <p class="loja-por">R$ 539,10 <small>no Pix</small></p>
               <p class="loja-obs">R$ 599,00 em até 12x de R$ 49,92 sem juros</p>
+              <p class="loja-frete">Frete grátis</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
@@ -2537,6 +2610,7 @@
               <p class="loja-nome">Tênis Skechers Go Walk Glide-Step 2.0 Feminino Azul</p>
               <p class="loja-por">R$ 539,10 <small>no Pix</small></p>
               <p class="loja-obs">R$ 599,00 em até 12x de R$ 49,92 sem juros</p>
+              <p class="loja-frete">Frete grátis</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
@@ -2548,6 +2622,7 @@
               <p class="loja-nome">Tênis Adidas Adizero Drive RC Masculino Preto</p>
               <p class="loja-por">R$ 809,10 <small>no Pix</small></p>
               <p class="loja-obs">R$ 899,00 em até 12x de R$ 74,92 sem juros</p>
+              <p class="loja-frete">Frete grátis</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
@@ -2559,6 +2634,7 @@
               <p class="loja-nome">Tênis Columbia Crestwood Waterproof Masculino Marrom</p>
               <p class="loja-por">R$ 809,10 <small>no Pix</small></p>
               <p class="loja-obs">R$ 899,00 em até 12x de R$ 74,92 sem juros</p>
+              <p class="loja-frete">Frete grátis</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
@@ -2570,6 +2646,7 @@
               <p class="loja-nome">Tênis Asics Gel-Kayano 33 Masculino Branco</p>
               <p class="loja-por">R$ 1.169,10 <small>no Pix</small></p>
               <p class="loja-obs">R$ 1.299,00 em até 12x de R$ 108,25 sem juros</p>
+              <p class="loja-frete">Frete grátis</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
@@ -2581,6 +2658,7 @@
               <p class="loja-nome">Chuteira Futsal Joma Top Flex Rebound White</p>
               <p class="loja-por">R$ 692,10 <small>no Pix</small></p>
               <p class="loja-obs">R$ 769,00 em até 12x de R$ 64,08 sem juros</p>
+              <p class="loja-frete">Frete grátis</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
@@ -2592,6 +2670,7 @@
               <p class="loja-nome">Tênis Fila Racer Speedzone Masculino Vermelho</p>
               <p class="loja-por">R$ 539,10 <small>no Pix</small></p>
               <p class="loja-obs">R$ 599,00 em até 12x de R$ 49,92 sem juros</p>
+              <p class="loja-frete">Frete grátis</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
@@ -2603,6 +2682,7 @@
               <p class="loja-nome">Tênis Mizuno Neo Aura Knit Masculino Azul</p>
               <p class="loja-por">R$ 719,10 <small>no Pix</small></p>
               <p class="loja-obs">R$ 799,00 em até 12x de R$ 66,58 sem juros</p>
+              <p class="loja-frete">Frete grátis</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
@@ -2614,6 +2694,7 @@
               <p class="loja-nome">Bota Salomon X Ultra 4 Mid Gtx Masculina Preta</p>
               <p class="loja-por">R$ 1.664,10 <small>no Pix</small></p>
               <p class="loja-obs">R$ 1.849,00 em até 12x de R$ 154,08 sem juros</p>
+              <p class="loja-frete">Frete grátis</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
@@ -2625,6 +2706,7 @@
               <p class="loja-nome">Tênis Puma Rebound V6 Low Masculino Preto</p>
               <p class="loja-por">R$ 386,10 <small>no Pix</small></p>
               <p class="loja-obs">R$ 429,00 em até 12x de R$ 35,75 sem juros</p>
+              <p class="loja-frete">Frete grátis</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
@@ -2636,6 +2718,7 @@
               <p class="loja-nome">Tênis On Running Cloud 6 Feminino Branco</p>
               <p class="loja-por">R$ 899,10 <small>no Pix</small></p>
               <p class="loja-obs">R$ 999,00 em até 12x de R$ 83,25 sem juros</p>
+              <p class="loja-frete">Frete grátis</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
@@ -2647,6 +2730,7 @@
               <p class="loja-nome">Tênis New Balance 55 Feminino Rosa</p>
               <p class="loja-por">R$ 296,10 <small>no Pix</small></p>
               <p class="loja-obs">R$ 329,00 em até 12x de R$ 27,42 sem juros</p>
+              <p class="loja-frete">Frete grátis</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
@@ -2658,6 +2742,7 @@
               <p class="loja-nome">Tênis Olympikus Corre Turbo Masculino Vermelho</p>
               <p class="loja-por">R$ 629,10 <small>no Pix</small></p>
               <p class="loja-obs">R$ 699,00 em até 12x de R$ 58,25 sem juros</p>
+              <p class="loja-frete">Frete grátis</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
@@ -2669,6 +2754,7 @@
               <p class="loja-nome">Tênis Skechers Skech Cloud Feminino Cinza</p>
               <p class="loja-por">R$ 359,10 <small>no Pix</small></p>
               <p class="loja-obs">R$ 399,00 em até 12x de R$ 33,25 sem juros</p>
+              <p class="loja-frete">Frete grátis</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
@@ -2680,6 +2766,7 @@
               <p class="loja-nome">Tênis Adidas Advantage Base Feminino Preto</p>
               <p class="loja-por">R$ 269,10 <small>no Pix</small></p>
               <p class="loja-obs">R$ 299,00 em até 12x de R$ 24,92 sem juros</p>
+              <p class="loja-frete">Frete grátis</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
@@ -2691,6 +2778,7 @@
               <p class="loja-nome">Tênis Asics Novablast 6 Masculino Verde</p>
               <p class="loja-por">R$ 899,10 <small>no Pix</small></p>
               <p class="loja-obs">R$ 999,00 em até 12x de R$ 83,25 sem juros</p>
+              <p class="loja-frete">Frete grátis</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
@@ -2702,6 +2790,7 @@
               <p class="loja-nome">Chuteira Futsal Joma Top Flex Branca</p>
               <p class="loja-por">R$ 584,10 <small>no Pix</small></p>
               <p class="loja-obs">R$ 649,00 em até 12x de R$ 54,08 sem juros</p>
+              <p class="loja-frete">Frete grátis</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
@@ -2713,6 +2802,7 @@
               <p class="loja-nome">Tênis Fila Racer Speedzone Feminino Preto</p>
               <p class="loja-por">R$ 539,10 <small>no Pix</small></p>
               <p class="loja-obs">R$ 599,00 em até 12x de R$ 49,92 sem juros</p>
+              <p class="loja-frete">Frete grátis</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
@@ -2724,6 +2814,7 @@
               <p class="loja-nome">Tênis Mizuno Neo Zen 2 Feminino Cinza</p>
               <p class="loja-por">R$ 899,10 <small>no Pix</small></p>
               <p class="loja-obs">R$ 999,00 em até 12x de R$ 83,25 sem juros</p>
+              <p class="loja-frete">Frete grátis</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
@@ -2735,6 +2826,7 @@
               <p class="loja-nome">Bota Salomon X Ultra 5 Mid GTX Masculina Cinza</p>
               <p class="loja-por">R$ 1.664,10 <small>no Pix</small></p>
               <p class="loja-obs">R$ 1.849,00 em até 12x de R$ 154,08 sem juros</p>
+              <p class="loja-frete">Frete grátis</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
@@ -2746,6 +2838,7 @@
               <p class="loja-nome">Tênis On Running Cloud 6 Feminino Bege</p>
               <p class="loja-por">R$ 899,10 <small>no Pix</small></p>
               <p class="loja-obs">R$ 999,00 em até 12x de R$ 83,25 sem juros</p>
+              <p class="loja-frete">Frete grátis</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
@@ -2757,6 +2850,7 @@
               <p class="loja-nome">Tênis New Balance 530 Rosa</p>
               <p class="loja-por">R$ 674,10 <small>no Pix</small></p>
               <p class="loja-obs">R$ 749,00 em até 12x de R$ 62,42 sem juros</p>
+              <p class="loja-frete">Frete grátis</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
@@ -2768,6 +2862,7 @@
               <p class="loja-nome">Tênis Olympikus Corre 4 Bege</p>
               <p class="loja-por">R$ 539,10 <small>no Pix</small></p>
               <p class="loja-obs">R$ 599,00 em até 12x de R$ 49,92 sem juros</p>
+              <p class="loja-frete">Frete grátis</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
@@ -2779,6 +2874,7 @@
               <p class="loja-nome">Tênis Skechers Glide-Step Pro Masculino Preto</p>
               <p class="loja-por">R$ 539,10 <small>no Pix</small></p>
               <p class="loja-obs">R$ 599,00 em até 12x de R$ 49,92 sem juros</p>
+              <p class="loja-frete">Frete grátis</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
@@ -2790,6 +2886,7 @@
               <p class="loja-nome">Tênis Adidas Advantage Base Masculino Branco</p>
               <p class="loja-por">R$ 269,10 <small>no Pix</small></p>
               <p class="loja-obs">R$ 299,00 em até 12x de R$ 24,92 sem juros</p>
+              <p class="loja-frete">Frete grátis</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
@@ -2801,6 +2898,7 @@
               <p class="loja-nome">Camiseta Columbia Basic Logo II Branded Masculina Branca</p>
               <p class="loja-por">R$ 206,10 <small>no Pix</small></p>
               <p class="loja-obs">R$ 229,00 em até 12x de R$ 19,08 sem juros</p>
+              <p class="loja-frete">Frete grátis</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
@@ -2812,6 +2910,7 @@
               <p class="loja-nome">Tênis Asics Novablast 6 Platinum Masculino Cinza</p>
               <p class="loja-por">R$ 989,10 <small>no Pix</small></p>
               <p class="loja-obs">R$ 1.099,00 em até 12x de R$ 91,58 sem juros</p>
+              <p class="loja-frete">Frete grátis</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
@@ -2823,6 +2922,7 @@
               <p class="loja-nome">Chuteira Futsal Joma Top Flex Plus Branca</p>
               <p class="loja-por">R$ 809,10 <small>no Pix</small></p>
               <p class="loja-obs">R$ 899,00 em até 12x de R$ 74,92 sem juros</p>
+              <p class="loja-frete">Frete grátis</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
@@ -2834,6 +2934,7 @@
               <p class="loja-nome">Tênis Fila Racer T2 Xtreme Masculino Cinza</p>
               <p class="loja-por">R$ 719,10 <small>no Pix</small></p>
               <p class="loja-obs">R$ 799,00 em até 12x de R$ 66,58 sem juros</p>
+              <p class="loja-frete">Frete grátis</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
@@ -2845,6 +2946,7 @@
               <p class="loja-nome">Tênis Mizuno Wave Vitality 8 Masculino Cinza</p>
               <p class="loja-por">R$ 494,10 <small>no Pix</small></p>
               <p class="loja-obs">R$ 549,00 em até 12x de R$ 45,75 sem juros</p>
+              <p class="loja-frete">Frete grátis</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
@@ -2856,6 +2958,7 @@
               <p class="loja-nome">Bota Salomon Quest Rove GTX Masculino Preto</p>
               <p class="loja-por">R$ 1.529,10 <small>no Pix</small></p>
               <p class="loja-obs">R$ 1.699,00 em até 12x de R$ 141,58 sem juros</p>
+              <p class="loja-frete">Frete grátis</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
@@ -2867,6 +2970,7 @@
               <p class="loja-nome">Tênis On Running Cloud 6 Feminino Preto e Branco</p>
               <p class="loja-por">R$ 899,10 <small>no Pix</small></p>
               <p class="loja-obs">R$ 999,00 em até 12x de R$ 83,25 sem juros</p>
+              <p class="loja-frete">Frete grátis</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
@@ -2878,6 +2982,7 @@
               <p class="loja-nome">Tênis New Balance 530 Cinza</p>
               <p class="loja-por">R$ 674,10 <small>no Pix</small></p>
               <p class="loja-obs">R$ 749,00 em até 12x de R$ 62,42 sem juros</p>
+              <p class="loja-frete">Frete grátis</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
@@ -2889,6 +2994,7 @@
               <p class="loja-nome">Tênis Olympikus Corre 5 Preto</p>
               <p class="loja-por">R$ 539,10 <small>no Pix</small></p>
               <p class="loja-obs">R$ 599,00 em até 12x de R$ 49,92 sem juros</p>
+              <p class="loja-frete">Frete grátis</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
@@ -2900,6 +3006,7 @@
               <p class="loja-nome">Tênis Skechers Go Walk Flex Hands Up Masculino Cinza</p>
               <p class="loja-por">R$ 494,10 <small>no Pix</small></p>
               <p class="loja-obs">R$ 549,00 em até 12x de R$ 45,75 sem juros</p>
+              <p class="loja-frete">Frete grátis</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
@@ -2911,6 +3018,7 @@
               <p class="loja-nome">Tênis Adidas Advantage Base Masculino Branco</p>
               <p class="loja-por">R$ 269,10 <small>no Pix</small></p>
               <p class="loja-obs">R$ 299,00 em até 12x de R$ 24,92 sem juros</p>
+              <p class="loja-frete">Frete grátis</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
@@ -2922,6 +3030,7 @@
               <p class="loja-nome">Camiseta Columbia Basic Logo II Branded Masculina Preta</p>
               <p class="loja-por">R$ 206,10 <small>no Pix</small></p>
               <p class="loja-obs">R$ 229,00 em até 12x de R$ 19,08 sem juros</p>
+              <p class="loja-frete">Frete grátis</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
@@ -2933,6 +3042,7 @@
               <p class="loja-nome">Tênis Asics Novablast 6 Feminino Bege</p>
               <p class="loja-por">R$ 899,10 <small>no Pix</small></p>
               <p class="loja-obs">R$ 999,00 em até 12x de R$ 83,25 sem juros</p>
+              <p class="loja-frete">Frete grátis</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
@@ -2944,6 +3054,7 @@
               <p class="loja-nome">Chuteira Futsal Joma Top Flex Rebound Azul</p>
               <p class="loja-por">R$ 719,10 <small>no Pix</small></p>
               <p class="loja-obs">R$ 799,00 em até 12x de R$ 66,58 sem juros</p>
+              <p class="loja-frete">Frete grátis</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
@@ -2955,6 +3066,7 @@
               <p class="loja-nome">Tênis Fila Float Maxxi 2 Masculino Vermelho</p>
               <p class="loja-por">R$ 629,10 <small>no Pix</small></p>
               <p class="loja-obs">R$ 699,00 em até 12x de R$ 58,25 sem juros</p>
+              <p class="loja-frete">Frete grátis</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
@@ -2966,6 +3078,7 @@
               <p class="loja-nome">Tênis Mizuno Cool Ride 4 Masculino Branco</p>
               <p class="loja-por">R$ 359,10 <small>no Pix</small></p>
               <p class="loja-obs">R$ 399,00 em até 12x de R$ 33,25 sem juros</p>
+              <p class="loja-frete">Frete grátis</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
@@ -2977,6 +3090,7 @@
               <p class="loja-nome">Tênis On Running Cloudsurfer Max Masculino Preto</p>
               <p class="loja-por">R$ 1.259,10 <small>no Pix</small></p>
               <p class="loja-obs">R$ 1.399,00 em até 12x de R$ 116,58 sem juros</p>
+              <p class="loja-frete">Frete grátis</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
@@ -2988,6 +3102,7 @@
               <p class="loja-nome">Tênis New Balance Fuelcell Rebel v5 Masculino Verde</p>
               <p class="loja-por">R$ 989,10 <small>no Pix</small></p>
               <p class="loja-obs">R$ 1.099,00 em até 12x de R$ 91,58 sem juros</p>
+              <p class="loja-frete">Frete grátis</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
@@ -2999,6 +3114,7 @@
               <p class="loja-nome">Tênis Olympikus Corre 5 Vanderlei Masculino Bronze</p>
               <p class="loja-por">R$ 539,10 <small>no Pix</small></p>
               <p class="loja-obs">R$ 599,00 em até 12x de R$ 49,92 sem juros</p>
+              <p class="loja-frete">Frete grátis</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
@@ -3010,6 +3126,7 @@
               <p class="loja-nome">Tênis Skechers Go Run Consistent 2.0 Feminino Branco</p>
               <p class="loja-por">R$ 404,10 <small>no Pix</small></p>
               <p class="loja-obs">R$ 449,00 em até 12x de R$ 37,42 sem juros</p>
+              <p class="loja-frete">Frete grátis</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
@@ -3021,6 +3138,7 @@
               <p class="loja-nome">Tênis Adidas Latin Run 2 Feminino Preto</p>
               <p class="loja-por">R$ 359,10 <small>no Pix</small></p>
               <p class="loja-obs">R$ 399,00 em até 12x de R$ 33,25 sem juros</p>
+              <p class="loja-frete">Frete grátis</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
@@ -3032,6 +3150,7 @@
               <p class="loja-nome">Jaqueta Columbia Glennaker Lake II Rain Masculina Preta</p>
               <p class="loja-por">R$ 539,10 <small>no Pix</small></p>
               <p class="loja-obs">R$ 599,00 em até 12x de R$ 49,92 sem juros</p>
+              <p class="loja-frete">Frete grátis</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
@@ -3043,6 +3162,7 @@
               <p class="loja-nome">Tênis Asics Gel-Excite 11 Masculino Cinza</p>
               <p class="loja-por">R$ 449,10 <small>no Pix</small></p>
               <p class="loja-obs">R$ 499,00 em até 12x de R$ 41,58 sem juros</p>
+              <p class="loja-frete">Frete grátis</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
@@ -3054,6 +3174,7 @@
               <p class="loja-nome">Chuteira Futsal Joma Top Flex Rebound Branca</p>
               <p class="loja-por">R$ 719,10 <small>no Pix</small></p>
               <p class="loja-obs">R$ 799,00 em até 12x de R$ 66,58 sem juros</p>
+              <p class="loja-frete">Frete grátis</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
@@ -3065,6 +3186,7 @@
               <p class="loja-nome">Tênis Fila Racer Carbon 3 Masculino Branco e Azul</p>
               <p class="loja-por">R$ 1.349,10 <small>no Pix</small></p>
               <p class="loja-obs">R$ 1.499,00 em até 12x de R$ 124,92 sem juros</p>
+              <p class="loja-frete">Frete grátis</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
@@ -3076,6 +3198,7 @@
               <p class="loja-nome">Tênis Mizuno Wave Legend 5 Feminino Bege</p>
               <p class="loja-por">R$ 539,10 <small>no Pix</small></p>
               <p class="loja-obs">R$ 599,00 em até 12x de R$ 49,92 sem juros</p>
+              <p class="loja-frete">Frete grátis</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
@@ -3087,6 +3210,7 @@
               <p class="loja-nome">Tênis On Running Cloud 6 Masculino Azul</p>
               <p class="loja-por">R$ 899,10 <small>no Pix</small></p>
               <p class="loja-obs">R$ 999,00 em até 12x de R$ 83,25 sem juros</p>
+              <p class="loja-frete">Frete grátis</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
@@ -3098,6 +3222,7 @@
               <p class="loja-nome">Tênis New Balance Fuelcell Supercomp Elite v5 Masculino Branco</p>
               <p class="loja-por">R$ 2.069,10 <small>no Pix</small></p>
               <p class="loja-obs">R$ 2.299,00 em até 12x de R$ 191,58 sem juros</p>
+              <p class="loja-frete">Frete grátis</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
@@ -3109,6 +3234,7 @@
               <p class="loja-nome">Tênis Olympikus Corre Max Masculino Cinza</p>
               <p class="loja-por">R$ 494,10 <small>no Pix</small></p>
               <p class="loja-obs">R$ 549,00 em até 12x de R$ 45,75 sem juros</p>
+              <p class="loja-frete">Frete grátis</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
@@ -3120,6 +3246,7 @@
               <p class="loja-nome">Tênis Skechers Go Walk 8 - Britt Feminino Marrom</p>
               <p class="loja-por">R$ 539,10 <small>no Pix</small></p>
               <p class="loja-obs">R$ 599,00 em até 12x de R$ 49,92 sem juros</p>
+              <p class="loja-frete">Frete grátis</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
@@ -3131,6 +3258,7 @@
               <p class="loja-nome">Tênis Adidas Adizero Drive RC Masculino Azul</p>
               <p class="loja-por">R$ 809,10 <small>no Pix</small></p>
               <p class="loja-obs">R$ 899,00 em até 12x de R$ 74,92 sem juros</p>
+              <p class="loja-frete">Frete grátis</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
@@ -3142,6 +3270,7 @@
               <p class="loja-nome">Jaqueta Columbia Glennaker Lake II Rain Masculina Azul</p>
               <p class="loja-por">R$ 512,10 <small>no Pix</small></p>
               <p class="loja-obs">R$ 569,00 em até 12x de R$ 47,42 sem juros</p>
+              <p class="loja-frete">Frete grátis</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
@@ -3153,6 +3282,7 @@
               <p class="loja-nome">Tênis Asics Novablast 6 Masculino Azul</p>
               <p class="loja-por">R$ 899,10 <small>no Pix</small></p>
               <p class="loja-obs">R$ 999,00 em até 12x de R$ 83,25 sem juros</p>
+              <p class="loja-frete">Frete grátis</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
@@ -3164,6 +3294,7 @@
               <p class="loja-nome">Chuteira Society Joma Dribling Preta</p>
               <p class="loja-por">R$ 359,10 <small>no Pix</small></p>
               <p class="loja-obs">R$ 399,00 em até 12x de R$ 33,25 sem juros</p>
+              <p class="loja-frete">Frete grátis</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
@@ -3175,6 +3306,7 @@
               <p class="loja-nome">Tênis Fila Float Maxxi 2 Pro Feminino Verde</p>
               <p class="loja-por">R$ 809,10 <small>no Pix</small></p>
               <p class="loja-obs">R$ 899,00 em até 12x de R$ 74,92 sem juros</p>
+              <p class="loja-frete">Frete grátis</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
@@ -3186,6 +3318,7 @@
               <p class="loja-nome">Tênis Mizuno Neo Pryzma Feminino Bege</p>
               <p class="loja-por">R$ 539,10 <small>no Pix</small></p>
               <p class="loja-obs">R$ 599,00 em até 12x de R$ 49,92 sem juros</p>
+              <p class="loja-frete">Frete grátis</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
@@ -3197,6 +3330,7 @@
               <p class="loja-nome">Tênis On Running The Roger Advantage Masculino Preto</p>
               <p class="loja-por">R$ 989,10 <small>no Pix</small></p>
               <p class="loja-obs">R$ 1.099,00 em até 12x de R$ 91,58 sem juros</p>
+              <p class="loja-frete">Frete grátis</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
@@ -3208,6 +3342,7 @@
               <p class="loja-nome">Tênis New Balance Fresh Foam 520 v9 Masculino Cinza</p>
               <p class="loja-por">R$ 449,10 <small>no Pix</small></p>
               <p class="loja-obs">R$ 499,00 em até 12x de R$ 41,58 sem juros</p>
+              <p class="loja-frete">Frete grátis</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
@@ -3219,6 +3354,7 @@
               <p class="loja-nome">Tênis Olympikus Corre 5 Cinza</p>
               <p class="loja-por">R$ 539,10 <small>no Pix</small></p>
               <p class="loja-obs">R$ 599,00 em até 12x de R$ 49,92 sem juros</p>
+              <p class="loja-frete">Frete grátis</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
@@ -3230,6 +3366,7 @@
               <p class="loja-nome">Tênis Skechers Go Run Consistent 2.0 Feminino Preto</p>
               <p class="loja-por">R$ 404,10 <small>no Pix</small></p>
               <p class="loja-obs">R$ 449,00 em até 12x de R$ 37,42 sem juros</p>
+              <p class="loja-frete">Frete grátis</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
@@ -3241,6 +3378,7 @@
               <p class="loja-nome">Tênis Adidas Adizero Drive RC Masculino Vermelho</p>
               <p class="loja-por">R$ 809,10 <small>no Pix</small></p>
               <p class="loja-obs">R$ 899,00 em até 12x de R$ 74,92 sem juros</p>
+              <p class="loja-frete">Frete grátis</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
@@ -3252,6 +3390,7 @@
               <p class="loja-nome">Jaqueta Columbia Watertight II Masculina Azul</p>
               <p class="loja-por">R$ 854,10 <small>no Pix</small></p>
               <p class="loja-obs">R$ 949,00 em até 12x de R$ 79,08 sem juros</p>
+              <p class="loja-frete">Frete grátis</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
@@ -3263,6 +3402,7 @@
               <p class="loja-nome">Tênis Asics Gel-Excite 11 Masculino Azul</p>
               <p class="loja-por">R$ 449,10 <small>no Pix</small></p>
               <p class="loja-obs">R$ 499,00 em até 12x de R$ 41,58 sem juros</p>
+              <p class="loja-frete">Frete grátis</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
@@ -3274,6 +3414,7 @@
               <p class="loja-nome">Tênis Joma Ace Masculino Azul</p>
               <p class="loja-por">R$ 899,10 <small>no Pix</small></p>
               <p class="loja-obs">R$ 999,00 em até 12x de R$ 83,25 sem juros</p>
+              <p class="loja-frete">Frete grátis</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
@@ -3285,6 +3426,7 @@
               <p class="loja-nome">Tênis Fila Float Maxxi 2 Masculino Cinza</p>
               <p class="loja-por">R$ 629,10 <small>no Pix</small></p>
               <p class="loja-obs">R$ 699,00 em até 12x de R$ 58,25 sem juros</p>
+              <p class="loja-frete">Frete grátis</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
@@ -3296,6 +3438,7 @@
               <p class="loja-nome">Tênis Mizuno Cool Ride 4 Masculino Preto</p>
               <p class="loja-por">R$ 359,10 <small>no Pix</small></p>
               <p class="loja-obs">R$ 399,00 em até 12x de R$ 33,25 sem juros</p>
+              <p class="loja-frete">Frete grátis</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
@@ -3307,6 +3450,7 @@
               <p class="loja-nome">Tênis On Running Cloudmonster 3 Masculino Preto</p>
               <p class="loja-por">R$ 1.349,10 <small>no Pix</small></p>
               <p class="loja-obs">R$ 1.499,00 em até 12x de R$ 124,92 sem juros</p>
+              <p class="loja-frete">Frete grátis</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
@@ -3318,6 +3462,7 @@
               <p class="loja-nome">Tênis New Balance 550 Feminino Cinza</p>
               <p class="loja-por">R$ 764,10 <small>no Pix</small></p>
               <p class="loja-obs">R$ 849,00 em até 12x de R$ 70,75 sem juros</p>
+              <p class="loja-frete">Frete grátis</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
@@ -3329,6 +3474,7 @@
               <p class="loja-nome">Tênis Olympikus Corre Max Verde</p>
               <p class="loja-por">R$ 494,10 <small>no Pix</small></p>
               <p class="loja-obs">R$ 549,00 em até 12x de R$ 45,75 sem juros</p>
+              <p class="loja-frete">Frete grátis</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
@@ -3340,6 +3486,7 @@
               <p class="loja-nome">Tênis Skechers Glide-Step Vortex Avalin Feminino Bege</p>
               <p class="loja-por">R$ 431,10 <small>no Pix</small></p>
               <p class="loja-obs">R$ 479,00 em até 12x de R$ 39,92 sem juros</p>
+              <p class="loja-frete">Frete grátis</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
@@ -3351,6 +3498,7 @@
               <p class="loja-nome">Tênis Adidas Litecourt Preto</p>
               <p class="loja-por">R$ 359,10 <small>no Pix</small></p>
               <p class="loja-obs">R$ 399,00 em até 12x de R$ 33,25 sem juros</p>
+              <p class="loja-frete">Frete grátis</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
@@ -3362,6 +3510,7 @@
               <p class="loja-nome">Bota Columbia Crestwood Mid Waterproof Masculina Marrom</p>
               <p class="loja-por">R$ 989,10 <small>no Pix</small></p>
               <p class="loja-obs">R$ 1.099,00 em até 12x de R$ 91,58 sem juros</p>
+              <p class="loja-frete">Frete grátis</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
@@ -3373,6 +3522,7 @@
               <p class="loja-nome">Tênis Asics Gel-Challenger 15 Clay Masculino Branco</p>
               <p class="loja-por">R$ 809,10 <small>no Pix</small></p>
               <p class="loja-obs">R$ 899,00 em até 12x de R$ 74,92 sem juros</p>
+              <p class="loja-frete">Frete grátis</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
@@ -3384,6 +3534,7 @@
               <p class="loja-nome">Chuteira Futsal Joma Caneta Preta</p>
               <p class="loja-por">R$ 404,10 <small>no Pix</small></p>
               <p class="loja-obs">R$ 449,00 em até 12x de R$ 37,42 sem juros</p>
+              <p class="loja-frete">Frete grátis</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
@@ -3395,6 +3546,7 @@
               <p class="loja-nome">Tênis Fila Racer Carbon Feminino Azul</p>
               <p class="loja-por">R$ 809,10 <small>no Pix</small></p>
               <p class="loja-obs">R$ 899,00 em até 12x de R$ 74,92 sem juros</p>
+              <p class="loja-frete">Frete grátis</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
@@ -3406,6 +3558,7 @@
               <p class="loja-nome">Tênis Mizuno Cool Ride 4 Feminino Rosa</p>
               <p class="loja-por">R$ 359,10 <small>no Pix</small></p>
               <p class="loja-obs">R$ 399,00 em até 12x de R$ 33,25 sem juros</p>
+              <p class="loja-frete">Frete grátis</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
@@ -3417,6 +3570,7 @@
               <p class="loja-nome">Tênis On Running Cloudmonster 3 Masculino Branco</p>
               <p class="loja-por">R$ 1.349,10 <small>no Pix</small></p>
               <p class="loja-obs">R$ 1.499,00 em até 12x de R$ 124,92 sem juros</p>
+              <p class="loja-frete">Frete grátis</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
@@ -3428,6 +3582,7 @@
               <p class="loja-nome">Tênis New Balance 550 Feminino Bege</p>
               <p class="loja-por">R$ 764,10 <small>no Pix</small></p>
               <p class="loja-obs">R$ 849,00 em até 12x de R$ 70,75 sem juros</p>
+              <p class="loja-frete">Frete grátis</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
@@ -3439,6 +3594,7 @@
               <p class="loja-nome">Tênis Olympikus Corre Max Masculino Preto</p>
               <p class="loja-por">R$ 494,10 <small>no Pix</small></p>
               <p class="loja-obs">R$ 549,00 em até 12x de R$ 45,75 sem juros</p>
+              <p class="loja-frete">Frete grátis</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
@@ -3450,6 +3606,7 @@
               <p class="loja-nome">Tênis Skechers Bobs Moda Flex Feminino Bege</p>
               <p class="loja-por">R$ 341,10 <small>no Pix</small></p>
               <p class="loja-obs">R$ 379,00 em até 12x de R$ 31,58 sem juros</p>
+              <p class="loja-frete">Frete grátis</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
@@ -3461,6 +3618,7 @@
               <p class="loja-nome">Tênis Adidas VS Pace 2.0 Masculino Branco</p>
               <p class="loja-por">R$ 327,51 <small>no Pix</small></p>
               <p class="loja-obs">R$ 363,90 em até 12x de R$ 30,33 sem juros</p>
+              <p class="loja-frete">Frete grátis</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
@@ -3472,6 +3630,7 @@
               <p class="loja-nome">Tênis Columbia Crestwood Waterproof Masculino Preto</p>
               <p class="loja-por">R$ 809,10 <small>no Pix</small></p>
               <p class="loja-obs">R$ 899,00 em até 12x de R$ 74,92 sem juros</p>
+              <p class="loja-frete">Frete grátis</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
@@ -3483,6 +3642,7 @@
               <p class="loja-nome">Tênis Asics Gel-Dedicate 9 Clay Feminino Branco</p>
               <p class="loja-por">R$ 584,10 <small>no Pix</small></p>
               <p class="loja-obs">R$ 649,00 em até 12x de R$ 54,08 sem juros</p>
+              <p class="loja-frete">Frete grátis</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
@@ -3494,6 +3654,7 @@
               <p class="loja-nome">Chuteira Futsal Joma Top Flex Plus Masculino Branco</p>
               <p class="loja-por">R$ 809,10 <small>no Pix</small></p>
               <p class="loja-obs">R$ 899,00 em até 12x de R$ 74,92 sem juros</p>
+              <p class="loja-frete">Frete grátis</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
@@ -3505,6 +3666,7 @@
               <p class="loja-nome">Tênis Fila Racer Carbon Feminino Vermelho</p>
               <p class="loja-por">R$ 809,10 <small>no Pix</small></p>
               <p class="loja-obs">R$ 899,00 em até 12x de R$ 74,92 sem juros</p>
+              <p class="loja-frete">Frete grátis</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
@@ -3516,6 +3678,7 @@
               <p class="loja-nome">Tênis Mizuno Hyperwarp Pro Masculino Cinza</p>
               <p class="loja-por">R$ 1.799,10 <small>no Pix</small></p>
               <p class="loja-obs">R$ 1.999,00 em até 12x de R$ 166,58 sem juros</p>
+              <p class="loja-frete">Frete grátis</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
@@ -3527,6 +3690,7 @@
               <p class="loja-nome">Tênis On Running Cloud 6 Masculino Cinza</p>
               <p class="loja-por">R$ 899,10 <small>no Pix</small></p>
               <p class="loja-obs">R$ 999,00 em até 12x de R$ 83,25 sem juros</p>
+              <p class="loja-frete">Frete grátis</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
@@ -3538,6 +3702,7 @@
               <p class="loja-nome">Tênis New Balance Fresh Foam 680 v8 Masculino Cinza</p>
               <p class="loja-por">R$ 539,10 <small>no Pix</small></p>
               <p class="loja-obs">R$ 599,00 em até 12x de R$ 49,92 sem juros</p>
+              <p class="loja-frete">Frete grátis</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
@@ -3549,6 +3714,7 @@
               <p class="loja-nome">Tênis Olympikus Corre Max Cinza</p>
               <p class="loja-por">R$ 494,10 <small>no Pix</small></p>
               <p class="loja-obs">R$ 549,00 em até 12x de R$ 45,75 sem juros</p>
+              <p class="loja-frete">Frete grátis</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
@@ -3560,6 +3726,7 @@
               <p class="loja-nome">Tênis Skechers Bobs Moda Flex Feminino Preto</p>
               <p class="loja-por">R$ 341,10 <small>no Pix</small></p>
               <p class="loja-obs">R$ 379,00 em até 12x de R$ 31,58 sem juros</p>
+              <p class="loja-frete">Frete grátis</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
@@ -3571,6 +3738,7 @@
               <p class="loja-nome">Bota Columbia Firecamp Masculina Preta</p>
               <p class="loja-por">R$ 1.169,10 <small>no Pix</small></p>
               <p class="loja-obs">R$ 1.299,00 em até 12x de R$ 108,25 sem juros</p>
+              <p class="loja-frete">Frete grátis</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
@@ -3582,6 +3750,7 @@
               <p class="loja-nome">Tênis Asics Novablast 6 Masculino Bege</p>
               <p class="loja-por">R$ 899,10 <small>no Pix</small></p>
               <p class="loja-obs">R$ 999,00 em até 12x de R$ 83,25 sem juros</p>
+              <p class="loja-frete">Frete grátis</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
@@ -3593,6 +3762,7 @@
               <p class="loja-nome">Chuteira Society Joma Top Flex Preta</p>
               <p class="loja-por">R$ 584,10 <small>no Pix</small></p>
               <p class="loja-obs">R$ 649,00 em até 12x de R$ 54,08 sem juros</p>
+              <p class="loja-frete">Frete grátis</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
@@ -3604,6 +3774,7 @@
               <p class="loja-nome">Tênis Fila Racer T2 Xtreme Masculino Laranja</p>
               <p class="loja-por">R$ 719,10 <small>no Pix</small></p>
               <p class="loja-obs">R$ 799,00 em até 12x de R$ 66,58 sem juros</p>
+              <p class="loja-frete">Frete grátis</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
@@ -3615,6 +3786,7 @@
               <p class="loja-nome">Tênis Mizuno Neo Vista 3 Feminino Branco</p>
               <p class="loja-por">R$ 1.259,10 <small>no Pix</small></p>
               <p class="loja-obs">R$ 1.399,00 em até 12x de R$ 116,58 sem juros</p>
+              <p class="loja-frete">Frete grátis</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
@@ -3626,6 +3798,7 @@
               <p class="loja-nome">Tênis On Running Cloud 6 Masculino Branco</p>
               <p class="loja-por">R$ 899,10 <small>no Pix</small></p>
               <p class="loja-obs">R$ 999,00 em até 12x de R$ 83,25 sem juros</p>
+              <p class="loja-frete">Frete grátis</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
@@ -3637,6 +3810,7 @@
               <p class="loja-nome">Tênis New Balance Fuelcell Supercomp Elite v5 Masculino Bege</p>
               <p class="loja-por">R$ 2.069,10 <small>no Pix</small></p>
               <p class="loja-obs">R$ 2.299,00 em até 12x de R$ 191,58 sem juros</p>
+              <p class="loja-frete">Frete grátis</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
@@ -3648,6 +3822,7 @@
               <p class="loja-nome">Tênis Olympikus Corre Turbo Preto</p>
               <p class="loja-por">R$ 629,10 <small>no Pix</small></p>
               <p class="loja-obs">R$ 699,00 em até 12x de R$ 58,25 sem juros</p>
+              <p class="loja-frete">Frete grátis</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
@@ -3659,6 +3834,7 @@
               <p class="loja-nome">Tênis Skechers Arch Fit 2.0 Big League Feminino Cinza</p>
               <p class="loja-por">R$ 449,10 <small>no Pix</small></p>
               <p class="loja-obs">R$ 499,00 em até 12x de R$ 41,58 sem juros</p>
+              <p class="loja-frete">Frete grátis</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
@@ -3670,6 +3846,7 @@
               <p class="loja-nome">Bota Columbia Firecamp Masculina Cinza</p>
               <p class="loja-por">R$ 1.169,10 <small>no Pix</small></p>
               <p class="loja-obs">R$ 1.299,00 em até 12x de R$ 108,25 sem juros</p>
+              <p class="loja-frete">Frete grátis</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
@@ -3681,6 +3858,7 @@
               <p class="loja-nome">Tênis Asics Gel-Dedicate 9 Clay Masculino Azul</p>
               <p class="loja-por">R$ 584,10 <small>no Pix</small></p>
               <p class="loja-obs">R$ 649,00 em até 12x de R$ 54,08 sem juros</p>
+              <p class="loja-frete">Frete grátis</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
@@ -3692,6 +3870,7 @@
               <p class="loja-nome">Chuteira Futsal Joma Toledo JR Infantil Azul</p>
               <p class="loja-por">R$ 269,10 <small>no Pix</small></p>
               <p class="loja-obs">R$ 299,00 em até 12x de R$ 24,92 sem juros</p>
+              <p class="loja-frete">Frete grátis</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
@@ -3703,6 +3882,7 @@
               <p class="loja-nome">Tênis Fila Racer Carbon 3 Masculino Preto</p>
               <p class="loja-por">R$ 1.349,10 <small>no Pix</small></p>
               <p class="loja-obs">R$ 1.499,00 em até 12x de R$ 124,92 sem juros</p>
+              <p class="loja-frete">Frete grátis</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
@@ -3714,6 +3894,7 @@
               <p class="loja-nome">Tênis Mizuno Neo Pryzma Masculino Preto</p>
               <p class="loja-por">R$ 539,10 <small>no Pix</small></p>
               <p class="loja-obs">R$ 599,00 em até 12x de R$ 49,92 sem juros</p>
+              <p class="loja-frete">Frete grátis</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
@@ -3725,6 +3906,7 @@
               <p class="loja-nome">Tênis On Running Cloudsurfer Max Masculino Branco</p>
               <p class="loja-por">R$ 1.259,10 <small>no Pix</small></p>
               <p class="loja-obs">R$ 1.399,00 em até 12x de R$ 116,58 sem juros</p>
+              <p class="loja-frete">Frete grátis</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
@@ -3736,6 +3918,7 @@
               <p class="loja-nome">Tênis New Balance 550 Feminino Bege</p>
               <p class="loja-por">R$ 764,10 <small>no Pix</small></p>
               <p class="loja-obs">R$ 849,00 em até 12x de R$ 70,75 sem juros</p>
+              <p class="loja-frete">Frete grátis</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
@@ -3747,6 +3930,7 @@
               <p class="loja-nome">Tênis Olympikus Corre Turbo Bege</p>
               <p class="loja-por">R$ 629,10 <small>no Pix</small></p>
               <p class="loja-obs">R$ 699,00 em até 12x de R$ 58,25 sem juros</p>
+              <p class="loja-frete">Frete grátis</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
@@ -3758,6 +3942,7 @@
               <p class="loja-nome">Tênis Skechers Skech Cloud Perfectly Plush Feminino Preto</p>
               <p class="loja-por">R$ 539,10 <small>no Pix</small></p>
               <p class="loja-obs">R$ 599,00 em até 12x de R$ 49,92 sem juros</p>
+              <p class="loja-frete">Frete grátis</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
@@ -3769,6 +3954,7 @@
               <p class="loja-nome">Jaqueta Columbia Glennaker Lake II Rain Masculina Azul</p>
               <p class="loja-por">R$ 512,10 <small>no Pix</small></p>
               <p class="loja-obs">R$ 569,00 em até 12x de R$ 47,42 sem juros</p>
+              <p class="loja-frete">Frete grátis</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
@@ -3780,6 +3966,7 @@
               <p class="loja-nome">Tênis Asics Gel-Excite 11 Masculino Preto</p>
               <p class="loja-por">R$ 449,10 <small>no Pix</small></p>
               <p class="loja-obs">R$ 499,00 em até 12x de R$ 41,58 sem juros</p>
+              <p class="loja-frete">Frete grátis</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
@@ -3791,6 +3978,7 @@
               <p class="loja-nome">Chuteira Futsal Joma Maxima Branca</p>
               <p class="loja-por">R$ 296,10 <small>no Pix</small></p>
               <p class="loja-obs">R$ 329,00 em até 12x de R$ 27,42 sem juros</p>
+              <p class="loja-frete">Frete grátis</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
@@ -3802,6 +3990,7 @@
               <p class="loja-nome">Tênis Fila Racer Carbon 3 Feminino Preto</p>
               <p class="loja-por">R$ 1.349,10 <small>no Pix</small></p>
               <p class="loja-obs">R$ 1.499,00 em até 12x de R$ 124,92 sem juros</p>
+              <p class="loja-frete">Frete grátis</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
@@ -3813,6 +4002,7 @@
               <p class="loja-nome">Chuteira Society Mizuno Morelia Classic AS Preta</p>
               <p class="loja-por">R$ 449,10 <small>no Pix</small></p>
               <p class="loja-obs">R$ 499,00 em até 12x de R$ 41,58 sem juros</p>
+              <p class="loja-frete">Frete grátis</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
@@ -3824,6 +4014,7 @@
               <p class="loja-nome">Tênis On Running Cloudrunner 3 Masculino Preto</p>
               <p class="loja-por">R$ 899,10 <small>no Pix</small></p>
               <p class="loja-obs">R$ 999,00 em até 12x de R$ 83,25 sem juros</p>
+              <p class="loja-frete">Frete grátis</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
@@ -3835,6 +4026,7 @@
               <p class="loja-nome">Tênis New Balance Fresh Foam X More v6 Masculino Cinza</p>
               <p class="loja-por">R$ 989,10 <small>no Pix</small></p>
               <p class="loja-obs">R$ 1.099,00 em até 12x de R$ 91,58 sem juros</p>
+              <p class="loja-frete">Frete grátis</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
@@ -3846,6 +4038,7 @@
               <p class="loja-nome">Tênis Olympikus Corre Turbo Rosa</p>
               <p class="loja-por">R$ 629,10 <small>no Pix</small></p>
               <p class="loja-obs">R$ 699,00 em até 12x de R$ 58,25 sem juros</p>
+              <p class="loja-frete">Frete grátis</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
@@ -3857,6 +4050,7 @@
               <p class="loja-nome">Tênis Skechers Go Walk Flex Grand Entry Feminino Marrom</p>
               <p class="loja-por">R$ 449,10 <small>no Pix</small></p>
               <p class="loja-obs">R$ 499,00 em até 12x de R$ 41,58 sem juros</p>
+              <p class="loja-frete">Frete grátis</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
@@ -3868,6 +4062,7 @@
               <p class="loja-nome">Jaqueta Columbia Glennaker Lake II Rain Masculina Preta</p>
               <p class="loja-por">R$ 539,10 <small>no Pix</small></p>
               <p class="loja-obs">R$ 599,00 em até 12x de R$ 49,92 sem juros</p>
+              <p class="loja-frete">Frete grátis</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
@@ -3879,6 +4074,7 @@
               <p class="loja-nome">Tênis Asics Gel-Cumulus 27 Masculino Cinza</p>
               <p class="loja-por">R$ 809,10 <small>no Pix</small></p>
               <p class="loja-obs">R$ 899,00 em até 12x de R$ 74,92 sem juros</p>
+              <p class="loja-frete">Frete grátis</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
@@ -3890,6 +4086,7 @@
               <p class="loja-nome">Chuteira Futsal Joma Top Flex Rebound Golden Dourada</p>
               <p class="loja-por">R$ 719,10 <small>no Pix</small></p>
               <p class="loja-obs">R$ 799,00 em até 12x de R$ 66,58 sem juros</p>
+              <p class="loja-frete">Frete grátis</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
@@ -3901,6 +4098,7 @@
               <p class="loja-nome">Tênis Mizuno Neo Aura Knit Masculino Bege</p>
               <p class="loja-por">R$ 719,10 <small>no Pix</small></p>
               <p class="loja-obs">R$ 799,00 em até 12x de R$ 66,58 sem juros</p>
+              <p class="loja-frete">Frete grátis</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
@@ -3912,6 +4110,7 @@
               <p class="loja-nome">Tênis On Running The Roger Advantage Masculino Branco</p>
               <p class="loja-por">R$ 989,10 <small>no Pix</small></p>
               <p class="loja-obs">R$ 1.099,00 em até 12x de R$ 91,58 sem juros</p>
+              <p class="loja-frete">Frete grátis</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
@@ -3923,6 +4122,7 @@
               <p class="loja-nome">Tênis New Balance 550 Masculino Bege</p>
               <p class="loja-por">R$ 764,10 <small>no Pix</small></p>
               <p class="loja-obs">R$ 849,00 em até 12x de R$ 70,75 sem juros</p>
+              <p class="loja-frete">Frete grátis</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
@@ -3934,6 +4134,7 @@
               <p class="loja-nome">Tênis Olympikus Corre Max 2 Verde</p>
               <p class="loja-por">R$ 539,10 <small>no Pix</small></p>
               <p class="loja-obs">R$ 599,00 em até 12x de R$ 49,92 sem juros</p>
+              <p class="loja-frete">Frete grátis</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
@@ -3945,6 +4146,7 @@
               <p class="loja-nome">Tênis Skechers Glide-Step Atlus Masculino Branco</p>
               <p class="loja-por">R$ 629,10 <small>no Pix</small></p>
               <p class="loja-obs">R$ 699,00 em até 12x de R$ 58,25 sem juros</p>
+              <p class="loja-frete">Frete grátis</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
@@ -3956,6 +4158,7 @@
               <p class="loja-nome">Jaqueta Columbia Powder Lite II Feminina Preta</p>
               <p class="loja-por">R$ 1.439,10 <small>no Pix</small></p>
               <p class="loja-obs">R$ 1.599,00 em até 12x de R$ 133,25 sem juros</p>
+              <p class="loja-frete">Frete grátis</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
@@ -3967,6 +4170,7 @@
               <p class="loja-nome">Tênis Asics Sonicblast Masculino Branco</p>
               <p class="loja-por">R$ 1.259,10 <small>no Pix</small></p>
               <p class="loja-obs">R$ 1.399,00 em até 12x de R$ 116,58 sem juros</p>
+              <p class="loja-frete">Frete grátis</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
@@ -3978,6 +4182,7 @@
               <p class="loja-nome">Chuteira Society Joma Dribling Branca</p>
               <p class="loja-por">R$ 359,10 <small>no Pix</small></p>
               <p class="loja-obs">R$ 399,00 em até 12x de R$ 33,25 sem juros</p>
+              <p class="loja-frete">Frete grátis</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
@@ -3989,6 +4194,7 @@
               <p class="loja-nome">Tênis Mizuno Neo Pryzma Masculino Cinza</p>
               <p class="loja-por">R$ 539,10 <small>no Pix</small></p>
               <p class="loja-obs">R$ 599,00 em até 12x de R$ 49,92 sem juros</p>
+              <p class="loja-frete">Frete grátis</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
@@ -4000,6 +4206,7 @@
               <p class="loja-nome">Tênis On Running Cloudrunner 3 Feminino Branco</p>
               <p class="loja-por">R$ 899,10 <small>no Pix</small></p>
               <p class="loja-obs">R$ 999,00 em até 12x de R$ 83,25 sem juros</p>
+              <p class="loja-frete">Frete grátis</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
@@ -4011,6 +4218,7 @@
               <p class="loja-nome">Tênis New Balance 530 Masculino Cinza</p>
               <p class="loja-por">R$ 629,10 <small>no Pix</small></p>
               <p class="loja-obs">R$ 699,00 em até 12x de R$ 58,25 sem juros</p>
+              <p class="loja-frete">Frete grátis</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
@@ -4022,6 +4230,7 @@
               <p class="loja-nome">Tênis Olympikus Corre 5 Bege</p>
               <p class="loja-por">R$ 539,10 <small>no Pix</small></p>
               <p class="loja-obs">R$ 599,00 em até 12x de R$ 49,92 sem juros</p>
+              <p class="loja-frete">Frete grátis</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
@@ -4033,6 +4242,7 @@
               <p class="loja-nome">Tênis Skechers Go Walk Duro Masculino Cinza</p>
               <p class="loja-por">R$ 584,10 <small>no Pix</small></p>
               <p class="loja-obs">R$ 649,00 em até 12x de R$ 54,08 sem juros</p>
+              <p class="loja-frete">Frete grátis</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
@@ -4044,6 +4254,7 @@
               <p class="loja-nome">Calça Columbia Endless Trail Running Feminina Preta</p>
               <p class="loja-por">R$ 449,91 <small>no Pix</small></p>
               <p class="loja-obs">R$ 499,90 em até 12x de R$ 41,66 sem juros</p>
+              <p class="loja-frete">Frete grátis</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
@@ -4055,6 +4266,7 @@
               <p class="loja-nome">Tênis Asics Gel-Nagoya 9 Feminino Roxo</p>
               <p class="loja-por">R$ 494,10 <small>no Pix</small></p>
               <p class="loja-obs">R$ 549,00 em até 12x de R$ 45,75 sem juros</p>
+              <p class="loja-frete">Frete grátis</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
@@ -4066,6 +4278,7 @@
               <p class="loja-nome">Chuteira Society Joma Dribling Laranja</p>
               <p class="loja-por">R$ 359,10 <small>no Pix</small></p>
               <p class="loja-obs">R$ 399,00 em até 12x de R$ 33,25 sem juros</p>
+              <p class="loja-frete">Frete grátis</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
@@ -4077,6 +4290,7 @@
               <p class="loja-nome">Tênis Mizuno Neo Pryzma Feminino Roxo</p>
               <p class="loja-por">R$ 539,10 <small>no Pix</small></p>
               <p class="loja-obs">R$ 599,00 em até 12x de R$ 49,92 sem juros</p>
+              <p class="loja-frete">Frete grátis</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
@@ -4088,6 +4302,7 @@
               <p class="loja-nome">Tênis On Running Cloudsurfer Max Feminino Branco</p>
               <p class="loja-por">R$ 1.259,10 <small>no Pix</small></p>
               <p class="loja-obs">R$ 1.399,00 em até 12x de R$ 116,58 sem juros</p>
+              <p class="loja-frete">Frete grátis</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
@@ -4099,6 +4314,7 @@
               <p class="loja-nome">Tênis New Balance 603 Feminino Bege</p>
               <p class="loja-por">R$ 674,10 <small>no Pix</small></p>
               <p class="loja-obs">R$ 749,00 em até 12x de R$ 62,42 sem juros</p>
+              <p class="loja-frete">Frete grátis</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
@@ -4110,6 +4326,7 @@
               <p class="loja-nome">Tênis Olympikus Corre 5 Feminino Verde</p>
               <p class="loja-por">R$ 539,10 <small>no Pix</small></p>
               <p class="loja-obs">R$ 599,00 em até 12x de R$ 49,92 sem juros</p>
+              <p class="loja-frete">Frete grátis</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
@@ -4121,6 +4338,7 @@
               <p class="loja-nome">Tênis Skechers Vapor Foam Feminino Rosa</p>
               <p class="loja-por">R$ 449,10 <small>no Pix</small></p>
               <p class="loja-obs">R$ 499,00 em até 12x de R$ 41,58 sem juros</p>
+              <p class="loja-frete">Frete grátis</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
@@ -4132,6 +4350,7 @@
               <p class="loja-nome">Jaqueta Columbia Fast Trek II Feminina Branca</p>
               <p class="loja-por">R$ 404,91 <small>no Pix</small></p>
               <p class="loja-obs">R$ 449,90 em até 12x de R$ 37,49 sem juros</p>
+              <p class="loja-frete">Frete grátis</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
@@ -4143,6 +4362,7 @@
               <p class="loja-nome">Tênis Asics Novablast 6 Lite-Show Masculino Verde</p>
               <p class="loja-por">R$ 989,10 <small>no Pix</small></p>
               <p class="loja-obs">R$ 1.099,00 em até 12x de R$ 91,58 sem juros</p>
+              <p class="loja-frete">Frete grátis</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
@@ -4154,6 +4374,7 @@
               <p class="loja-nome">Chuteira Society Joma Maxima Preta</p>
               <p class="loja-por">R$ 296,10 <small>no Pix</small></p>
               <p class="loja-obs">R$ 329,00 em até 12x de R$ 27,42 sem juros</p>
+              <p class="loja-frete">Frete grátis</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
@@ -4165,6 +4386,7 @@
               <p class="loja-nome">Tênis Mizuno Neo Pryzma Masculino Azul</p>
               <p class="loja-por">R$ 539,10 <small>no Pix</small></p>
               <p class="loja-obs">R$ 599,00 em até 12x de R$ 49,92 sem juros</p>
+              <p class="loja-frete">Frete grátis</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
@@ -5756,7 +5978,7 @@
         });
         if (contagem) {
           contagem.textContent = 'Mostrando ' + visiveis + (visiveis === 1 ? ' item' : ' itens')
-            + (filtroAtual === 'promocoes' ? ' em promoção, maior desconto primeiro' : '');
+            + (filtroAtual === 'promocoes' ? ' em promoção' : '');
         }
       }
       if (busca) busca.addEventListener('input', aplicarLoja);
