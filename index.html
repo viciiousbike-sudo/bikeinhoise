@@ -1382,6 +1382,37 @@
       margin: 10px auto 0; color: #b8b8b8; font-size: 14px; line-height: 1.5; max-width: 520px;
     }
     .loja-voltar-fim { display: flex; justify-content: center; margin-top: 28px; }
+
+    /* LOJA 200+ itens (2026-12-19) */
+    .loja-busca { margin-top: 16px; }
+    .loja-busca input {
+      width: 100%; box-sizing: border-box; padding: 14px 16px; border-radius: 999px;
+      border: 1px solid #262626; background: #111; color: #fff; font-size: 16px; outline: none;
+    }
+    .loja-busca input:focus { border-color: #39ff14; }
+    .loja-contagem { color: #b8b8b8; font-size: 13px; margin-top: 10px; }
+    /* 3 carreiras de produtos em qualquer largura, celular incluído (pedido 2026-12-19) */
+    .loja-produtos { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .loja-info { padding: 8px; gap: 4px; }
+    .loja-nome { font-size: 11px; line-height: 1.25; }
+    .loja-por { font-size: 14px; }
+    .loja-por small { font-size: 10px; }
+    .loja-de { font-size: 10px; }
+    .loja-obs { font-size: 10px; line-height: 1.3; }
+    .loja-comprar { font-size: 11px; padding: 9px 4px; }
+    .loja-selo { font-size: 10px; padding: 3px 7px; top: 6px; left: 6px; }
+    @media (min-width: 560px) {
+      .loja-produtos { gap: 12px; }
+      .loja-info { padding: 12px; gap: 6px; }
+      .loja-nome { font-size: 14px; }
+      .loja-por { font-size: 19px; }
+      .loja-por small { font-size: 12px; }
+      .loja-de { font-size: 12px; }
+      .loja-obs { font-size: 12px; }
+      .loja-comprar { font-size: 14px; padding: 12px 10px; }
+      .loja-selo { font-size: 12px; padding: 4px 9px; top: 8px; left: 8px; }
+    }
+    .loja-card.oculto { display: none; }
   </style>
 </head>
 <body class="env-1">
@@ -1534,7 +1565,7 @@
       </header>
 
       <div class="loja-cupom">
-        Cupom <span class="loja-codigo">NATAL10</span>: 10% OFF + 10% no Pix<br>Frete grátis Brasil
+        Use o cupom <span class="loja-codigo">NATAL10</span> no carrinho da Lauri Esporte ao finalizar a compra:<br>10% OFF + 10% no Pix • Frete grátis Brasil
       </div>
 
       <section class="loja-secao" aria-label="Marcas">
@@ -1559,53 +1590,2539 @@
 
       <section class="loja-secao" id="lauri" aria-label="Lauri Esporte">
         <h3 class="loja-h2">Lauri Esporte <span class="loja-verde">em promoção</span></h3>
-        <p class="loja-secao-sub">Principais itens em promoção na loja parceira. Preço no Pix já com o desconto aplicado.</p>
+        <p class="loja-secao-sub">220 itens da loja parceira, promoções primeiro. Preço em verde é no Pix, já com o desconto aplicado.</p>
+        <div class="loja-busca">
+          <input type="search" id="loja-busca-input" placeholder="Buscar tênis, camiseta, marca..." aria-label="Buscar na loja Lauri Esporte">
+          <p class="loja-contagem" id="loja-contagem">Mostrando 220 itens</p>
+        </div>
         <div class="loja-produtos">
-          <article class="loja-card">
+          <article class="loja-card" data-busca="tênis on running cloudmonster 3 masculino roxo on running">
             <div class="loja-foto">
-              <img src="assets/loja/on-cloudmonster-3.jpg" alt="Tênis On Running Cloudmonster 3 Masculino Roxo">
+              <img src="assets/loja/produtos/p001.jpg" alt="Tênis On Running Cloudmonster 3 Masculino Roxo" loading="lazy">
               <span class="loja-selo">-37%</span>
             </div>
             <div class="loja-info">
               <p class="loja-nome">Tênis On Running Cloudmonster 3 Masculino Roxo</p>
-              <p class="loja-de">De <s>R$ 1.499</s></p>
+              <p class="loja-de">De <s>R$ 1.499,00</s></p>
               <p class="loja-por">R$ 944,10 <small>no Pix</small></p>
+              <p class="loja-obs">R$ 1.049,00 em até 12x de R$ 87,42 sem juros</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
-          <article class="loja-card">
+          <article class="loja-card" data-busca="tênis olympikus corre grafeno 3 vermelho olympikus">
             <div class="loja-foto">
-              <img src="assets/loja/olympikus-corre-grafeno-3.jpg" alt="Tênis Olympikus Corre Grafeno 3 Vermelho">
+              <img src="assets/loja/produtos/p002.jpg" alt="Tênis Olympikus Corre Grafeno 3 Vermelho" loading="lazy">
               <span class="loja-selo">-38%</span>
             </div>
             <div class="loja-info">
               <p class="loja-nome">Tênis Olympikus Corre Grafeno 3 Vermelho</p>
-              <p class="loja-de">De <s>R$ 799</s></p>
+              <p class="loja-de">De <s>R$ 799,00</s></p>
               <p class="loja-por">R$ 494,10 <small>no Pix</small></p>
+              <p class="loja-obs">R$ 549,00 em até 12x de R$ 45,75 sem juros</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
-          <article class="loja-card">
+          <article class="loja-card" data-busca="tênis on running cloudsurfer 2 feminino preto on running">
             <div class="loja-foto">
-              <img src="assets/loja/on-cloudsurfer-2.jpg" alt="Tênis On Running Cloudsurfer 2 Feminino Preto">
+              <img src="assets/loja/produtos/p003.jpg" alt="Tênis On Running Cloudsurfer 2 Feminino Preto" loading="lazy">
               <span class="loja-selo">-37%</span>
             </div>
             <div class="loja-info">
               <p class="loja-nome">Tênis On Running Cloudsurfer 2 Feminino Preto</p>
-              <p class="loja-de">De <s>R$ 1.199</s></p>
+              <p class="loja-de">De <s>R$ 1.199,00</s></p>
               <p class="loja-por">R$ 755,10 <small>no Pix</small></p>
+              <p class="loja-obs">R$ 839,00 em até 12x de R$ 69,92 sem juros</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
-          <article class="loja-card">
+          <article class="loja-card" data-busca="camiseta columbia basica bordado masculina preta columbia">
             <div class="loja-foto">
-              <img src="assets/loja/camiseta-columbia.jpg" alt="Camiseta Columbia Basica Bordado Masculina Preta">
-              <span class="loja-selo">-10% no Pix</span>
+              <img src="assets/loja/produtos/p004.jpg" alt="Camiseta Columbia Basica Bordado Masculina Preta" loading="lazy">
             </div>
             <div class="loja-info">
               <p class="loja-nome">Camiseta Columbia Basica Bordado Masculina Preta</p>
-              <p class="loja-por">R$ 219–229</p>
-              <p class="loja-obs">-10% no Pix</p>
+              <p class="loja-por">R$ 206,10 <small>no Pix</small></p>
+              <p class="loja-obs">R$ 229,00 em até 12x de R$ 19,08 sem juros</p>
+              <a class="loja-comprar" href="#">Comprar na Lauri</a>
+            </div>
+          </article>
+          <article class="loja-card" data-busca="tênis on running cloudsurfer max feminino azul on running">
+            <div class="loja-foto">
+              <img src="assets/loja/produtos/p005.jpg" alt="Tênis On Running Cloudsurfer Max Feminino Azul" loading="lazy">
+              <span class="loja-selo">-46%</span>
+            </div>
+            <div class="loja-info">
+              <p class="loja-nome">Tênis On Running Cloudsurfer Max Feminino Azul</p>
+              <p class="loja-de">De <s>R$ 1.399,00</s></p>
+              <p class="loja-por">R$ 755,10 <small>no Pix</small></p>
+              <p class="loja-obs">R$ 839,00 em até 12x de R$ 69,92 sem juros</p>
+              <a class="loja-comprar" href="#">Comprar na Lauri</a>
+            </div>
+          </article>
+          <article class="loja-card" data-busca="tênis olympikus corre grafeno 3 roxo olympikus">
+            <div class="loja-foto">
+              <img src="assets/loja/produtos/p006.jpg" alt="Tênis Olympikus Corre Grafeno 3 Roxo" loading="lazy">
+              <span class="loja-selo">-38%</span>
+            </div>
+            <div class="loja-info">
+              <p class="loja-nome">Tênis Olympikus Corre Grafeno 3 Roxo</p>
+              <p class="loja-de">De <s>R$ 799,00</s></p>
+              <p class="loja-por">R$ 494,10 <small>no Pix</small></p>
+              <p class="loja-obs">R$ 549,00 em até 12x de R$ 45,75 sem juros</p>
+              <a class="loja-comprar" href="#">Comprar na Lauri</a>
+            </div>
+          </article>
+          <article class="loja-card" data-busca="tênis on running cloudsurfer 2 masculino preto on running">
+            <div class="loja-foto">
+              <img src="assets/loja/produtos/p007.jpg" alt="Tênis On Running Cloudsurfer 2 Masculino Preto" loading="lazy">
+              <span class="loja-selo">-37%</span>
+            </div>
+            <div class="loja-info">
+              <p class="loja-nome">Tênis On Running Cloudsurfer 2 Masculino Preto</p>
+              <p class="loja-de">De <s>R$ 1.199,00</s></p>
+              <p class="loja-por">R$ 755,10 <small>no Pix</small></p>
+              <p class="loja-obs">R$ 839,00 em até 12x de R$ 69,92 sem juros</p>
+              <a class="loja-comprar" href="#">Comprar na Lauri</a>
+            </div>
+          </article>
+          <article class="loja-card" data-busca="tênis on running cloudsurfer max masculino laranja on running">
+            <div class="loja-foto">
+              <img src="assets/loja/produtos/p008.jpg" alt="Tênis On Running Cloudsurfer Max Masculino Laranja" loading="lazy">
+              <span class="loja-selo">-37%</span>
+            </div>
+            <div class="loja-info">
+              <p class="loja-nome">Tênis On Running Cloudsurfer Max Masculino Laranja</p>
+              <p class="loja-de">De <s>R$ 1.399,00</s></p>
+              <p class="loja-por">R$ 881,10 <small>no Pix</small></p>
+              <p class="loja-obs">R$ 979,00 em até 12x de R$ 81,58 sem juros</p>
+              <a class="loja-comprar" href="#">Comprar na Lauri</a>
+            </div>
+          </article>
+          <article class="loja-card" data-busca="tênis on running cloudsurfer max feminino azul on running">
+            <div class="loja-foto">
+              <img src="assets/loja/produtos/p009.jpg" alt="Tênis On Running Cloudsurfer Max Feminino Azul" loading="lazy">
+              <span class="loja-selo">-37%</span>
+            </div>
+            <div class="loja-info">
+              <p class="loja-nome">Tênis On Running Cloudsurfer Max Feminino Azul</p>
+              <p class="loja-de">De <s>R$ 1.399,00</s></p>
+              <p class="loja-por">R$ 881,10 <small>no Pix</small></p>
+              <p class="loja-obs">R$ 979,00 em até 12x de R$ 81,58 sem juros</p>
+              <a class="loja-comprar" href="#">Comprar na Lauri</a>
+            </div>
+          </article>
+          <article class="loja-card" data-busca="tênis on running cloudflow 5 masculino laranja on running">
+            <div class="loja-foto">
+              <img src="assets/loja/produtos/p010.jpg" alt="Tênis On Running Cloudflow 5 Masculino Laranja" loading="lazy">
+              <span class="loja-selo">-37%</span>
+            </div>
+            <div class="loja-info">
+              <p class="loja-nome">Tênis On Running Cloudflow 5 Masculino Laranja</p>
+              <p class="loja-de">De <s>R$ 1.399,00</s></p>
+              <p class="loja-por">R$ 881,10 <small>no Pix</small></p>
+              <p class="loja-obs">R$ 979,00 em até 12x de R$ 81,58 sem juros</p>
+              <a class="loja-comprar" href="#">Comprar na Lauri</a>
+            </div>
+          </article>
+          <article class="loja-card" data-busca="tênis on running cloudsurfer max masculino vermelho on running">
+            <div class="loja-foto">
+              <img src="assets/loja/produtos/p011.jpg" alt="Tênis On Running Cloudsurfer Max Masculino Vermelho" loading="lazy">
+              <span class="loja-selo">-37%</span>
+            </div>
+            <div class="loja-info">
+              <p class="loja-nome">Tênis On Running Cloudsurfer Max Masculino Vermelho</p>
+              <p class="loja-de">De <s>R$ 1.399,00</s></p>
+              <p class="loja-por">R$ 881,10 <small>no Pix</small></p>
+              <p class="loja-obs">R$ 979,00 em até 12x de R$ 81,58 sem juros</p>
+              <a class="loja-comprar" href="#">Comprar na Lauri</a>
+            </div>
+          </article>
+          <article class="loja-card" data-busca="tênis on running cloudsurfer max masculino bege on running">
+            <div class="loja-foto">
+              <img src="assets/loja/produtos/p012.jpg" alt="Tênis On Running Cloudsurfer Max Masculino Bege" loading="lazy">
+              <span class="loja-selo">-37%</span>
+            </div>
+            <div class="loja-info">
+              <p class="loja-nome">Tênis On Running Cloudsurfer Max Masculino Bege</p>
+              <p class="loja-de">De <s>R$ 1.399,00</s></p>
+              <p class="loja-por">R$ 881,10 <small>no Pix</small></p>
+              <p class="loja-obs">R$ 979,00 em até 12x de R$ 81,58 sem juros</p>
+              <a class="loja-comprar" href="#">Comprar na Lauri</a>
+            </div>
+          </article>
+          <article class="loja-card" data-busca="tênis on running cloudflow 5 feminino laranja on running">
+            <div class="loja-foto">
+              <img src="assets/loja/produtos/p013.jpg" alt="Tênis On Running Cloudflow 5 Feminino Laranja" loading="lazy">
+              <span class="loja-selo">-37%</span>
+            </div>
+            <div class="loja-info">
+              <p class="loja-nome">Tênis On Running Cloudflow 5 Feminino Laranja</p>
+              <p class="loja-de">De <s>R$ 1.399,00</s></p>
+              <p class="loja-por">R$ 881,10 <small>no Pix</small></p>
+              <p class="loja-obs">R$ 979,00 em até 12x de R$ 81,58 sem juros</p>
+              <a class="loja-comprar" href="#">Comprar na Lauri</a>
+            </div>
+          </article>
+          <article class="loja-card" data-busca="tênis olympikus corre 4 masculino preto olympikus">
+            <div class="loja-foto">
+              <img src="assets/loja/produtos/p014.jpg" alt="Tênis Olympikus Corre 4 Masculino Preto" loading="lazy">
+              <span class="loja-selo">-33%</span>
+            </div>
+            <div class="loja-info">
+              <p class="loja-nome">Tênis Olympikus Corre 4 Masculino Preto</p>
+              <p class="loja-de">De <s>R$ 599,00</s></p>
+              <p class="loja-por">R$ 404,10 <small>no Pix</small></p>
+              <p class="loja-obs">R$ 449,00 em até 12x de R$ 37,42 sem juros</p>
+              <a class="loja-comprar" href="#">Comprar na Lauri</a>
+            </div>
+          </article>
+          <article class="loja-card" data-busca="tênis olympikus corre 4 laranja olympikus">
+            <div class="loja-foto">
+              <img src="assets/loja/produtos/p015.jpg" alt="Tênis Olympikus Corre 4 Laranja" loading="lazy">
+              <span class="loja-selo">-33%</span>
+            </div>
+            <div class="loja-info">
+              <p class="loja-nome">Tênis Olympikus Corre 4 Laranja</p>
+              <p class="loja-de">De <s>R$ 599,00</s></p>
+              <p class="loja-por">R$ 404,10 <small>no Pix</small></p>
+              <p class="loja-obs">R$ 449,00 em até 12x de R$ 37,42 sem juros</p>
+              <a class="loja-comprar" href="#">Comprar na Lauri</a>
+            </div>
+          </article>
+          <article class="loja-card" data-busca="tênis olympikus corre 4 branco olympikus">
+            <div class="loja-foto">
+              <img src="assets/loja/produtos/p016.jpg" alt="Tênis Olympikus Corre 4 Branco" loading="lazy">
+              <span class="loja-selo">-33%</span>
+            </div>
+            <div class="loja-info">
+              <p class="loja-nome">Tênis Olympikus Corre 4 Branco</p>
+              <p class="loja-de">De <s>R$ 599,00</s></p>
+              <p class="loja-por">R$ 404,10 <small>no Pix</small></p>
+              <p class="loja-obs">R$ 449,00 em até 12x de R$ 37,42 sem juros</p>
+              <a class="loja-comprar" href="#">Comprar na Lauri</a>
+            </div>
+          </article>
+          <article class="loja-card" data-busca="tênis on running cloudsurfer 2 masculino bege on running">
+            <div class="loja-foto">
+              <img src="assets/loja/produtos/p017.jpg" alt="Tênis On Running Cloudsurfer 2 Masculino Bege" loading="lazy">
+              <span class="loja-selo">-33%</span>
+            </div>
+            <div class="loja-info">
+              <p class="loja-nome">Tênis On Running Cloudsurfer 2 Masculino Bege</p>
+              <p class="loja-de">De <s>R$ 1.199,00</s></p>
+              <p class="loja-por">R$ 809,10 <small>no Pix</small></p>
+              <p class="loja-obs">R$ 899,00 em até 12x de R$ 74,92 sem juros</p>
+              <a class="loja-comprar" href="#">Comprar na Lauri</a>
+            </div>
+          </article>
+          <article class="loja-card" data-busca="tênis on running cloudsurfer 2 masculino cinza on running">
+            <div class="loja-foto">
+              <img src="assets/loja/produtos/p018.jpg" alt="Tênis On Running Cloudsurfer 2 Masculino Cinza" loading="lazy">
+              <span class="loja-selo">-33%</span>
+            </div>
+            <div class="loja-info">
+              <p class="loja-nome">Tênis On Running Cloudsurfer 2 Masculino Cinza</p>
+              <p class="loja-de">De <s>R$ 1.199,00</s></p>
+              <p class="loja-por">R$ 809,10 <small>no Pix</small></p>
+              <p class="loja-obs">R$ 899,00 em até 12x de R$ 74,92 sem juros</p>
+              <a class="loja-comprar" href="#">Comprar na Lauri</a>
+            </div>
+          </article>
+          <article class="loja-card" data-busca="tênis asics gel-nimbus 28 feminino roxo asics">
+            <div class="loja-foto">
+              <img src="assets/loja/produtos/p019.jpg" alt="Tênis Asics Gel-Nimbus 28 Feminino Roxo" loading="lazy">
+              <span class="loja-selo">-31%</span>
+            </div>
+            <div class="loja-info">
+              <p class="loja-nome">Tênis Asics Gel-Nimbus 28 Feminino Roxo</p>
+              <p class="loja-de">De <s>R$ 1.299,00</s></p>
+              <p class="loja-por">R$ 899,10 <small>no Pix</small></p>
+              <p class="loja-obs">R$ 999,00 em até 12x de R$ 83,25 sem juros</p>
+              <a class="loja-comprar" href="#">Comprar na Lauri</a>
+            </div>
+          </article>
+          <article class="loja-card" data-busca="tênis asics gel-nimbus 28 masculino azul asics">
+            <div class="loja-foto">
+              <img src="assets/loja/produtos/p020.jpg" alt="Tênis Asics Gel-Nimbus 28 Masculino Azul" loading="lazy">
+              <span class="loja-selo">-31%</span>
+            </div>
+            <div class="loja-info">
+              <p class="loja-nome">Tênis Asics Gel-Nimbus 28 Masculino Azul</p>
+              <p class="loja-de">De <s>R$ 1.299,00</s></p>
+              <p class="loja-por">R$ 899,10 <small>no Pix</small></p>
+              <p class="loja-obs">R$ 999,00 em até 12x de R$ 83,25 sem juros</p>
+              <a class="loja-comprar" href="#">Comprar na Lauri</a>
+            </div>
+          </article>
+          <article class="loja-card" data-busca="tênis asics gel-nimbus 28 feminino roxo asics">
+            <div class="loja-foto">
+              <img src="assets/loja/produtos/p021.jpg" alt="Tênis Asics Gel-Nimbus 28 Feminino Roxo" loading="lazy">
+              <span class="loja-selo">-31%</span>
+            </div>
+            <div class="loja-info">
+              <p class="loja-nome">Tênis Asics Gel-Nimbus 28 Feminino Roxo</p>
+              <p class="loja-de">De <s>R$ 1.299,00</s></p>
+              <p class="loja-por">R$ 899,10 <small>no Pix</small></p>
+              <p class="loja-obs">R$ 999,00 em até 12x de R$ 83,25 sem juros</p>
+              <a class="loja-comprar" href="#">Comprar na Lauri</a>
+            </div>
+          </article>
+          <article class="loja-card" data-busca="tênis asics gel-nimbus 28 feminino preto asics">
+            <div class="loja-foto">
+              <img src="assets/loja/produtos/p022.jpg" alt="Tênis Asics Gel-Nimbus 28 Feminino Preto" loading="lazy">
+              <span class="loja-selo">-31%</span>
+            </div>
+            <div class="loja-info">
+              <p class="loja-nome">Tênis Asics Gel-Nimbus 28 Feminino Preto</p>
+              <p class="loja-de">De <s>R$ 1.299,00</s></p>
+              <p class="loja-por">R$ 899,10 <small>no Pix</small></p>
+              <p class="loja-obs">R$ 999,00 em até 12x de R$ 83,25 sem juros</p>
+              <a class="loja-comprar" href="#">Comprar na Lauri</a>
+            </div>
+          </article>
+          <article class="loja-card" data-busca="tênis asics gel-nimbus 28 feminino branco asics">
+            <div class="loja-foto">
+              <img src="assets/loja/produtos/p023.jpg" alt="Tênis Asics Gel-Nimbus 28 Feminino Branco" loading="lazy">
+              <span class="loja-selo">-31%</span>
+            </div>
+            <div class="loja-info">
+              <p class="loja-nome">Tênis Asics Gel-Nimbus 28 Feminino Branco</p>
+              <p class="loja-de">De <s>R$ 1.299,00</s></p>
+              <p class="loja-por">R$ 899,10 <small>no Pix</small></p>
+              <p class="loja-obs">R$ 999,00 em até 12x de R$ 83,25 sem juros</p>
+              <a class="loja-comprar" href="#">Comprar na Lauri</a>
+            </div>
+          </article>
+          <article class="loja-card" data-busca="tênis asics gel-nimbus 28 masculino azul asics">
+            <div class="loja-foto">
+              <img src="assets/loja/produtos/p024.jpg" alt="Tênis Asics Gel-Nimbus 28 Masculino Azul" loading="lazy">
+              <span class="loja-selo">-31%</span>
+            </div>
+            <div class="loja-info">
+              <p class="loja-nome">Tênis Asics Gel-Nimbus 28 Masculino Azul</p>
+              <p class="loja-de">De <s>R$ 1.299,00</s></p>
+              <p class="loja-por">R$ 899,10 <small>no Pix</small></p>
+              <p class="loja-obs">R$ 999,00 em até 12x de R$ 83,25 sem juros</p>
+              <a class="loja-comprar" href="#">Comprar na Lauri</a>
+            </div>
+          </article>
+          <article class="loja-card" data-busca="tênis asics gel-nimbus 28 feminino roxo asics">
+            <div class="loja-foto">
+              <img src="assets/loja/produtos/p025.jpg" alt="Tênis Asics Gel-Nimbus 28 Feminino Roxo" loading="lazy">
+              <span class="loja-selo">-31%</span>
+            </div>
+            <div class="loja-info">
+              <p class="loja-nome">Tênis Asics Gel-Nimbus 28 Feminino Roxo</p>
+              <p class="loja-de">De <s>R$ 1.299,00</s></p>
+              <p class="loja-por">R$ 899,10 <small>no Pix</small></p>
+              <p class="loja-obs">R$ 999,00 em até 12x de R$ 83,25 sem juros</p>
+              <a class="loja-comprar" href="#">Comprar na Lauri</a>
+            </div>
+          </article>
+          <article class="loja-card" data-busca="tênis asics gel-nimbus 28 feminino azul asics">
+            <div class="loja-foto">
+              <img src="assets/loja/produtos/p026.jpg" alt="Tênis Asics Gel-Nimbus 28 Feminino Azul" loading="lazy">
+              <span class="loja-selo">-31%</span>
+            </div>
+            <div class="loja-info">
+              <p class="loja-nome">Tênis Asics Gel-Nimbus 28 Feminino Azul</p>
+              <p class="loja-de">De <s>R$ 1.299,00</s></p>
+              <p class="loja-por">R$ 899,10 <small>no Pix</small></p>
+              <p class="loja-obs">R$ 999,00 em até 12x de R$ 83,25 sem juros</p>
+              <a class="loja-comprar" href="#">Comprar na Lauri</a>
+            </div>
+          </article>
+          <article class="loja-card" data-busca="tênis asics gel-nimbus 28 masculino bege asics">
+            <div class="loja-foto">
+              <img src="assets/loja/produtos/p027.jpg" alt="Tênis Asics Gel-Nimbus 28 Masculino Bege" loading="lazy">
+              <span class="loja-selo">-31%</span>
+            </div>
+            <div class="loja-info">
+              <p class="loja-nome">Tênis Asics Gel-Nimbus 28 Masculino Bege</p>
+              <p class="loja-de">De <s>R$ 1.299,00</s></p>
+              <p class="loja-por">R$ 899,10 <small>no Pix</small></p>
+              <p class="loja-obs">R$ 999,00 em até 12x de R$ 83,25 sem juros</p>
+              <a class="loja-comprar" href="#">Comprar na Lauri</a>
+            </div>
+          </article>
+          <article class="loja-card" data-busca="tênis asics gel-nimbus 28 atc masculino cinza asics">
+            <div class="loja-foto">
+              <img src="assets/loja/produtos/p028.jpg" alt="Tênis Asics Gel-Nimbus 28 ATC Masculino Cinza" loading="lazy">
+              <span class="loja-selo">-31%</span>
+            </div>
+            <div class="loja-info">
+              <p class="loja-nome">Tênis Asics Gel-Nimbus 28 ATC Masculino Cinza</p>
+              <p class="loja-de">De <s>R$ 1.299,00</s></p>
+              <p class="loja-por">R$ 899,10 <small>no Pix</small></p>
+              <p class="loja-obs">R$ 999,00 em até 12x de R$ 83,25 sem juros</p>
+              <a class="loja-comprar" href="#">Comprar na Lauri</a>
+            </div>
+          </article>
+          <article class="loja-card" data-busca="tênis asics gel-nimbus 28 masculino verde asics">
+            <div class="loja-foto">
+              <img src="assets/loja/produtos/p029.jpg" alt="Tênis Asics Gel-Nimbus 28 Masculino Verde" loading="lazy">
+              <span class="loja-selo">-31%</span>
+            </div>
+            <div class="loja-info">
+              <p class="loja-nome">Tênis Asics Gel-Nimbus 28 Masculino Verde</p>
+              <p class="loja-de">De <s>R$ 1.299,00</s></p>
+              <p class="loja-por">R$ 899,10 <small>no Pix</small></p>
+              <p class="loja-obs">R$ 999,00 em até 12x de R$ 83,25 sem juros</p>
+              <a class="loja-comprar" href="#">Comprar na Lauri</a>
+            </div>
+          </article>
+          <article class="loja-card" data-busca="tênis asics gel-nimbus 28 feminino preto asics">
+            <div class="loja-foto">
+              <img src="assets/loja/produtos/p030.jpg" alt="Tênis Asics Gel-Nimbus 28 Feminino Preto" loading="lazy">
+              <span class="loja-selo">-31%</span>
+            </div>
+            <div class="loja-info">
+              <p class="loja-nome">Tênis Asics Gel-Nimbus 28 Feminino Preto</p>
+              <p class="loja-de">De <s>R$ 1.299,00</s></p>
+              <p class="loja-por">R$ 899,10 <small>no Pix</small></p>
+              <p class="loja-obs">R$ 999,00 em até 12x de R$ 83,25 sem juros</p>
+              <a class="loja-comprar" href="#">Comprar na Lauri</a>
+            </div>
+          </article>
+          <article class="loja-card" data-busca="tênis asics gel-nimbus 28 feminino azul asics">
+            <div class="loja-foto">
+              <img src="assets/loja/produtos/p031.jpg" alt="Tênis Asics Gel-Nimbus 28 Feminino Azul" loading="lazy">
+              <span class="loja-selo">-31%</span>
+            </div>
+            <div class="loja-info">
+              <p class="loja-nome">Tênis Asics Gel-Nimbus 28 Feminino Azul</p>
+              <p class="loja-de">De <s>R$ 1.299,00</s></p>
+              <p class="loja-por">R$ 899,10 <small>no Pix</small></p>
+              <p class="loja-obs">R$ 999,00 em até 12x de R$ 83,25 sem juros</p>
+              <a class="loja-comprar" href="#">Comprar na Lauri</a>
+            </div>
+          </article>
+          <article class="loja-card" data-busca="tênis asics gel-nimbus 28 tr masculino bege asics">
+            <div class="loja-foto">
+              <img src="assets/loja/produtos/p032.jpg" alt="Tênis Asics Gel-Nimbus 28 Tr Masculino Bege" loading="lazy">
+              <span class="loja-selo">-29%</span>
+            </div>
+            <div class="loja-info">
+              <p class="loja-nome">Tênis Asics Gel-Nimbus 28 Tr Masculino Bege</p>
+              <p class="loja-de">De <s>R$ 1.399,00</s></p>
+              <p class="loja-por">R$ 989,10 <small>no Pix</small></p>
+              <p class="loja-obs">R$ 1.099,00 em até 12x de R$ 91,58 sem juros</p>
+              <a class="loja-comprar" href="#">Comprar na Lauri</a>
+            </div>
+          </article>
+          <article class="loja-card" data-busca="tênis asics gel-nimbus 28 tr feminino bege asics">
+            <div class="loja-foto">
+              <img src="assets/loja/produtos/p033.jpg" alt="Tênis Asics Gel-Nimbus 28 Tr Feminino Bege" loading="lazy">
+              <span class="loja-selo">-29%</span>
+            </div>
+            <div class="loja-info">
+              <p class="loja-nome">Tênis Asics Gel-Nimbus 28 Tr Feminino Bege</p>
+              <p class="loja-de">De <s>R$ 1.399,00</s></p>
+              <p class="loja-por">R$ 989,10 <small>no Pix</small></p>
+              <p class="loja-obs">R$ 1.099,00 em até 12x de R$ 91,58 sem juros</p>
+              <a class="loja-comprar" href="#">Comprar na Lauri</a>
+            </div>
+          </article>
+          <article class="loja-card" data-busca="tênis asics gel-nimbus 28 platinum masculino cinza asics">
+            <div class="loja-foto">
+              <img src="assets/loja/produtos/p034.jpg" alt="Tênis Asics Gel-Nimbus 28 Platinum Masculino Cinza" loading="lazy">
+              <span class="loja-selo">-29%</span>
+            </div>
+            <div class="loja-info">
+              <p class="loja-nome">Tênis Asics Gel-Nimbus 28 Platinum Masculino Cinza</p>
+              <p class="loja-de">De <s>R$ 1.399,00</s></p>
+              <p class="loja-por">R$ 989,10 <small>no Pix</small></p>
+              <p class="loja-obs">R$ 1.099,00 em até 12x de R$ 91,58 sem juros</p>
+              <a class="loja-comprar" href="#">Comprar na Lauri</a>
+            </div>
+          </article>
+          <article class="loja-card" data-busca="tênis asics gel-nimbus 28 platinum feminino cinza asics">
+            <div class="loja-foto">
+              <img src="assets/loja/produtos/p035.jpg" alt="Tênis Asics Gel-Nimbus 28 Platinum Feminino Cinza" loading="lazy">
+              <span class="loja-selo">-29%</span>
+            </div>
+            <div class="loja-info">
+              <p class="loja-nome">Tênis Asics Gel-Nimbus 28 Platinum Feminino Cinza</p>
+              <p class="loja-de">De <s>R$ 1.399,00</s></p>
+              <p class="loja-por">R$ 989,10 <small>no Pix</small></p>
+              <p class="loja-obs">R$ 1.099,00 em até 12x de R$ 91,58 sem juros</p>
+              <a class="loja-comprar" href="#">Comprar na Lauri</a>
+            </div>
+          </article>
+          <article class="loja-card" data-busca="tênis on running cloudpulse next masculino branco on running">
+            <div class="loja-foto">
+              <img src="assets/loja/produtos/p036.jpg" alt="Tênis On Running Cloudpulse Next Masculino Branco" loading="lazy">
+              <span class="loja-selo">-28%</span>
+            </div>
+            <div class="loja-info">
+              <p class="loja-nome">Tênis On Running Cloudpulse Next Masculino Branco</p>
+              <p class="loja-de">De <s>R$ 999,00</s></p>
+              <p class="loja-por">R$ 719,10 <small>no Pix</small></p>
+              <p class="loja-obs">R$ 799,00 em até 12x de R$ 66,58 sem juros</p>
+              <a class="loja-comprar" href="#">Comprar na Lauri</a>
+            </div>
+          </article>
+          <article class="loja-card" data-busca="tênis on running cloud 6 feminino vermelho on running">
+            <div class="loja-foto">
+              <img src="assets/loja/produtos/p037.jpg" alt="Tênis On Running Cloud 6 Feminino Vermelho" loading="lazy">
+              <span class="loja-selo">-28%</span>
+            </div>
+            <div class="loja-info">
+              <p class="loja-nome">Tênis On Running Cloud 6 Feminino Vermelho</p>
+              <p class="loja-de">De <s>R$ 999,00</s></p>
+              <p class="loja-por">R$ 719,10 <small>no Pix</small></p>
+              <p class="loja-obs">R$ 799,00 em até 12x de R$ 66,58 sem juros</p>
+              <a class="loja-comprar" href="#">Comprar na Lauri</a>
+            </div>
+          </article>
+          <article class="loja-card" data-busca="tênis on running cloudsurfer 2 feminino cinza on running">
+            <div class="loja-foto">
+              <img src="assets/loja/produtos/p038.jpg" alt="Tênis On Running Cloudsurfer 2 Feminino Cinza" loading="lazy">
+              <span class="loja-selo">-28%</span>
+            </div>
+            <div class="loja-info">
+              <p class="loja-nome">Tênis On Running Cloudsurfer 2 Feminino Cinza</p>
+              <p class="loja-de">De <s>R$ 1.199,00</s></p>
+              <p class="loja-por">R$ 863,10 <small>no Pix</small></p>
+              <p class="loja-obs">R$ 959,00 em até 12x de R$ 79,92 sem juros</p>
+              <a class="loja-comprar" href="#">Comprar na Lauri</a>
+            </div>
+          </article>
+          <article class="loja-card" data-busca="tênis on running cloudmonster 2 masculino azul on running">
+            <div class="loja-foto">
+              <img src="assets/loja/produtos/p039.jpg" alt="Tênis On Running Cloudmonster 2 Masculino Azul" loading="lazy">
+              <span class="loja-selo">-28%</span>
+            </div>
+            <div class="loja-info">
+              <p class="loja-nome">Tênis On Running Cloudmonster 2 Masculino Azul</p>
+              <p class="loja-de">De <s>R$ 1.399,00</s></p>
+              <p class="loja-por">R$ 1.007,10 <small>no Pix</small></p>
+              <p class="loja-obs">R$ 1.119,00 em até 12x de R$ 93,25 sem juros</p>
+              <a class="loja-comprar" href="#">Comprar na Lauri</a>
+            </div>
+          </article>
+          <article class="loja-card" data-busca="tênis on running cloudsurfer max feminino branco on running">
+            <div class="loja-foto">
+              <img src="assets/loja/produtos/p040.jpg" alt="Tênis On Running Cloudsurfer Max Feminino Branco" loading="lazy">
+              <span class="loja-selo">-28%</span>
+            </div>
+            <div class="loja-info">
+              <p class="loja-nome">Tênis On Running Cloudsurfer Max Feminino Branco</p>
+              <p class="loja-de">De <s>R$ 1.399,00</s></p>
+              <p class="loja-por">R$ 1.007,10 <small>no Pix</small></p>
+              <p class="loja-obs">R$ 1.119,00 em até 12x de R$ 93,25 sem juros</p>
+              <a class="loja-comprar" href="#">Comprar na Lauri</a>
+            </div>
+          </article>
+          <article class="loja-card" data-busca="tênis on running cloudmonster 2 feminino preto on running">
+            <div class="loja-foto">
+              <img src="assets/loja/produtos/p041.jpg" alt="Tênis On Running Cloudmonster 2 Feminino Preto" loading="lazy">
+              <span class="loja-selo">-28%</span>
+            </div>
+            <div class="loja-info">
+              <p class="loja-nome">Tênis On Running Cloudmonster 2 Feminino Preto</p>
+              <p class="loja-de">De <s>R$ 1.399,00</s></p>
+              <p class="loja-por">R$ 1.007,10 <small>no Pix</small></p>
+              <p class="loja-obs">R$ 1.119,00 em até 12x de R$ 93,25 sem juros</p>
+              <a class="loja-comprar" href="#">Comprar na Lauri</a>
+            </div>
+          </article>
+          <article class="loja-card" data-busca="tênis on running cloudmonster 2 feminino bege on running">
+            <div class="loja-foto">
+              <img src="assets/loja/produtos/p042.jpg" alt="Tênis On Running Cloudmonster 2 Feminino Bege" loading="lazy">
+              <span class="loja-selo">-28%</span>
+            </div>
+            <div class="loja-info">
+              <p class="loja-nome">Tênis On Running Cloudmonster 2 Feminino Bege</p>
+              <p class="loja-de">De <s>R$ 1.399,00</s></p>
+              <p class="loja-por">R$ 1.007,10 <small>no Pix</small></p>
+              <p class="loja-obs">R$ 1.119,00 em até 12x de R$ 93,25 sem juros</p>
+              <a class="loja-comprar" href="#">Comprar na Lauri</a>
+            </div>
+          </article>
+          <article class="loja-card" data-busca="tênis on running cloudflow 5 feminino cinza on running">
+            <div class="loja-foto">
+              <img src="assets/loja/produtos/p043.jpg" alt="Tênis On Running Cloudflow 5 Feminino Cinza" loading="lazy">
+              <span class="loja-selo">-28%</span>
+            </div>
+            <div class="loja-info">
+              <p class="loja-nome">Tênis On Running Cloudflow 5 Feminino Cinza</p>
+              <p class="loja-de">De <s>R$ 1.399,00</s></p>
+              <p class="loja-por">R$ 1.007,10 <small>no Pix</small></p>
+              <p class="loja-obs">R$ 1.119,00 em até 12x de R$ 93,25 sem juros</p>
+              <a class="loja-comprar" href="#">Comprar na Lauri</a>
+            </div>
+          </article>
+          <article class="loja-card" data-busca="tênis on running cloudmonster 3 feminino cinza on running">
+            <div class="loja-foto">
+              <img src="assets/loja/produtos/p044.jpg" alt="Tênis On Running Cloudmonster 3 Feminino Cinza" loading="lazy">
+              <span class="loja-selo">-28%</span>
+            </div>
+            <div class="loja-info">
+              <p class="loja-nome">Tênis On Running Cloudmonster 3 Feminino Cinza</p>
+              <p class="loja-de">De <s>R$ 1.499,00</s></p>
+              <p class="loja-por">R$ 1.079,10 <small>no Pix</small></p>
+              <p class="loja-obs">R$ 1.199,00 em até 12x de R$ 99,92 sem juros</p>
+              <a class="loja-comprar" href="#">Comprar na Lauri</a>
+            </div>
+          </article>
+          <article class="loja-card" data-busca="tênis on running cloudflow 5 feminino branco on running">
+            <div class="loja-foto">
+              <img src="assets/loja/produtos/p045.jpg" alt="Tênis On Running Cloudflow 5 Feminino Branco" loading="lazy">
+              <span class="loja-selo">-28%</span>
+            </div>
+            <div class="loja-info">
+              <p class="loja-nome">Tênis On Running Cloudflow 5 Feminino Branco</p>
+              <p class="loja-de">De <s>R$ 1.399,00</s></p>
+              <p class="loja-por">R$ 1.007,10 <small>no Pix</small></p>
+              <p class="loja-obs">R$ 1.119,00 em até 12x de R$ 93,25 sem juros</p>
+              <a class="loja-comprar" href="#">Comprar na Lauri</a>
+            </div>
+          </article>
+          <article class="loja-card" data-busca="tênis on running cloudmonster 3 masculino verde on running">
+            <div class="loja-foto">
+              <img src="assets/loja/produtos/p046.jpg" alt="Tênis On Running Cloudmonster 3 Masculino Verde" loading="lazy">
+              <span class="loja-selo">-28%</span>
+            </div>
+            <div class="loja-info">
+              <p class="loja-nome">Tênis On Running Cloudmonster 3 Masculino Verde</p>
+              <p class="loja-de">De <s>R$ 1.499,00</s></p>
+              <p class="loja-por">R$ 1.079,10 <small>no Pix</small></p>
+              <p class="loja-obs">R$ 1.199,00 em até 12x de R$ 99,92 sem juros</p>
+              <a class="loja-comprar" href="#">Comprar na Lauri</a>
+            </div>
+          </article>
+          <article class="loja-card" data-busca="tênis on running cloudpulse masculino bege on running">
+            <div class="loja-foto">
+              <img src="assets/loja/produtos/p047.jpg" alt="Tênis On Running Cloudpulse Masculino Bege" loading="lazy">
+              <span class="loja-selo">-26%</span>
+            </div>
+            <div class="loja-info">
+              <p class="loja-nome">Tênis On Running Cloudpulse Masculino Bege</p>
+              <p class="loja-de">De <s>R$ 1.099,00</s></p>
+              <p class="loja-por">R$ 809,10 <small>no Pix</small></p>
+              <p class="loja-obs">R$ 899,00 em até 12x de R$ 74,92 sem juros</p>
+              <a class="loja-comprar" href="#">Comprar na Lauri</a>
+            </div>
+          </article>
+          <article class="loja-card" data-busca="tênis new balance 1080 v15 masculino preto new balance">
+            <div class="loja-foto">
+              <img src="assets/loja/produtos/p048.jpg" alt="Tênis New Balance 1080 v15 Masculino Preto" loading="lazy">
+              <span class="loja-selo">-24%</span>
+            </div>
+            <div class="loja-info">
+              <p class="loja-nome">Tênis New Balance 1080 v15 Masculino Preto</p>
+              <p class="loja-de">De <s>R$ 1.299,00</s></p>
+              <p class="loja-por">R$ 989,10 <small>no Pix</small></p>
+              <p class="loja-obs">R$ 1.099,00 em até 12x de R$ 91,58 sem juros</p>
+              <a class="loja-comprar" href="#">Comprar na Lauri</a>
+            </div>
+          </article>
+          <article class="loja-card" data-busca="tênis new balance 1080 v15 feminino bege new balance">
+            <div class="loja-foto">
+              <img src="assets/loja/produtos/p049.jpg" alt="Tênis New Balance 1080 v15 Feminino Bege" loading="lazy">
+              <span class="loja-selo">-24%</span>
+            </div>
+            <div class="loja-info">
+              <p class="loja-nome">Tênis New Balance 1080 v15 Feminino Bege</p>
+              <p class="loja-de">De <s>R$ 1.299,00</s></p>
+              <p class="loja-por">R$ 989,10 <small>no Pix</small></p>
+              <p class="loja-obs">R$ 1.099,00 em até 12x de R$ 91,58 sem juros</p>
+              <a class="loja-comprar" href="#">Comprar na Lauri</a>
+            </div>
+          </article>
+          <article class="loja-card" data-busca="tênis new balance 1080 v15 masculino branco new balance">
+            <div class="loja-foto">
+              <img src="assets/loja/produtos/p050.jpg" alt="Tênis New Balance 1080 v15 Masculino Branco" loading="lazy">
+              <span class="loja-selo">-24%</span>
+            </div>
+            <div class="loja-info">
+              <p class="loja-nome">Tênis New Balance 1080 v15 Masculino Branco</p>
+              <p class="loja-de">De <s>R$ 1.299,00</s></p>
+              <p class="loja-por">R$ 989,10 <small>no Pix</small></p>
+              <p class="loja-obs">R$ 1.099,00 em até 12x de R$ 91,58 sem juros</p>
+              <a class="loja-comprar" href="#">Comprar na Lauri</a>
+            </div>
+          </article>
+          <article class="loja-card" data-busca="tênis new balance 1080 v15 masculino verde new balance">
+            <div class="loja-foto">
+              <img src="assets/loja/produtos/p051.jpg" alt="Tênis New Balance 1080 v15 Masculino Verde" loading="lazy">
+              <span class="loja-selo">-24%</span>
+            </div>
+            <div class="loja-info">
+              <p class="loja-nome">Tênis New Balance 1080 v15 Masculino Verde</p>
+              <p class="loja-de">De <s>R$ 1.299,00</s></p>
+              <p class="loja-por">R$ 989,10 <small>no Pix</small></p>
+              <p class="loja-obs">R$ 1.099,00 em até 12x de R$ 91,58 sem juros</p>
+              <a class="loja-comprar" href="#">Comprar na Lauri</a>
+            </div>
+          </article>
+          <article class="loja-card" data-busca="tênis new balance 1080 v15 masculino verde new balance">
+            <div class="loja-foto">
+              <img src="assets/loja/produtos/p052.jpg" alt="Tênis New Balance 1080 v15 Masculino Verde" loading="lazy">
+              <span class="loja-selo">-24%</span>
+            </div>
+            <div class="loja-info">
+              <p class="loja-nome">Tênis New Balance 1080 v15 Masculino Verde</p>
+              <p class="loja-de">De <s>R$ 1.299,00</s></p>
+              <p class="loja-por">R$ 989,10 <small>no Pix</small></p>
+              <p class="loja-obs">R$ 1.099,00 em até 12x de R$ 91,58 sem juros</p>
+              <a class="loja-comprar" href="#">Comprar na Lauri</a>
+            </div>
+          </article>
+          <article class="loja-card" data-busca="tênis new balance 1080 v15 feminino branco new balance">
+            <div class="loja-foto">
+              <img src="assets/loja/produtos/p053.jpg" alt="Tênis New Balance 1080 v15 Feminino Branco" loading="lazy">
+              <span class="loja-selo">-24%</span>
+            </div>
+            <div class="loja-info">
+              <p class="loja-nome">Tênis New Balance 1080 v15 Feminino Branco</p>
+              <p class="loja-de">De <s>R$ 1.299,00</s></p>
+              <p class="loja-por">R$ 989,10 <small>no Pix</small></p>
+              <p class="loja-obs">R$ 1.099,00 em até 12x de R$ 91,58 sem juros</p>
+              <a class="loja-comprar" href="#">Comprar na Lauri</a>
+            </div>
+          </article>
+          <article class="loja-card" data-busca="tênis new balance 1080 v15 masculino branco new balance">
+            <div class="loja-foto">
+              <img src="assets/loja/produtos/p054.jpg" alt="Tênis New Balance 1080 v15 Masculino Branco" loading="lazy">
+              <span class="loja-selo">-24%</span>
+            </div>
+            <div class="loja-info">
+              <p class="loja-nome">Tênis New Balance 1080 v15 Masculino Branco</p>
+              <p class="loja-de">De <s>R$ 1.299,00</s></p>
+              <p class="loja-por">R$ 989,10 <small>no Pix</small></p>
+              <p class="loja-obs">R$ 1.099,00 em até 12x de R$ 91,58 sem juros</p>
+              <a class="loja-comprar" href="#">Comprar na Lauri</a>
+            </div>
+          </article>
+          <article class="loja-card" data-busca="tênis new balance 1080 v15 feminino preto new balance">
+            <div class="loja-foto">
+              <img src="assets/loja/produtos/p055.jpg" alt="Tênis New Balance 1080 v15 Feminino Preto" loading="lazy">
+              <span class="loja-selo">-24%</span>
+            </div>
+            <div class="loja-info">
+              <p class="loja-nome">Tênis New Balance 1080 v15 Feminino Preto</p>
+              <p class="loja-de">De <s>R$ 1.299,00</s></p>
+              <p class="loja-por">R$ 989,10 <small>no Pix</small></p>
+              <p class="loja-obs">R$ 1.099,00 em até 12x de R$ 91,58 sem juros</p>
+              <a class="loja-comprar" href="#">Comprar na Lauri</a>
+            </div>
+          </article>
+          <article class="loja-card" data-busca="tênis new balance 1080 v15 feminino rosa new balance">
+            <div class="loja-foto">
+              <img src="assets/loja/produtos/p056.jpg" alt="Tênis New Balance 1080 v15 Feminino Rosa" loading="lazy">
+              <span class="loja-selo">-24%</span>
+            </div>
+            <div class="loja-info">
+              <p class="loja-nome">Tênis New Balance 1080 v15 Feminino Rosa</p>
+              <p class="loja-de">De <s>R$ 1.299,00</s></p>
+              <p class="loja-por">R$ 989,10 <small>no Pix</small></p>
+              <p class="loja-obs">R$ 1.099,00 em até 12x de R$ 91,58 sem juros</p>
+              <a class="loja-comprar" href="#">Comprar na Lauri</a>
+            </div>
+          </article>
+          <article class="loja-card" data-busca="tênis on running cloud 6 masculino preto on running">
+            <div class="loja-foto">
+              <img src="assets/loja/produtos/p057.jpg" alt="Tênis On Running Cloud 6 Masculino Preto" loading="lazy">
+            </div>
+            <div class="loja-info">
+              <p class="loja-nome">Tênis On Running Cloud 6 Masculino Preto</p>
+              <p class="loja-por">R$ 899,10 <small>no Pix</small></p>
+              <p class="loja-obs">R$ 999,00 em até 12x de R$ 83,25 sem juros</p>
+              <a class="loja-comprar" href="#">Comprar na Lauri</a>
+            </div>
+          </article>
+          <article class="loja-card" data-busca="tênis new balance 530 feminino cinza new balance">
+            <div class="loja-foto">
+              <img src="assets/loja/produtos/p058.jpg" alt="Tênis New Balance 530 Feminino Cinza" loading="lazy">
+            </div>
+            <div class="loja-info">
+              <p class="loja-nome">Tênis New Balance 530 Feminino Cinza</p>
+              <p class="loja-por">R$ 674,10 <small>no Pix</small></p>
+              <p class="loja-obs">R$ 749,00 em até 12x de R$ 62,42 sem juros</p>
+              <a class="loja-comprar" href="#">Comprar na Lauri</a>
+            </div>
+          </article>
+          <article class="loja-card" data-busca="tênis olympikus corre 5 bege olympikus">
+            <div class="loja-foto">
+              <img src="assets/loja/produtos/p059.jpg" alt="Tênis Olympikus Corre 5 Bege" loading="lazy">
+            </div>
+            <div class="loja-info">
+              <p class="loja-nome">Tênis Olympikus Corre 5 Bege</p>
+              <p class="loja-por">R$ 539,10 <small>no Pix</small></p>
+              <p class="loja-obs">R$ 599,00 em até 12x de R$ 49,92 sem juros</p>
+              <a class="loja-comprar" href="#">Comprar na Lauri</a>
+            </div>
+          </article>
+          <article class="loja-card" data-busca="bota skechers escape plan feminina preta skechers">
+            <div class="loja-foto">
+              <img src="assets/loja/produtos/p060.jpg" alt="Bota Skechers Escape Plan Feminina Preta" loading="lazy">
+            </div>
+            <div class="loja-info">
+              <p class="loja-nome">Bota Skechers Escape Plan Feminina Preta</p>
+              <p class="loja-por">R$ 539,10 <small>no Pix</small></p>
+              <p class="loja-obs">R$ 599,00 em até 12x de R$ 49,92 sem juros</p>
+              <a class="loja-comprar" href="#">Comprar na Lauri</a>
+            </div>
+          </article>
+          <article class="loja-card" data-busca="tênis adidas duramo speed 2 preto adidas">
+            <div class="loja-foto">
+              <img src="assets/loja/produtos/p061.jpg" alt="Tênis Adidas Duramo Speed 2 Preto" loading="lazy">
+            </div>
+            <div class="loja-info">
+              <p class="loja-nome">Tênis Adidas Duramo Speed 2 Preto</p>
+              <p class="loja-por">R$ 539,10 <small>no Pix</small></p>
+              <p class="loja-obs">R$ 599,00 em até 12x de R$ 49,92 sem juros</p>
+              <a class="loja-comprar" href="#">Comprar na Lauri</a>
+            </div>
+          </article>
+          <article class="loja-card" data-busca="jaqueta columbia watertight ii masculina preta columbia">
+            <div class="loja-foto">
+              <img src="assets/loja/produtos/p062.jpg" alt="Jaqueta Columbia Watertight II Masculina Preta" loading="lazy">
+            </div>
+            <div class="loja-info">
+              <p class="loja-nome">Jaqueta Columbia Watertight II Masculina Preta</p>
+              <p class="loja-por">R$ 854,10 <small>no Pix</small></p>
+              <p class="loja-obs">R$ 949,00 em até 12x de R$ 79,08 sem juros</p>
+              <a class="loja-comprar" href="#">Comprar na Lauri</a>
+            </div>
+          </article>
+          <article class="loja-card" data-busca="tênis asics gel-nagoya 8 masculino cinza asics">
+            <div class="loja-foto">
+              <img src="assets/loja/produtos/p063.jpg" alt="Tênis Asics Gel-Nagoya 8 Masculino Cinza" loading="lazy">
+            </div>
+            <div class="loja-info">
+              <p class="loja-nome">Tênis Asics Gel-Nagoya 8 Masculino Cinza</p>
+              <p class="loja-por">R$ 494,10 <small>no Pix</small></p>
+              <p class="loja-obs">R$ 549,00 em até 12x de R$ 45,75 sem juros</p>
+              <a class="loja-comprar" href="#">Comprar na Lauri</a>
+            </div>
+          </article>
+          <article class="loja-card" data-busca="chuteira futsal joma top flex jr infantil preta joma">
+            <div class="loja-foto">
+              <img src="assets/loja/produtos/p064.jpg" alt="Chuteira Futsal Joma Top Flex Jr Infantil Preta" loading="lazy">
+            </div>
+            <div class="loja-info">
+              <p class="loja-nome">Chuteira Futsal Joma Top Flex Jr Infantil Preta</p>
+              <p class="loja-por">R$ 296,10 <small>no Pix</small></p>
+              <p class="loja-obs">R$ 329,00 em até 12x de R$ 27,42 sem juros</p>
+              <a class="loja-comprar" href="#">Comprar na Lauri</a>
+            </div>
+          </article>
+          <article class="loja-card" data-busca="tênis fila racer speedzone feminino azul e rosa fila">
+            <div class="loja-foto">
+              <img src="assets/loja/produtos/p065.jpg" alt="Tênis Fila Racer Speedzone Feminino Azul e Rosa" loading="lazy">
+            </div>
+            <div class="loja-info">
+              <p class="loja-nome">Tênis Fila Racer Speedzone Feminino Azul e Rosa</p>
+              <p class="loja-por">R$ 539,10 <small>no Pix</small></p>
+              <p class="loja-obs">R$ 599,00 em até 12x de R$ 49,92 sem juros</p>
+              <a class="loja-comprar" href="#">Comprar na Lauri</a>
+            </div>
+          </article>
+          <article class="loja-card" data-busca="tênis mizuno csd sport feminino branco mizuno">
+            <div class="loja-foto">
+              <img src="assets/loja/produtos/p066.jpg" alt="Tênis Mizuno CSD Sport Feminino Branco" loading="lazy">
+            </div>
+            <div class="loja-info">
+              <p class="loja-nome">Tênis Mizuno CSD Sport Feminino Branco</p>
+              <p class="loja-por">R$ 449,10 <small>no Pix</small></p>
+              <p class="loja-obs">R$ 499,00 em até 12x de R$ 41,58 sem juros</p>
+              <a class="loja-comprar" href="#">Comprar na Lauri</a>
+            </div>
+          </article>
+          <article class="loja-card" data-busca="bota salomon x ultra pioneer mid gtx masculina preta salomon">
+            <div class="loja-foto">
+              <img src="assets/loja/produtos/p067.jpg" alt="Bota Salomon X Ultra Pioneer MID GTX Masculina Preta" loading="lazy">
+            </div>
+            <div class="loja-info">
+              <p class="loja-nome">Bota Salomon X Ultra Pioneer MID GTX Masculina Preta</p>
+              <p class="loja-por">R$ 1.349,10 <small>no Pix</small></p>
+              <p class="loja-obs">R$ 1.499,00 em até 12x de R$ 124,92 sem juros</p>
+              <a class="loja-comprar" href="#">Comprar na Lauri</a>
+            </div>
+          </article>
+          <article class="loja-card" data-busca="tênis puma carina feminino rosa puma">
+            <div class="loja-foto">
+              <img src="assets/loja/produtos/p068.jpg" alt="Tênis Puma Carina Feminino Rosa" loading="lazy">
+            </div>
+            <div class="loja-info">
+              <p class="loja-nome">Tênis Puma Carina Feminino Rosa</p>
+              <p class="loja-por">R$ 386,10 <small>no Pix</small></p>
+              <p class="loja-obs">R$ 429,00 em até 12x de R$ 35,75 sem juros</p>
+              <a class="loja-comprar" href="#">Comprar na Lauri</a>
+            </div>
+          </article>
+          <article class="loja-card" data-busca="tênis on running cloud 6 masculino preto e branco on running">
+            <div class="loja-foto">
+              <img src="assets/loja/produtos/p069.jpg" alt="Tênis On Running Cloud 6 Masculino Preto e Branco" loading="lazy">
+            </div>
+            <div class="loja-info">
+              <p class="loja-nome">Tênis On Running Cloud 6 Masculino Preto e Branco</p>
+              <p class="loja-por">R$ 899,10 <small>no Pix</small></p>
+              <p class="loja-obs">R$ 999,00 em até 12x de R$ 83,25 sem juros</p>
+              <a class="loja-comprar" href="#">Comprar na Lauri</a>
+            </div>
+          </article>
+          <article class="loja-card" data-busca="tênis new balance 530 cinza new balance">
+            <div class="loja-foto">
+              <img src="assets/loja/produtos/p070.jpg" alt="Tênis New Balance 530 Cinza" loading="lazy">
+            </div>
+            <div class="loja-info">
+              <p class="loja-nome">Tênis New Balance 530 Cinza</p>
+              <p class="loja-por">R$ 674,10 <small>no Pix</small></p>
+              <p class="loja-obs">R$ 749,00 em até 12x de R$ 62,42 sem juros</p>
+              <a class="loja-comprar" href="#">Comprar na Lauri</a>
+            </div>
+          </article>
+          <article class="loja-card" data-busca="tênis olympikus corre 5 cinza olympikus">
+            <div class="loja-foto">
+              <img src="assets/loja/produtos/p071.jpg" alt="Tênis Olympikus Corre 5 Cinza" loading="lazy">
+            </div>
+            <div class="loja-info">
+              <p class="loja-nome">Tênis Olympikus Corre 5 Cinza</p>
+              <p class="loja-por">R$ 539,10 <small>no Pix</small></p>
+              <p class="loja-obs">R$ 599,00 em até 12x de R$ 49,92 sem juros</p>
+              <a class="loja-comprar" href="#">Comprar na Lauri</a>
+            </div>
+          </article>
+          <article class="loja-card" data-busca="tênis skechers go walk glide-step 2.0 feminino azul skechers">
+            <div class="loja-foto">
+              <img src="assets/loja/produtos/p072.jpg" alt="Tênis Skechers Go Walk Glide-Step 2.0 Feminino Azul" loading="lazy">
+            </div>
+            <div class="loja-info">
+              <p class="loja-nome">Tênis Skechers Go Walk Glide-Step 2.0 Feminino Azul</p>
+              <p class="loja-por">R$ 539,10 <small>no Pix</small></p>
+              <p class="loja-obs">R$ 599,00 em até 12x de R$ 49,92 sem juros</p>
+              <a class="loja-comprar" href="#">Comprar na Lauri</a>
+            </div>
+          </article>
+          <article class="loja-card" data-busca="tênis adidas adizero drive rc masculino preto adidas">
+            <div class="loja-foto">
+              <img src="assets/loja/produtos/p073.jpg" alt="Tênis Adidas Adizero Drive RC Masculino Preto" loading="lazy">
+            </div>
+            <div class="loja-info">
+              <p class="loja-nome">Tênis Adidas Adizero Drive RC Masculino Preto</p>
+              <p class="loja-por">R$ 809,10 <small>no Pix</small></p>
+              <p class="loja-obs">R$ 899,00 em até 12x de R$ 74,92 sem juros</p>
+              <a class="loja-comprar" href="#">Comprar na Lauri</a>
+            </div>
+          </article>
+          <article class="loja-card" data-busca="tênis columbia crestwood waterproof masculino marrom columbia">
+            <div class="loja-foto">
+              <img src="assets/loja/produtos/p074.jpg" alt="Tênis Columbia Crestwood Waterproof Masculino Marrom" loading="lazy">
+            </div>
+            <div class="loja-info">
+              <p class="loja-nome">Tênis Columbia Crestwood Waterproof Masculino Marrom</p>
+              <p class="loja-por">R$ 809,10 <small>no Pix</small></p>
+              <p class="loja-obs">R$ 899,00 em até 12x de R$ 74,92 sem juros</p>
+              <a class="loja-comprar" href="#">Comprar na Lauri</a>
+            </div>
+          </article>
+          <article class="loja-card" data-busca="tênis asics gel-kayano 33 masculino branco asics">
+            <div class="loja-foto">
+              <img src="assets/loja/produtos/p075.jpg" alt="Tênis Asics Gel-Kayano 33 Masculino Branco" loading="lazy">
+            </div>
+            <div class="loja-info">
+              <p class="loja-nome">Tênis Asics Gel-Kayano 33 Masculino Branco</p>
+              <p class="loja-por">R$ 1.169,10 <small>no Pix</small></p>
+              <p class="loja-obs">R$ 1.299,00 em até 12x de R$ 108,25 sem juros</p>
+              <a class="loja-comprar" href="#">Comprar na Lauri</a>
+            </div>
+          </article>
+          <article class="loja-card" data-busca="chuteira futsal joma top flex rebound white joma">
+            <div class="loja-foto">
+              <img src="assets/loja/produtos/p076.jpg" alt="Chuteira Futsal Joma Top Flex Rebound White" loading="lazy">
+            </div>
+            <div class="loja-info">
+              <p class="loja-nome">Chuteira Futsal Joma Top Flex Rebound White</p>
+              <p class="loja-por">R$ 692,10 <small>no Pix</small></p>
+              <p class="loja-obs">R$ 769,00 em até 12x de R$ 64,08 sem juros</p>
+              <a class="loja-comprar" href="#">Comprar na Lauri</a>
+            </div>
+          </article>
+          <article class="loja-card" data-busca="tênis fila racer speedzone masculino vermelho fila">
+            <div class="loja-foto">
+              <img src="assets/loja/produtos/p077.jpg" alt="Tênis Fila Racer Speedzone Masculino Vermelho" loading="lazy">
+            </div>
+            <div class="loja-info">
+              <p class="loja-nome">Tênis Fila Racer Speedzone Masculino Vermelho</p>
+              <p class="loja-por">R$ 539,10 <small>no Pix</small></p>
+              <p class="loja-obs">R$ 599,00 em até 12x de R$ 49,92 sem juros</p>
+              <a class="loja-comprar" href="#">Comprar na Lauri</a>
+            </div>
+          </article>
+          <article class="loja-card" data-busca="tênis mizuno neo aura knit masculino azul mizuno">
+            <div class="loja-foto">
+              <img src="assets/loja/produtos/p078.jpg" alt="Tênis Mizuno Neo Aura Knit Masculino Azul" loading="lazy">
+            </div>
+            <div class="loja-info">
+              <p class="loja-nome">Tênis Mizuno Neo Aura Knit Masculino Azul</p>
+              <p class="loja-por">R$ 719,10 <small>no Pix</small></p>
+              <p class="loja-obs">R$ 799,00 em até 12x de R$ 66,58 sem juros</p>
+              <a class="loja-comprar" href="#">Comprar na Lauri</a>
+            </div>
+          </article>
+          <article class="loja-card" data-busca="bota salomon x ultra 4 mid gtx masculina preta salomon">
+            <div class="loja-foto">
+              <img src="assets/loja/produtos/p079.jpg" alt="Bota Salomon X Ultra 4 Mid Gtx Masculina Preta" loading="lazy">
+            </div>
+            <div class="loja-info">
+              <p class="loja-nome">Bota Salomon X Ultra 4 Mid Gtx Masculina Preta</p>
+              <p class="loja-por">R$ 1.664,10 <small>no Pix</small></p>
+              <p class="loja-obs">R$ 1.849,00 em até 12x de R$ 154,08 sem juros</p>
+              <a class="loja-comprar" href="#">Comprar na Lauri</a>
+            </div>
+          </article>
+          <article class="loja-card" data-busca="tênis puma rebound v6 low masculino preto puma">
+            <div class="loja-foto">
+              <img src="assets/loja/produtos/p080.jpg" alt="Tênis Puma Rebound V6 Low Masculino Preto" loading="lazy">
+            </div>
+            <div class="loja-info">
+              <p class="loja-nome">Tênis Puma Rebound V6 Low Masculino Preto</p>
+              <p class="loja-por">R$ 386,10 <small>no Pix</small></p>
+              <p class="loja-obs">R$ 429,00 em até 12x de R$ 35,75 sem juros</p>
+              <a class="loja-comprar" href="#">Comprar na Lauri</a>
+            </div>
+          </article>
+          <article class="loja-card" data-busca="tênis on running cloud 6 feminino branco on running">
+            <div class="loja-foto">
+              <img src="assets/loja/produtos/p081.jpg" alt="Tênis On Running Cloud 6 Feminino Branco" loading="lazy">
+            </div>
+            <div class="loja-info">
+              <p class="loja-nome">Tênis On Running Cloud 6 Feminino Branco</p>
+              <p class="loja-por">R$ 899,10 <small>no Pix</small></p>
+              <p class="loja-obs">R$ 999,00 em até 12x de R$ 83,25 sem juros</p>
+              <a class="loja-comprar" href="#">Comprar na Lauri</a>
+            </div>
+          </article>
+          <article class="loja-card" data-busca="tênis new balance 55 feminino rosa new balance">
+            <div class="loja-foto">
+              <img src="assets/loja/produtos/p082.jpg" alt="Tênis New Balance 55 Feminino Rosa" loading="lazy">
+            </div>
+            <div class="loja-info">
+              <p class="loja-nome">Tênis New Balance 55 Feminino Rosa</p>
+              <p class="loja-por">R$ 296,10 <small>no Pix</small></p>
+              <p class="loja-obs">R$ 329,00 em até 12x de R$ 27,42 sem juros</p>
+              <a class="loja-comprar" href="#">Comprar na Lauri</a>
+            </div>
+          </article>
+          <article class="loja-card" data-busca="tênis olympikus corre turbo masculino vermelho olympikus">
+            <div class="loja-foto">
+              <img src="assets/loja/produtos/p083.jpg" alt="Tênis Olympikus Corre Turbo Masculino Vermelho" loading="lazy">
+            </div>
+            <div class="loja-info">
+              <p class="loja-nome">Tênis Olympikus Corre Turbo Masculino Vermelho</p>
+              <p class="loja-por">R$ 629,10 <small>no Pix</small></p>
+              <p class="loja-obs">R$ 699,00 em até 12x de R$ 58,25 sem juros</p>
+              <a class="loja-comprar" href="#">Comprar na Lauri</a>
+            </div>
+          </article>
+          <article class="loja-card" data-busca="tênis skechers skech cloud feminino cinza skechers">
+            <div class="loja-foto">
+              <img src="assets/loja/produtos/p084.jpg" alt="Tênis Skechers Skech Cloud Feminino Cinza" loading="lazy">
+            </div>
+            <div class="loja-info">
+              <p class="loja-nome">Tênis Skechers Skech Cloud Feminino Cinza</p>
+              <p class="loja-por">R$ 359,10 <small>no Pix</small></p>
+              <p class="loja-obs">R$ 399,00 em até 12x de R$ 33,25 sem juros</p>
+              <a class="loja-comprar" href="#">Comprar na Lauri</a>
+            </div>
+          </article>
+          <article class="loja-card" data-busca="tênis adidas advantage base feminino preto adidas">
+            <div class="loja-foto">
+              <img src="assets/loja/produtos/p085.jpg" alt="Tênis Adidas Advantage Base Feminino Preto" loading="lazy">
+            </div>
+            <div class="loja-info">
+              <p class="loja-nome">Tênis Adidas Advantage Base Feminino Preto</p>
+              <p class="loja-por">R$ 269,10 <small>no Pix</small></p>
+              <p class="loja-obs">R$ 299,00 em até 12x de R$ 24,92 sem juros</p>
+              <a class="loja-comprar" href="#">Comprar na Lauri</a>
+            </div>
+          </article>
+          <article class="loja-card" data-busca="tênis asics novablast 6 masculino verde asics">
+            <div class="loja-foto">
+              <img src="assets/loja/produtos/p086.jpg" alt="Tênis Asics Novablast 6 Masculino Verde" loading="lazy">
+            </div>
+            <div class="loja-info">
+              <p class="loja-nome">Tênis Asics Novablast 6 Masculino Verde</p>
+              <p class="loja-por">R$ 899,10 <small>no Pix</small></p>
+              <p class="loja-obs">R$ 999,00 em até 12x de R$ 83,25 sem juros</p>
+              <a class="loja-comprar" href="#">Comprar na Lauri</a>
+            </div>
+          </article>
+          <article class="loja-card" data-busca="chuteira futsal joma top flex branca joma">
+            <div class="loja-foto">
+              <img src="assets/loja/produtos/p087.jpg" alt="Chuteira Futsal Joma Top Flex Branca" loading="lazy">
+            </div>
+            <div class="loja-info">
+              <p class="loja-nome">Chuteira Futsal Joma Top Flex Branca</p>
+              <p class="loja-por">R$ 584,10 <small>no Pix</small></p>
+              <p class="loja-obs">R$ 649,00 em até 12x de R$ 54,08 sem juros</p>
+              <a class="loja-comprar" href="#">Comprar na Lauri</a>
+            </div>
+          </article>
+          <article class="loja-card" data-busca="tênis fila racer speedzone feminino preto fila">
+            <div class="loja-foto">
+              <img src="assets/loja/produtos/p088.jpg" alt="Tênis Fila Racer Speedzone Feminino Preto" loading="lazy">
+            </div>
+            <div class="loja-info">
+              <p class="loja-nome">Tênis Fila Racer Speedzone Feminino Preto</p>
+              <p class="loja-por">R$ 539,10 <small>no Pix</small></p>
+              <p class="loja-obs">R$ 599,00 em até 12x de R$ 49,92 sem juros</p>
+              <a class="loja-comprar" href="#">Comprar na Lauri</a>
+            </div>
+          </article>
+          <article class="loja-card" data-busca="tênis mizuno neo zen 2 feminino cinza mizuno">
+            <div class="loja-foto">
+              <img src="assets/loja/produtos/p089.jpg" alt="Tênis Mizuno Neo Zen 2 Feminino Cinza" loading="lazy">
+            </div>
+            <div class="loja-info">
+              <p class="loja-nome">Tênis Mizuno Neo Zen 2 Feminino Cinza</p>
+              <p class="loja-por">R$ 899,10 <small>no Pix</small></p>
+              <p class="loja-obs">R$ 999,00 em até 12x de R$ 83,25 sem juros</p>
+              <a class="loja-comprar" href="#">Comprar na Lauri</a>
+            </div>
+          </article>
+          <article class="loja-card" data-busca="bota salomon x ultra 5 mid gtx masculina cinza salomon">
+            <div class="loja-foto">
+              <img src="assets/loja/produtos/p090.jpg" alt="Bota Salomon X Ultra 5 Mid GTX Masculina Cinza" loading="lazy">
+            </div>
+            <div class="loja-info">
+              <p class="loja-nome">Bota Salomon X Ultra 5 Mid GTX Masculina Cinza</p>
+              <p class="loja-por">R$ 1.664,10 <small>no Pix</small></p>
+              <p class="loja-obs">R$ 1.849,00 em até 12x de R$ 154,08 sem juros</p>
+              <a class="loja-comprar" href="#">Comprar na Lauri</a>
+            </div>
+          </article>
+          <article class="loja-card" data-busca="tênis on running cloud 6 feminino bege on running">
+            <div class="loja-foto">
+              <img src="assets/loja/produtos/p091.jpg" alt="Tênis On Running Cloud 6 Feminino Bege" loading="lazy">
+            </div>
+            <div class="loja-info">
+              <p class="loja-nome">Tênis On Running Cloud 6 Feminino Bege</p>
+              <p class="loja-por">R$ 899,10 <small>no Pix</small></p>
+              <p class="loja-obs">R$ 999,00 em até 12x de R$ 83,25 sem juros</p>
+              <a class="loja-comprar" href="#">Comprar na Lauri</a>
+            </div>
+          </article>
+          <article class="loja-card" data-busca="tênis new balance 530 rosa new balance">
+            <div class="loja-foto">
+              <img src="assets/loja/produtos/p092.jpg" alt="Tênis New Balance 530 Rosa" loading="lazy">
+            </div>
+            <div class="loja-info">
+              <p class="loja-nome">Tênis New Balance 530 Rosa</p>
+              <p class="loja-por">R$ 674,10 <small>no Pix</small></p>
+              <p class="loja-obs">R$ 749,00 em até 12x de R$ 62,42 sem juros</p>
+              <a class="loja-comprar" href="#">Comprar na Lauri</a>
+            </div>
+          </article>
+          <article class="loja-card" data-busca="tênis olympikus corre 4 bege olympikus">
+            <div class="loja-foto">
+              <img src="assets/loja/produtos/p093.jpg" alt="Tênis Olympikus Corre 4 Bege" loading="lazy">
+            </div>
+            <div class="loja-info">
+              <p class="loja-nome">Tênis Olympikus Corre 4 Bege</p>
+              <p class="loja-por">R$ 539,10 <small>no Pix</small></p>
+              <p class="loja-obs">R$ 599,00 em até 12x de R$ 49,92 sem juros</p>
+              <a class="loja-comprar" href="#">Comprar na Lauri</a>
+            </div>
+          </article>
+          <article class="loja-card" data-busca="tênis skechers glide-step pro masculino preto skechers">
+            <div class="loja-foto">
+              <img src="assets/loja/produtos/p094.jpg" alt="Tênis Skechers Glide-Step Pro Masculino Preto" loading="lazy">
+            </div>
+            <div class="loja-info">
+              <p class="loja-nome">Tênis Skechers Glide-Step Pro Masculino Preto</p>
+              <p class="loja-por">R$ 539,10 <small>no Pix</small></p>
+              <p class="loja-obs">R$ 599,00 em até 12x de R$ 49,92 sem juros</p>
+              <a class="loja-comprar" href="#">Comprar na Lauri</a>
+            </div>
+          </article>
+          <article class="loja-card" data-busca="tênis adidas advantage base masculino branco adidas">
+            <div class="loja-foto">
+              <img src="assets/loja/produtos/p095.jpg" alt="Tênis Adidas Advantage Base Masculino Branco" loading="lazy">
+            </div>
+            <div class="loja-info">
+              <p class="loja-nome">Tênis Adidas Advantage Base Masculino Branco</p>
+              <p class="loja-por">R$ 269,10 <small>no Pix</small></p>
+              <p class="loja-obs">R$ 299,00 em até 12x de R$ 24,92 sem juros</p>
+              <a class="loja-comprar" href="#">Comprar na Lauri</a>
+            </div>
+          </article>
+          <article class="loja-card" data-busca="camiseta columbia basic logo ii branded masculina branca columbia">
+            <div class="loja-foto">
+              <img src="assets/loja/produtos/p096.jpg" alt="Camiseta Columbia Basic Logo II Branded Masculina Branca" loading="lazy">
+            </div>
+            <div class="loja-info">
+              <p class="loja-nome">Camiseta Columbia Basic Logo II Branded Masculina Branca</p>
+              <p class="loja-por">R$ 206,10 <small>no Pix</small></p>
+              <p class="loja-obs">R$ 229,00 em até 12x de R$ 19,08 sem juros</p>
+              <a class="loja-comprar" href="#">Comprar na Lauri</a>
+            </div>
+          </article>
+          <article class="loja-card" data-busca="tênis asics novablast 6 platinum masculino cinza asics">
+            <div class="loja-foto">
+              <img src="assets/loja/produtos/p097.jpg" alt="Tênis Asics Novablast 6 Platinum Masculino Cinza" loading="lazy">
+            </div>
+            <div class="loja-info">
+              <p class="loja-nome">Tênis Asics Novablast 6 Platinum Masculino Cinza</p>
+              <p class="loja-por">R$ 989,10 <small>no Pix</small></p>
+              <p class="loja-obs">R$ 1.099,00 em até 12x de R$ 91,58 sem juros</p>
+              <a class="loja-comprar" href="#">Comprar na Lauri</a>
+            </div>
+          </article>
+          <article class="loja-card" data-busca="chuteira futsal joma top flex plus branca joma">
+            <div class="loja-foto">
+              <img src="assets/loja/produtos/p098.jpg" alt="Chuteira Futsal Joma Top Flex Plus Branca" loading="lazy">
+            </div>
+            <div class="loja-info">
+              <p class="loja-nome">Chuteira Futsal Joma Top Flex Plus Branca</p>
+              <p class="loja-por">R$ 809,10 <small>no Pix</small></p>
+              <p class="loja-obs">R$ 899,00 em até 12x de R$ 74,92 sem juros</p>
+              <a class="loja-comprar" href="#">Comprar na Lauri</a>
+            </div>
+          </article>
+          <article class="loja-card" data-busca="tênis fila racer t2 xtreme masculino cinza fila">
+            <div class="loja-foto">
+              <img src="assets/loja/produtos/p099.jpg" alt="Tênis Fila Racer T2 Xtreme Masculino Cinza" loading="lazy">
+            </div>
+            <div class="loja-info">
+              <p class="loja-nome">Tênis Fila Racer T2 Xtreme Masculino Cinza</p>
+              <p class="loja-por">R$ 719,10 <small>no Pix</small></p>
+              <p class="loja-obs">R$ 799,00 em até 12x de R$ 66,58 sem juros</p>
+              <a class="loja-comprar" href="#">Comprar na Lauri</a>
+            </div>
+          </article>
+          <article class="loja-card" data-busca="tênis mizuno wave vitality 8 masculino cinza mizuno">
+            <div class="loja-foto">
+              <img src="assets/loja/produtos/p100.jpg" alt="Tênis Mizuno Wave Vitality 8 Masculino Cinza" loading="lazy">
+            </div>
+            <div class="loja-info">
+              <p class="loja-nome">Tênis Mizuno Wave Vitality 8 Masculino Cinza</p>
+              <p class="loja-por">R$ 494,10 <small>no Pix</small></p>
+              <p class="loja-obs">R$ 549,00 em até 12x de R$ 45,75 sem juros</p>
+              <a class="loja-comprar" href="#">Comprar na Lauri</a>
+            </div>
+          </article>
+          <article class="loja-card" data-busca="bota salomon quest rove gtx masculino preto salomon">
+            <div class="loja-foto">
+              <img src="assets/loja/produtos/p101.jpg" alt="Bota Salomon Quest Rove GTX Masculino Preto" loading="lazy">
+            </div>
+            <div class="loja-info">
+              <p class="loja-nome">Bota Salomon Quest Rove GTX Masculino Preto</p>
+              <p class="loja-por">R$ 1.529,10 <small>no Pix</small></p>
+              <p class="loja-obs">R$ 1.699,00 em até 12x de R$ 141,58 sem juros</p>
+              <a class="loja-comprar" href="#">Comprar na Lauri</a>
+            </div>
+          </article>
+          <article class="loja-card" data-busca="tênis on running cloud 6 feminino preto e branco on running">
+            <div class="loja-foto">
+              <img src="assets/loja/produtos/p102.jpg" alt="Tênis On Running Cloud 6 Feminino Preto e Branco" loading="lazy">
+            </div>
+            <div class="loja-info">
+              <p class="loja-nome">Tênis On Running Cloud 6 Feminino Preto e Branco</p>
+              <p class="loja-por">R$ 899,10 <small>no Pix</small></p>
+              <p class="loja-obs">R$ 999,00 em até 12x de R$ 83,25 sem juros</p>
+              <a class="loja-comprar" href="#">Comprar na Lauri</a>
+            </div>
+          </article>
+          <article class="loja-card" data-busca="tênis new balance 530 cinza new balance">
+            <div class="loja-foto">
+              <img src="assets/loja/produtos/p103.jpg" alt="Tênis New Balance 530 Cinza" loading="lazy">
+            </div>
+            <div class="loja-info">
+              <p class="loja-nome">Tênis New Balance 530 Cinza</p>
+              <p class="loja-por">R$ 674,10 <small>no Pix</small></p>
+              <p class="loja-obs">R$ 749,00 em até 12x de R$ 62,42 sem juros</p>
+              <a class="loja-comprar" href="#">Comprar na Lauri</a>
+            </div>
+          </article>
+          <article class="loja-card" data-busca="tênis olympikus corre 5 preto olympikus">
+            <div class="loja-foto">
+              <img src="assets/loja/produtos/p104.jpg" alt="Tênis Olympikus Corre 5 Preto" loading="lazy">
+            </div>
+            <div class="loja-info">
+              <p class="loja-nome">Tênis Olympikus Corre 5 Preto</p>
+              <p class="loja-por">R$ 539,10 <small>no Pix</small></p>
+              <p class="loja-obs">R$ 599,00 em até 12x de R$ 49,92 sem juros</p>
+              <a class="loja-comprar" href="#">Comprar na Lauri</a>
+            </div>
+          </article>
+          <article class="loja-card" data-busca="tênis skechers go walk flex hands up masculino cinza skechers">
+            <div class="loja-foto">
+              <img src="assets/loja/produtos/p105.jpg" alt="Tênis Skechers Go Walk Flex Hands Up Masculino Cinza" loading="lazy">
+            </div>
+            <div class="loja-info">
+              <p class="loja-nome">Tênis Skechers Go Walk Flex Hands Up Masculino Cinza</p>
+              <p class="loja-por">R$ 494,10 <small>no Pix</small></p>
+              <p class="loja-obs">R$ 549,00 em até 12x de R$ 45,75 sem juros</p>
+              <a class="loja-comprar" href="#">Comprar na Lauri</a>
+            </div>
+          </article>
+          <article class="loja-card" data-busca="tênis adidas advantage base masculino branco adidas">
+            <div class="loja-foto">
+              <img src="assets/loja/produtos/p106.jpg" alt="Tênis Adidas Advantage Base Masculino Branco" loading="lazy">
+            </div>
+            <div class="loja-info">
+              <p class="loja-nome">Tênis Adidas Advantage Base Masculino Branco</p>
+              <p class="loja-por">R$ 269,10 <small>no Pix</small></p>
+              <p class="loja-obs">R$ 299,00 em até 12x de R$ 24,92 sem juros</p>
+              <a class="loja-comprar" href="#">Comprar na Lauri</a>
+            </div>
+          </article>
+          <article class="loja-card" data-busca="camiseta columbia basic logo ii branded masculina preta columbia">
+            <div class="loja-foto">
+              <img src="assets/loja/produtos/p107.jpg" alt="Camiseta Columbia Basic Logo II Branded Masculina Preta" loading="lazy">
+            </div>
+            <div class="loja-info">
+              <p class="loja-nome">Camiseta Columbia Basic Logo II Branded Masculina Preta</p>
+              <p class="loja-por">R$ 206,10 <small>no Pix</small></p>
+              <p class="loja-obs">R$ 229,00 em até 12x de R$ 19,08 sem juros</p>
+              <a class="loja-comprar" href="#">Comprar na Lauri</a>
+            </div>
+          </article>
+          <article class="loja-card" data-busca="tênis asics novablast 6 feminino bege asics">
+            <div class="loja-foto">
+              <img src="assets/loja/produtos/p108.jpg" alt="Tênis Asics Novablast 6 Feminino Bege" loading="lazy">
+            </div>
+            <div class="loja-info">
+              <p class="loja-nome">Tênis Asics Novablast 6 Feminino Bege</p>
+              <p class="loja-por">R$ 899,10 <small>no Pix</small></p>
+              <p class="loja-obs">R$ 999,00 em até 12x de R$ 83,25 sem juros</p>
+              <a class="loja-comprar" href="#">Comprar na Lauri</a>
+            </div>
+          </article>
+          <article class="loja-card" data-busca="chuteira futsal joma top flex rebound azul joma">
+            <div class="loja-foto">
+              <img src="assets/loja/produtos/p109.jpg" alt="Chuteira Futsal Joma Top Flex Rebound Azul" loading="lazy">
+            </div>
+            <div class="loja-info">
+              <p class="loja-nome">Chuteira Futsal Joma Top Flex Rebound Azul</p>
+              <p class="loja-por">R$ 719,10 <small>no Pix</small></p>
+              <p class="loja-obs">R$ 799,00 em até 12x de R$ 66,58 sem juros</p>
+              <a class="loja-comprar" href="#">Comprar na Lauri</a>
+            </div>
+          </article>
+          <article class="loja-card" data-busca="tênis fila float maxxi 2 masculino vermelho fila">
+            <div class="loja-foto">
+              <img src="assets/loja/produtos/p110.jpg" alt="Tênis Fila Float Maxxi 2 Masculino Vermelho" loading="lazy">
+            </div>
+            <div class="loja-info">
+              <p class="loja-nome">Tênis Fila Float Maxxi 2 Masculino Vermelho</p>
+              <p class="loja-por">R$ 629,10 <small>no Pix</small></p>
+              <p class="loja-obs">R$ 699,00 em até 12x de R$ 58,25 sem juros</p>
+              <a class="loja-comprar" href="#">Comprar na Lauri</a>
+            </div>
+          </article>
+          <article class="loja-card" data-busca="tênis mizuno cool ride 4 masculino branco mizuno">
+            <div class="loja-foto">
+              <img src="assets/loja/produtos/p111.jpg" alt="Tênis Mizuno Cool Ride 4 Masculino Branco" loading="lazy">
+            </div>
+            <div class="loja-info">
+              <p class="loja-nome">Tênis Mizuno Cool Ride 4 Masculino Branco</p>
+              <p class="loja-por">R$ 359,10 <small>no Pix</small></p>
+              <p class="loja-obs">R$ 399,00 em até 12x de R$ 33,25 sem juros</p>
+              <a class="loja-comprar" href="#">Comprar na Lauri</a>
+            </div>
+          </article>
+          <article class="loja-card" data-busca="tênis on running cloudsurfer max masculino preto on running">
+            <div class="loja-foto">
+              <img src="assets/loja/produtos/p112.jpg" alt="Tênis On Running Cloudsurfer Max Masculino Preto" loading="lazy">
+            </div>
+            <div class="loja-info">
+              <p class="loja-nome">Tênis On Running Cloudsurfer Max Masculino Preto</p>
+              <p class="loja-por">R$ 1.259,10 <small>no Pix</small></p>
+              <p class="loja-obs">R$ 1.399,00 em até 12x de R$ 116,58 sem juros</p>
+              <a class="loja-comprar" href="#">Comprar na Lauri</a>
+            </div>
+          </article>
+          <article class="loja-card" data-busca="tênis new balance fuelcell rebel v5 masculino verde new balance">
+            <div class="loja-foto">
+              <img src="assets/loja/produtos/p113.jpg" alt="Tênis New Balance Fuelcell Rebel v5 Masculino Verde" loading="lazy">
+            </div>
+            <div class="loja-info">
+              <p class="loja-nome">Tênis New Balance Fuelcell Rebel v5 Masculino Verde</p>
+              <p class="loja-por">R$ 989,10 <small>no Pix</small></p>
+              <p class="loja-obs">R$ 1.099,00 em até 12x de R$ 91,58 sem juros</p>
+              <a class="loja-comprar" href="#">Comprar na Lauri</a>
+            </div>
+          </article>
+          <article class="loja-card" data-busca="tênis olympikus corre 5 vanderlei masculino bronze olympikus">
+            <div class="loja-foto">
+              <img src="assets/loja/produtos/p114.jpg" alt="Tênis Olympikus Corre 5 Vanderlei Masculino Bronze" loading="lazy">
+            </div>
+            <div class="loja-info">
+              <p class="loja-nome">Tênis Olympikus Corre 5 Vanderlei Masculino Bronze</p>
+              <p class="loja-por">R$ 539,10 <small>no Pix</small></p>
+              <p class="loja-obs">R$ 599,00 em até 12x de R$ 49,92 sem juros</p>
+              <a class="loja-comprar" href="#">Comprar na Lauri</a>
+            </div>
+          </article>
+          <article class="loja-card" data-busca="tênis skechers go run consistent 2.0 feminino branco skechers">
+            <div class="loja-foto">
+              <img src="assets/loja/produtos/p115.jpg" alt="Tênis Skechers Go Run Consistent 2.0 Feminino Branco" loading="lazy">
+            </div>
+            <div class="loja-info">
+              <p class="loja-nome">Tênis Skechers Go Run Consistent 2.0 Feminino Branco</p>
+              <p class="loja-por">R$ 404,10 <small>no Pix</small></p>
+              <p class="loja-obs">R$ 449,00 em até 12x de R$ 37,42 sem juros</p>
+              <a class="loja-comprar" href="#">Comprar na Lauri</a>
+            </div>
+          </article>
+          <article class="loja-card" data-busca="tênis adidas latin run 2 feminino preto adidas">
+            <div class="loja-foto">
+              <img src="assets/loja/produtos/p116.jpg" alt="Tênis Adidas Latin Run 2 Feminino Preto" loading="lazy">
+            </div>
+            <div class="loja-info">
+              <p class="loja-nome">Tênis Adidas Latin Run 2 Feminino Preto</p>
+              <p class="loja-por">R$ 359,10 <small>no Pix</small></p>
+              <p class="loja-obs">R$ 399,00 em até 12x de R$ 33,25 sem juros</p>
+              <a class="loja-comprar" href="#">Comprar na Lauri</a>
+            </div>
+          </article>
+          <article class="loja-card" data-busca="jaqueta columbia glennaker lake ii rain masculina preta columbia">
+            <div class="loja-foto">
+              <img src="assets/loja/produtos/p117.jpg" alt="Jaqueta Columbia Glennaker Lake II Rain Masculina Preta" loading="lazy">
+            </div>
+            <div class="loja-info">
+              <p class="loja-nome">Jaqueta Columbia Glennaker Lake II Rain Masculina Preta</p>
+              <p class="loja-por">R$ 539,10 <small>no Pix</small></p>
+              <p class="loja-obs">R$ 599,00 em até 12x de R$ 49,92 sem juros</p>
+              <a class="loja-comprar" href="#">Comprar na Lauri</a>
+            </div>
+          </article>
+          <article class="loja-card" data-busca="tênis asics gel-excite 11 masculino cinza asics">
+            <div class="loja-foto">
+              <img src="assets/loja/produtos/p118.jpg" alt="Tênis Asics Gel-Excite 11 Masculino Cinza" loading="lazy">
+            </div>
+            <div class="loja-info">
+              <p class="loja-nome">Tênis Asics Gel-Excite 11 Masculino Cinza</p>
+              <p class="loja-por">R$ 449,10 <small>no Pix</small></p>
+              <p class="loja-obs">R$ 499,00 em até 12x de R$ 41,58 sem juros</p>
+              <a class="loja-comprar" href="#">Comprar na Lauri</a>
+            </div>
+          </article>
+          <article class="loja-card" data-busca="chuteira futsal joma top flex rebound branca joma">
+            <div class="loja-foto">
+              <img src="assets/loja/produtos/p119.jpg" alt="Chuteira Futsal Joma Top Flex Rebound Branca" loading="lazy">
+            </div>
+            <div class="loja-info">
+              <p class="loja-nome">Chuteira Futsal Joma Top Flex Rebound Branca</p>
+              <p class="loja-por">R$ 719,10 <small>no Pix</small></p>
+              <p class="loja-obs">R$ 799,00 em até 12x de R$ 66,58 sem juros</p>
+              <a class="loja-comprar" href="#">Comprar na Lauri</a>
+            </div>
+          </article>
+          <article class="loja-card" data-busca="tênis fila racer carbon 3 masculino branco e azul fila">
+            <div class="loja-foto">
+              <img src="assets/loja/produtos/p120.jpg" alt="Tênis Fila Racer Carbon 3 Masculino Branco e Azul" loading="lazy">
+            </div>
+            <div class="loja-info">
+              <p class="loja-nome">Tênis Fila Racer Carbon 3 Masculino Branco e Azul</p>
+              <p class="loja-por">R$ 1.349,10 <small>no Pix</small></p>
+              <p class="loja-obs">R$ 1.499,00 em até 12x de R$ 124,92 sem juros</p>
+              <a class="loja-comprar" href="#">Comprar na Lauri</a>
+            </div>
+          </article>
+          <article class="loja-card" data-busca="tênis mizuno wave legend 5 feminino bege mizuno">
+            <div class="loja-foto">
+              <img src="assets/loja/produtos/p121.jpg" alt="Tênis Mizuno Wave Legend 5 Feminino Bege" loading="lazy">
+            </div>
+            <div class="loja-info">
+              <p class="loja-nome">Tênis Mizuno Wave Legend 5 Feminino Bege</p>
+              <p class="loja-por">R$ 539,10 <small>no Pix</small></p>
+              <p class="loja-obs">R$ 599,00 em até 12x de R$ 49,92 sem juros</p>
+              <a class="loja-comprar" href="#">Comprar na Lauri</a>
+            </div>
+          </article>
+          <article class="loja-card" data-busca="tênis on running cloud 6 masculino azul on running">
+            <div class="loja-foto">
+              <img src="assets/loja/produtos/p122.jpg" alt="Tênis On Running Cloud 6 Masculino Azul" loading="lazy">
+            </div>
+            <div class="loja-info">
+              <p class="loja-nome">Tênis On Running Cloud 6 Masculino Azul</p>
+              <p class="loja-por">R$ 899,10 <small>no Pix</small></p>
+              <p class="loja-obs">R$ 999,00 em até 12x de R$ 83,25 sem juros</p>
+              <a class="loja-comprar" href="#">Comprar na Lauri</a>
+            </div>
+          </article>
+          <article class="loja-card" data-busca="tênis new balance fuelcell supercomp elite v5 masculino branco new balance">
+            <div class="loja-foto">
+              <img src="assets/loja/produtos/p123.jpg" alt="Tênis New Balance Fuelcell Supercomp Elite v5 Masculino Branco" loading="lazy">
+            </div>
+            <div class="loja-info">
+              <p class="loja-nome">Tênis New Balance Fuelcell Supercomp Elite v5 Masculino Branco</p>
+              <p class="loja-por">R$ 2.069,10 <small>no Pix</small></p>
+              <p class="loja-obs">R$ 2.299,00 em até 12x de R$ 191,58 sem juros</p>
+              <a class="loja-comprar" href="#">Comprar na Lauri</a>
+            </div>
+          </article>
+          <article class="loja-card" data-busca="tênis olympikus corre max masculino cinza olympikus">
+            <div class="loja-foto">
+              <img src="assets/loja/produtos/p124.jpg" alt="Tênis Olympikus Corre Max Masculino Cinza" loading="lazy">
+            </div>
+            <div class="loja-info">
+              <p class="loja-nome">Tênis Olympikus Corre Max Masculino Cinza</p>
+              <p class="loja-por">R$ 494,10 <small>no Pix</small></p>
+              <p class="loja-obs">R$ 549,00 em até 12x de R$ 45,75 sem juros</p>
+              <a class="loja-comprar" href="#">Comprar na Lauri</a>
+            </div>
+          </article>
+          <article class="loja-card" data-busca="tênis skechers go walk 8 - britt feminino marrom skechers">
+            <div class="loja-foto">
+              <img src="assets/loja/produtos/p125.jpg" alt="Tênis Skechers Go Walk 8 - Britt Feminino Marrom" loading="lazy">
+            </div>
+            <div class="loja-info">
+              <p class="loja-nome">Tênis Skechers Go Walk 8 - Britt Feminino Marrom</p>
+              <p class="loja-por">R$ 539,10 <small>no Pix</small></p>
+              <p class="loja-obs">R$ 599,00 em até 12x de R$ 49,92 sem juros</p>
+              <a class="loja-comprar" href="#">Comprar na Lauri</a>
+            </div>
+          </article>
+          <article class="loja-card" data-busca="tênis adidas adizero drive rc masculino azul adidas">
+            <div class="loja-foto">
+              <img src="assets/loja/produtos/p126.jpg" alt="Tênis Adidas Adizero Drive RC Masculino Azul" loading="lazy">
+            </div>
+            <div class="loja-info">
+              <p class="loja-nome">Tênis Adidas Adizero Drive RC Masculino Azul</p>
+              <p class="loja-por">R$ 809,10 <small>no Pix</small></p>
+              <p class="loja-obs">R$ 899,00 em até 12x de R$ 74,92 sem juros</p>
+              <a class="loja-comprar" href="#">Comprar na Lauri</a>
+            </div>
+          </article>
+          <article class="loja-card" data-busca="jaqueta columbia glennaker lake ii rain masculina azul columbia">
+            <div class="loja-foto">
+              <img src="assets/loja/produtos/p127.jpg" alt="Jaqueta Columbia Glennaker Lake II Rain Masculina Azul" loading="lazy">
+            </div>
+            <div class="loja-info">
+              <p class="loja-nome">Jaqueta Columbia Glennaker Lake II Rain Masculina Azul</p>
+              <p class="loja-por">R$ 512,10 <small>no Pix</small></p>
+              <p class="loja-obs">R$ 569,00 em até 12x de R$ 47,42 sem juros</p>
+              <a class="loja-comprar" href="#">Comprar na Lauri</a>
+            </div>
+          </article>
+          <article class="loja-card" data-busca="tênis asics novablast 6 masculino azul asics">
+            <div class="loja-foto">
+              <img src="assets/loja/produtos/p128.jpg" alt="Tênis Asics Novablast 6 Masculino Azul" loading="lazy">
+            </div>
+            <div class="loja-info">
+              <p class="loja-nome">Tênis Asics Novablast 6 Masculino Azul</p>
+              <p class="loja-por">R$ 899,10 <small>no Pix</small></p>
+              <p class="loja-obs">R$ 999,00 em até 12x de R$ 83,25 sem juros</p>
+              <a class="loja-comprar" href="#">Comprar na Lauri</a>
+            </div>
+          </article>
+          <article class="loja-card" data-busca="chuteira society joma dribling preta joma">
+            <div class="loja-foto">
+              <img src="assets/loja/produtos/p129.jpg" alt="Chuteira Society Joma Dribling Preta" loading="lazy">
+            </div>
+            <div class="loja-info">
+              <p class="loja-nome">Chuteira Society Joma Dribling Preta</p>
+              <p class="loja-por">R$ 359,10 <small>no Pix</small></p>
+              <p class="loja-obs">R$ 399,00 em até 12x de R$ 33,25 sem juros</p>
+              <a class="loja-comprar" href="#">Comprar na Lauri</a>
+            </div>
+          </article>
+          <article class="loja-card" data-busca="tênis fila float maxxi 2 pro feminino verde fila">
+            <div class="loja-foto">
+              <img src="assets/loja/produtos/p130.jpg" alt="Tênis Fila Float Maxxi 2 Pro Feminino Verde" loading="lazy">
+            </div>
+            <div class="loja-info">
+              <p class="loja-nome">Tênis Fila Float Maxxi 2 Pro Feminino Verde</p>
+              <p class="loja-por">R$ 809,10 <small>no Pix</small></p>
+              <p class="loja-obs">R$ 899,00 em até 12x de R$ 74,92 sem juros</p>
+              <a class="loja-comprar" href="#">Comprar na Lauri</a>
+            </div>
+          </article>
+          <article class="loja-card" data-busca="tênis mizuno neo pryzma feminino bege mizuno">
+            <div class="loja-foto">
+              <img src="assets/loja/produtos/p131.jpg" alt="Tênis Mizuno Neo Pryzma Feminino Bege" loading="lazy">
+            </div>
+            <div class="loja-info">
+              <p class="loja-nome">Tênis Mizuno Neo Pryzma Feminino Bege</p>
+              <p class="loja-por">R$ 539,10 <small>no Pix</small></p>
+              <p class="loja-obs">R$ 599,00 em até 12x de R$ 49,92 sem juros</p>
+              <a class="loja-comprar" href="#">Comprar na Lauri</a>
+            </div>
+          </article>
+          <article class="loja-card" data-busca="tênis on running the roger advantage masculino preto on running">
+            <div class="loja-foto">
+              <img src="assets/loja/produtos/p132.jpg" alt="Tênis On Running The Roger Advantage Masculino Preto" loading="lazy">
+            </div>
+            <div class="loja-info">
+              <p class="loja-nome">Tênis On Running The Roger Advantage Masculino Preto</p>
+              <p class="loja-por">R$ 989,10 <small>no Pix</small></p>
+              <p class="loja-obs">R$ 1.099,00 em até 12x de R$ 91,58 sem juros</p>
+              <a class="loja-comprar" href="#">Comprar na Lauri</a>
+            </div>
+          </article>
+          <article class="loja-card" data-busca="tênis new balance fresh foam 520 v9 masculino cinza new balance">
+            <div class="loja-foto">
+              <img src="assets/loja/produtos/p133.jpg" alt="Tênis New Balance Fresh Foam 520 v9 Masculino Cinza" loading="lazy">
+            </div>
+            <div class="loja-info">
+              <p class="loja-nome">Tênis New Balance Fresh Foam 520 v9 Masculino Cinza</p>
+              <p class="loja-por">R$ 449,10 <small>no Pix</small></p>
+              <p class="loja-obs">R$ 499,00 em até 12x de R$ 41,58 sem juros</p>
+              <a class="loja-comprar" href="#">Comprar na Lauri</a>
+            </div>
+          </article>
+          <article class="loja-card" data-busca="tênis olympikus corre 5 cinza olympikus">
+            <div class="loja-foto">
+              <img src="assets/loja/produtos/p134.jpg" alt="Tênis Olympikus Corre 5 Cinza" loading="lazy">
+            </div>
+            <div class="loja-info">
+              <p class="loja-nome">Tênis Olympikus Corre 5 Cinza</p>
+              <p class="loja-por">R$ 539,10 <small>no Pix</small></p>
+              <p class="loja-obs">R$ 599,00 em até 12x de R$ 49,92 sem juros</p>
+              <a class="loja-comprar" href="#">Comprar na Lauri</a>
+            </div>
+          </article>
+          <article class="loja-card" data-busca="tênis skechers go run consistent 2.0 feminino preto skechers">
+            <div class="loja-foto">
+              <img src="assets/loja/produtos/p135.jpg" alt="Tênis Skechers Go Run Consistent 2.0 Feminino Preto" loading="lazy">
+            </div>
+            <div class="loja-info">
+              <p class="loja-nome">Tênis Skechers Go Run Consistent 2.0 Feminino Preto</p>
+              <p class="loja-por">R$ 404,10 <small>no Pix</small></p>
+              <p class="loja-obs">R$ 449,00 em até 12x de R$ 37,42 sem juros</p>
+              <a class="loja-comprar" href="#">Comprar na Lauri</a>
+            </div>
+          </article>
+          <article class="loja-card" data-busca="tênis adidas adizero drive rc masculino vermelho adidas">
+            <div class="loja-foto">
+              <img src="assets/loja/produtos/p136.jpg" alt="Tênis Adidas Adizero Drive RC Masculino Vermelho" loading="lazy">
+            </div>
+            <div class="loja-info">
+              <p class="loja-nome">Tênis Adidas Adizero Drive RC Masculino Vermelho</p>
+              <p class="loja-por">R$ 809,10 <small>no Pix</small></p>
+              <p class="loja-obs">R$ 899,00 em até 12x de R$ 74,92 sem juros</p>
+              <a class="loja-comprar" href="#">Comprar na Lauri</a>
+            </div>
+          </article>
+          <article class="loja-card" data-busca="jaqueta columbia watertight ii masculina azul columbia">
+            <div class="loja-foto">
+              <img src="assets/loja/produtos/p137.jpg" alt="Jaqueta Columbia Watertight II Masculina Azul" loading="lazy">
+            </div>
+            <div class="loja-info">
+              <p class="loja-nome">Jaqueta Columbia Watertight II Masculina Azul</p>
+              <p class="loja-por">R$ 854,10 <small>no Pix</small></p>
+              <p class="loja-obs">R$ 949,00 em até 12x de R$ 79,08 sem juros</p>
+              <a class="loja-comprar" href="#">Comprar na Lauri</a>
+            </div>
+          </article>
+          <article class="loja-card" data-busca="tênis asics gel-excite 11 masculino azul asics">
+            <div class="loja-foto">
+              <img src="assets/loja/produtos/p138.jpg" alt="Tênis Asics Gel-Excite 11 Masculino Azul" loading="lazy">
+            </div>
+            <div class="loja-info">
+              <p class="loja-nome">Tênis Asics Gel-Excite 11 Masculino Azul</p>
+              <p class="loja-por">R$ 449,10 <small>no Pix</small></p>
+              <p class="loja-obs">R$ 499,00 em até 12x de R$ 41,58 sem juros</p>
+              <a class="loja-comprar" href="#">Comprar na Lauri</a>
+            </div>
+          </article>
+          <article class="loja-card" data-busca="tênis joma ace masculino azul joma">
+            <div class="loja-foto">
+              <img src="assets/loja/produtos/p139.jpg" alt="Tênis Joma Ace Masculino Azul" loading="lazy">
+            </div>
+            <div class="loja-info">
+              <p class="loja-nome">Tênis Joma Ace Masculino Azul</p>
+              <p class="loja-por">R$ 899,10 <small>no Pix</small></p>
+              <p class="loja-obs">R$ 999,00 em até 12x de R$ 83,25 sem juros</p>
+              <a class="loja-comprar" href="#">Comprar na Lauri</a>
+            </div>
+          </article>
+          <article class="loja-card" data-busca="tênis fila float maxxi 2 masculino cinza fila">
+            <div class="loja-foto">
+              <img src="assets/loja/produtos/p140.jpg" alt="Tênis Fila Float Maxxi 2 Masculino Cinza" loading="lazy">
+            </div>
+            <div class="loja-info">
+              <p class="loja-nome">Tênis Fila Float Maxxi 2 Masculino Cinza</p>
+              <p class="loja-por">R$ 629,10 <small>no Pix</small></p>
+              <p class="loja-obs">R$ 699,00 em até 12x de R$ 58,25 sem juros</p>
+              <a class="loja-comprar" href="#">Comprar na Lauri</a>
+            </div>
+          </article>
+          <article class="loja-card" data-busca="tênis mizuno cool ride 4 masculino preto mizuno">
+            <div class="loja-foto">
+              <img src="assets/loja/produtos/p141.jpg" alt="Tênis Mizuno Cool Ride 4 Masculino Preto" loading="lazy">
+            </div>
+            <div class="loja-info">
+              <p class="loja-nome">Tênis Mizuno Cool Ride 4 Masculino Preto</p>
+              <p class="loja-por">R$ 359,10 <small>no Pix</small></p>
+              <p class="loja-obs">R$ 399,00 em até 12x de R$ 33,25 sem juros</p>
+              <a class="loja-comprar" href="#">Comprar na Lauri</a>
+            </div>
+          </article>
+          <article class="loja-card" data-busca="tênis on running cloudmonster 3 masculino preto on running">
+            <div class="loja-foto">
+              <img src="assets/loja/produtos/p142.jpg" alt="Tênis On Running Cloudmonster 3 Masculino Preto" loading="lazy">
+            </div>
+            <div class="loja-info">
+              <p class="loja-nome">Tênis On Running Cloudmonster 3 Masculino Preto</p>
+              <p class="loja-por">R$ 1.349,10 <small>no Pix</small></p>
+              <p class="loja-obs">R$ 1.499,00 em até 12x de R$ 124,92 sem juros</p>
+              <a class="loja-comprar" href="#">Comprar na Lauri</a>
+            </div>
+          </article>
+          <article class="loja-card" data-busca="tênis new balance 550 feminino cinza new balance">
+            <div class="loja-foto">
+              <img src="assets/loja/produtos/p143.jpg" alt="Tênis New Balance 550 Feminino Cinza" loading="lazy">
+            </div>
+            <div class="loja-info">
+              <p class="loja-nome">Tênis New Balance 550 Feminino Cinza</p>
+              <p class="loja-por">R$ 764,10 <small>no Pix</small></p>
+              <p class="loja-obs">R$ 849,00 em até 12x de R$ 70,75 sem juros</p>
+              <a class="loja-comprar" href="#">Comprar na Lauri</a>
+            </div>
+          </article>
+          <article class="loja-card" data-busca="tênis olympikus corre max verde olympikus">
+            <div class="loja-foto">
+              <img src="assets/loja/produtos/p144.jpg" alt="Tênis Olympikus Corre Max Verde" loading="lazy">
+            </div>
+            <div class="loja-info">
+              <p class="loja-nome">Tênis Olympikus Corre Max Verde</p>
+              <p class="loja-por">R$ 494,10 <small>no Pix</small></p>
+              <p class="loja-obs">R$ 549,00 em até 12x de R$ 45,75 sem juros</p>
+              <a class="loja-comprar" href="#">Comprar na Lauri</a>
+            </div>
+          </article>
+          <article class="loja-card" data-busca="tênis skechers glide-step vortex avalin feminino bege skechers">
+            <div class="loja-foto">
+              <img src="assets/loja/produtos/p145.jpg" alt="Tênis Skechers Glide-Step Vortex Avalin Feminino Bege" loading="lazy">
+            </div>
+            <div class="loja-info">
+              <p class="loja-nome">Tênis Skechers Glide-Step Vortex Avalin Feminino Bege</p>
+              <p class="loja-por">R$ 431,10 <small>no Pix</small></p>
+              <p class="loja-obs">R$ 479,00 em até 12x de R$ 39,92 sem juros</p>
+              <a class="loja-comprar" href="#">Comprar na Lauri</a>
+            </div>
+          </article>
+          <article class="loja-card" data-busca="tênis adidas litecourt preto adidas">
+            <div class="loja-foto">
+              <img src="assets/loja/produtos/p146.jpg" alt="Tênis Adidas Litecourt Preto" loading="lazy">
+            </div>
+            <div class="loja-info">
+              <p class="loja-nome">Tênis Adidas Litecourt Preto</p>
+              <p class="loja-por">R$ 359,10 <small>no Pix</small></p>
+              <p class="loja-obs">R$ 399,00 em até 12x de R$ 33,25 sem juros</p>
+              <a class="loja-comprar" href="#">Comprar na Lauri</a>
+            </div>
+          </article>
+          <article class="loja-card" data-busca="bota columbia crestwood mid waterproof masculina marrom columbia">
+            <div class="loja-foto">
+              <img src="assets/loja/produtos/p147.jpg" alt="Bota Columbia Crestwood Mid Waterproof Masculina Marrom" loading="lazy">
+            </div>
+            <div class="loja-info">
+              <p class="loja-nome">Bota Columbia Crestwood Mid Waterproof Masculina Marrom</p>
+              <p class="loja-por">R$ 989,10 <small>no Pix</small></p>
+              <p class="loja-obs">R$ 1.099,00 em até 12x de R$ 91,58 sem juros</p>
+              <a class="loja-comprar" href="#">Comprar na Lauri</a>
+            </div>
+          </article>
+          <article class="loja-card" data-busca="tênis asics gel-challenger 15 clay masculino branco asics">
+            <div class="loja-foto">
+              <img src="assets/loja/produtos/p148.jpg" alt="Tênis Asics Gel-Challenger 15 Clay Masculino Branco" loading="lazy">
+            </div>
+            <div class="loja-info">
+              <p class="loja-nome">Tênis Asics Gel-Challenger 15 Clay Masculino Branco</p>
+              <p class="loja-por">R$ 809,10 <small>no Pix</small></p>
+              <p class="loja-obs">R$ 899,00 em até 12x de R$ 74,92 sem juros</p>
+              <a class="loja-comprar" href="#">Comprar na Lauri</a>
+            </div>
+          </article>
+          <article class="loja-card" data-busca="chuteira futsal joma caneta preta joma">
+            <div class="loja-foto">
+              <img src="assets/loja/produtos/p149.jpg" alt="Chuteira Futsal Joma Caneta Preta" loading="lazy">
+            </div>
+            <div class="loja-info">
+              <p class="loja-nome">Chuteira Futsal Joma Caneta Preta</p>
+              <p class="loja-por">R$ 404,10 <small>no Pix</small></p>
+              <p class="loja-obs">R$ 449,00 em até 12x de R$ 37,42 sem juros</p>
+              <a class="loja-comprar" href="#">Comprar na Lauri</a>
+            </div>
+          </article>
+          <article class="loja-card" data-busca="tênis fila racer carbon feminino azul fila">
+            <div class="loja-foto">
+              <img src="assets/loja/produtos/p150.jpg" alt="Tênis Fila Racer Carbon Feminino Azul" loading="lazy">
+            </div>
+            <div class="loja-info">
+              <p class="loja-nome">Tênis Fila Racer Carbon Feminino Azul</p>
+              <p class="loja-por">R$ 809,10 <small>no Pix</small></p>
+              <p class="loja-obs">R$ 899,00 em até 12x de R$ 74,92 sem juros</p>
+              <a class="loja-comprar" href="#">Comprar na Lauri</a>
+            </div>
+          </article>
+          <article class="loja-card" data-busca="tênis mizuno cool ride 4 feminino rosa mizuno">
+            <div class="loja-foto">
+              <img src="assets/loja/produtos/p151.jpg" alt="Tênis Mizuno Cool Ride 4 Feminino Rosa" loading="lazy">
+            </div>
+            <div class="loja-info">
+              <p class="loja-nome">Tênis Mizuno Cool Ride 4 Feminino Rosa</p>
+              <p class="loja-por">R$ 359,10 <small>no Pix</small></p>
+              <p class="loja-obs">R$ 399,00 em até 12x de R$ 33,25 sem juros</p>
+              <a class="loja-comprar" href="#">Comprar na Lauri</a>
+            </div>
+          </article>
+          <article class="loja-card" data-busca="tênis on running cloudmonster 3 masculino branco on running">
+            <div class="loja-foto">
+              <img src="assets/loja/produtos/p152.jpg" alt="Tênis On Running Cloudmonster 3 Masculino Branco" loading="lazy">
+            </div>
+            <div class="loja-info">
+              <p class="loja-nome">Tênis On Running Cloudmonster 3 Masculino Branco</p>
+              <p class="loja-por">R$ 1.349,10 <small>no Pix</small></p>
+              <p class="loja-obs">R$ 1.499,00 em até 12x de R$ 124,92 sem juros</p>
+              <a class="loja-comprar" href="#">Comprar na Lauri</a>
+            </div>
+          </article>
+          <article class="loja-card" data-busca="tênis new balance 550 feminino bege new balance">
+            <div class="loja-foto">
+              <img src="assets/loja/produtos/p153.jpg" alt="Tênis New Balance 550 Feminino Bege" loading="lazy">
+            </div>
+            <div class="loja-info">
+              <p class="loja-nome">Tênis New Balance 550 Feminino Bege</p>
+              <p class="loja-por">R$ 764,10 <small>no Pix</small></p>
+              <p class="loja-obs">R$ 849,00 em até 12x de R$ 70,75 sem juros</p>
+              <a class="loja-comprar" href="#">Comprar na Lauri</a>
+            </div>
+          </article>
+          <article class="loja-card" data-busca="tênis olympikus corre max masculino preto olympikus">
+            <div class="loja-foto">
+              <img src="assets/loja/produtos/p154.jpg" alt="Tênis Olympikus Corre Max Masculino Preto" loading="lazy">
+            </div>
+            <div class="loja-info">
+              <p class="loja-nome">Tênis Olympikus Corre Max Masculino Preto</p>
+              <p class="loja-por">R$ 494,10 <small>no Pix</small></p>
+              <p class="loja-obs">R$ 549,00 em até 12x de R$ 45,75 sem juros</p>
+              <a class="loja-comprar" href="#">Comprar na Lauri</a>
+            </div>
+          </article>
+          <article class="loja-card" data-busca="tênis skechers bobs moda flex feminino bege skechers">
+            <div class="loja-foto">
+              <img src="assets/loja/produtos/p155.jpg" alt="Tênis Skechers Bobs Moda Flex Feminino Bege" loading="lazy">
+            </div>
+            <div class="loja-info">
+              <p class="loja-nome">Tênis Skechers Bobs Moda Flex Feminino Bege</p>
+              <p class="loja-por">R$ 341,10 <small>no Pix</small></p>
+              <p class="loja-obs">R$ 379,00 em até 12x de R$ 31,58 sem juros</p>
+              <a class="loja-comprar" href="#">Comprar na Lauri</a>
+            </div>
+          </article>
+          <article class="loja-card" data-busca="tênis adidas vs pace 2.0 masculino branco adidas">
+            <div class="loja-foto">
+              <img src="assets/loja/produtos/p156.jpg" alt="Tênis Adidas VS Pace 2.0 Masculino Branco" loading="lazy">
+            </div>
+            <div class="loja-info">
+              <p class="loja-nome">Tênis Adidas VS Pace 2.0 Masculino Branco</p>
+              <p class="loja-por">R$ 327,51 <small>no Pix</small></p>
+              <p class="loja-obs">R$ 363,90 em até 12x de R$ 30,33 sem juros</p>
+              <a class="loja-comprar" href="#">Comprar na Lauri</a>
+            </div>
+          </article>
+          <article class="loja-card" data-busca="tênis columbia crestwood waterproof masculino preto columbia">
+            <div class="loja-foto">
+              <img src="assets/loja/produtos/p157.jpg" alt="Tênis Columbia Crestwood Waterproof Masculino Preto" loading="lazy">
+            </div>
+            <div class="loja-info">
+              <p class="loja-nome">Tênis Columbia Crestwood Waterproof Masculino Preto</p>
+              <p class="loja-por">R$ 809,10 <small>no Pix</small></p>
+              <p class="loja-obs">R$ 899,00 em até 12x de R$ 74,92 sem juros</p>
+              <a class="loja-comprar" href="#">Comprar na Lauri</a>
+            </div>
+          </article>
+          <article class="loja-card" data-busca="tênis asics gel-dedicate 9 clay feminino branco asics">
+            <div class="loja-foto">
+              <img src="assets/loja/produtos/p158.jpg" alt="Tênis Asics Gel-Dedicate 9 Clay Feminino Branco" loading="lazy">
+            </div>
+            <div class="loja-info">
+              <p class="loja-nome">Tênis Asics Gel-Dedicate 9 Clay Feminino Branco</p>
+              <p class="loja-por">R$ 584,10 <small>no Pix</small></p>
+              <p class="loja-obs">R$ 649,00 em até 12x de R$ 54,08 sem juros</p>
+              <a class="loja-comprar" href="#">Comprar na Lauri</a>
+            </div>
+          </article>
+          <article class="loja-card" data-busca="chuteira futsal joma top flex plus masculino branco joma">
+            <div class="loja-foto">
+              <img src="assets/loja/produtos/p159.jpg" alt="Chuteira Futsal Joma Top Flex Plus Masculino Branco" loading="lazy">
+            </div>
+            <div class="loja-info">
+              <p class="loja-nome">Chuteira Futsal Joma Top Flex Plus Masculino Branco</p>
+              <p class="loja-por">R$ 809,10 <small>no Pix</small></p>
+              <p class="loja-obs">R$ 899,00 em até 12x de R$ 74,92 sem juros</p>
+              <a class="loja-comprar" href="#">Comprar na Lauri</a>
+            </div>
+          </article>
+          <article class="loja-card" data-busca="tênis fila racer carbon feminino vermelho fila">
+            <div class="loja-foto">
+              <img src="assets/loja/produtos/p160.jpg" alt="Tênis Fila Racer Carbon Feminino Vermelho" loading="lazy">
+            </div>
+            <div class="loja-info">
+              <p class="loja-nome">Tênis Fila Racer Carbon Feminino Vermelho</p>
+              <p class="loja-por">R$ 809,10 <small>no Pix</small></p>
+              <p class="loja-obs">R$ 899,00 em até 12x de R$ 74,92 sem juros</p>
+              <a class="loja-comprar" href="#">Comprar na Lauri</a>
+            </div>
+          </article>
+          <article class="loja-card" data-busca="tênis mizuno hyperwarp pro masculino cinza mizuno">
+            <div class="loja-foto">
+              <img src="assets/loja/produtos/p161.jpg" alt="Tênis Mizuno Hyperwarp Pro Masculino Cinza" loading="lazy">
+            </div>
+            <div class="loja-info">
+              <p class="loja-nome">Tênis Mizuno Hyperwarp Pro Masculino Cinza</p>
+              <p class="loja-por">R$ 1.799,10 <small>no Pix</small></p>
+              <p class="loja-obs">R$ 1.999,00 em até 12x de R$ 166,58 sem juros</p>
+              <a class="loja-comprar" href="#">Comprar na Lauri</a>
+            </div>
+          </article>
+          <article class="loja-card" data-busca="tênis on running cloud 6 masculino cinza on running">
+            <div class="loja-foto">
+              <img src="assets/loja/produtos/p162.jpg" alt="Tênis On Running Cloud 6 Masculino Cinza" loading="lazy">
+            </div>
+            <div class="loja-info">
+              <p class="loja-nome">Tênis On Running Cloud 6 Masculino Cinza</p>
+              <p class="loja-por">R$ 899,10 <small>no Pix</small></p>
+              <p class="loja-obs">R$ 999,00 em até 12x de R$ 83,25 sem juros</p>
+              <a class="loja-comprar" href="#">Comprar na Lauri</a>
+            </div>
+          </article>
+          <article class="loja-card" data-busca="tênis new balance fresh foam 680 v8 masculino cinza new balance">
+            <div class="loja-foto">
+              <img src="assets/loja/produtos/p163.jpg" alt="Tênis New Balance Fresh Foam 680 v8 Masculino Cinza" loading="lazy">
+            </div>
+            <div class="loja-info">
+              <p class="loja-nome">Tênis New Balance Fresh Foam 680 v8 Masculino Cinza</p>
+              <p class="loja-por">R$ 539,10 <small>no Pix</small></p>
+              <p class="loja-obs">R$ 599,00 em até 12x de R$ 49,92 sem juros</p>
+              <a class="loja-comprar" href="#">Comprar na Lauri</a>
+            </div>
+          </article>
+          <article class="loja-card" data-busca="tênis olympikus corre max cinza olympikus">
+            <div class="loja-foto">
+              <img src="assets/loja/produtos/p164.jpg" alt="Tênis Olympikus Corre Max Cinza" loading="lazy">
+            </div>
+            <div class="loja-info">
+              <p class="loja-nome">Tênis Olympikus Corre Max Cinza</p>
+              <p class="loja-por">R$ 494,10 <small>no Pix</small></p>
+              <p class="loja-obs">R$ 549,00 em até 12x de R$ 45,75 sem juros</p>
+              <a class="loja-comprar" href="#">Comprar na Lauri</a>
+            </div>
+          </article>
+          <article class="loja-card" data-busca="tênis skechers bobs moda flex feminino preto skechers">
+            <div class="loja-foto">
+              <img src="assets/loja/produtos/p165.jpg" alt="Tênis Skechers Bobs Moda Flex Feminino Preto" loading="lazy">
+            </div>
+            <div class="loja-info">
+              <p class="loja-nome">Tênis Skechers Bobs Moda Flex Feminino Preto</p>
+              <p class="loja-por">R$ 341,10 <small>no Pix</small></p>
+              <p class="loja-obs">R$ 379,00 em até 12x de R$ 31,58 sem juros</p>
+              <a class="loja-comprar" href="#">Comprar na Lauri</a>
+            </div>
+          </article>
+          <article class="loja-card" data-busca="bota columbia firecamp masculina preta columbia">
+            <div class="loja-foto">
+              <img src="assets/loja/produtos/p166.jpg" alt="Bota Columbia Firecamp Masculina Preta" loading="lazy">
+            </div>
+            <div class="loja-info">
+              <p class="loja-nome">Bota Columbia Firecamp Masculina Preta</p>
+              <p class="loja-por">R$ 1.169,10 <small>no Pix</small></p>
+              <p class="loja-obs">R$ 1.299,00 em até 12x de R$ 108,25 sem juros</p>
+              <a class="loja-comprar" href="#">Comprar na Lauri</a>
+            </div>
+          </article>
+          <article class="loja-card" data-busca="tênis asics novablast 6 masculino bege asics">
+            <div class="loja-foto">
+              <img src="assets/loja/produtos/p167.jpg" alt="Tênis Asics Novablast 6 Masculino Bege" loading="lazy">
+            </div>
+            <div class="loja-info">
+              <p class="loja-nome">Tênis Asics Novablast 6 Masculino Bege</p>
+              <p class="loja-por">R$ 899,10 <small>no Pix</small></p>
+              <p class="loja-obs">R$ 999,00 em até 12x de R$ 83,25 sem juros</p>
+              <a class="loja-comprar" href="#">Comprar na Lauri</a>
+            </div>
+          </article>
+          <article class="loja-card" data-busca="chuteira society joma top flex preta joma">
+            <div class="loja-foto">
+              <img src="assets/loja/produtos/p168.jpg" alt="Chuteira Society Joma Top Flex Preta" loading="lazy">
+            </div>
+            <div class="loja-info">
+              <p class="loja-nome">Chuteira Society Joma Top Flex Preta</p>
+              <p class="loja-por">R$ 584,10 <small>no Pix</small></p>
+              <p class="loja-obs">R$ 649,00 em até 12x de R$ 54,08 sem juros</p>
+              <a class="loja-comprar" href="#">Comprar na Lauri</a>
+            </div>
+          </article>
+          <article class="loja-card" data-busca="tênis fila racer t2 xtreme masculino laranja fila">
+            <div class="loja-foto">
+              <img src="assets/loja/produtos/p169.jpg" alt="Tênis Fila Racer T2 Xtreme Masculino Laranja" loading="lazy">
+            </div>
+            <div class="loja-info">
+              <p class="loja-nome">Tênis Fila Racer T2 Xtreme Masculino Laranja</p>
+              <p class="loja-por">R$ 719,10 <small>no Pix</small></p>
+              <p class="loja-obs">R$ 799,00 em até 12x de R$ 66,58 sem juros</p>
+              <a class="loja-comprar" href="#">Comprar na Lauri</a>
+            </div>
+          </article>
+          <article class="loja-card" data-busca="tênis mizuno neo vista 3 feminino branco mizuno">
+            <div class="loja-foto">
+              <img src="assets/loja/produtos/p170.jpg" alt="Tênis Mizuno Neo Vista 3 Feminino Branco" loading="lazy">
+            </div>
+            <div class="loja-info">
+              <p class="loja-nome">Tênis Mizuno Neo Vista 3 Feminino Branco</p>
+              <p class="loja-por">R$ 1.259,10 <small>no Pix</small></p>
+              <p class="loja-obs">R$ 1.399,00 em até 12x de R$ 116,58 sem juros</p>
+              <a class="loja-comprar" href="#">Comprar na Lauri</a>
+            </div>
+          </article>
+          <article class="loja-card" data-busca="tênis on running cloud 6 masculino branco on running">
+            <div class="loja-foto">
+              <img src="assets/loja/produtos/p171.jpg" alt="Tênis On Running Cloud 6 Masculino Branco" loading="lazy">
+            </div>
+            <div class="loja-info">
+              <p class="loja-nome">Tênis On Running Cloud 6 Masculino Branco</p>
+              <p class="loja-por">R$ 899,10 <small>no Pix</small></p>
+              <p class="loja-obs">R$ 999,00 em até 12x de R$ 83,25 sem juros</p>
+              <a class="loja-comprar" href="#">Comprar na Lauri</a>
+            </div>
+          </article>
+          <article class="loja-card" data-busca="tênis new balance fuelcell supercomp elite v5 masculino bege new balance">
+            <div class="loja-foto">
+              <img src="assets/loja/produtos/p172.jpg" alt="Tênis New Balance Fuelcell Supercomp Elite v5 Masculino Bege" loading="lazy">
+            </div>
+            <div class="loja-info">
+              <p class="loja-nome">Tênis New Balance Fuelcell Supercomp Elite v5 Masculino Bege</p>
+              <p class="loja-por">R$ 2.069,10 <small>no Pix</small></p>
+              <p class="loja-obs">R$ 2.299,00 em até 12x de R$ 191,58 sem juros</p>
+              <a class="loja-comprar" href="#">Comprar na Lauri</a>
+            </div>
+          </article>
+          <article class="loja-card" data-busca="tênis olympikus corre turbo preto olympikus">
+            <div class="loja-foto">
+              <img src="assets/loja/produtos/p173.jpg" alt="Tênis Olympikus Corre Turbo Preto" loading="lazy">
+            </div>
+            <div class="loja-info">
+              <p class="loja-nome">Tênis Olympikus Corre Turbo Preto</p>
+              <p class="loja-por">R$ 629,10 <small>no Pix</small></p>
+              <p class="loja-obs">R$ 699,00 em até 12x de R$ 58,25 sem juros</p>
+              <a class="loja-comprar" href="#">Comprar na Lauri</a>
+            </div>
+          </article>
+          <article class="loja-card" data-busca="tênis skechers arch fit 2.0 big league feminino cinza skechers">
+            <div class="loja-foto">
+              <img src="assets/loja/produtos/p174.jpg" alt="Tênis Skechers Arch Fit 2.0 Big League Feminino Cinza" loading="lazy">
+            </div>
+            <div class="loja-info">
+              <p class="loja-nome">Tênis Skechers Arch Fit 2.0 Big League Feminino Cinza</p>
+              <p class="loja-por">R$ 449,10 <small>no Pix</small></p>
+              <p class="loja-obs">R$ 499,00 em até 12x de R$ 41,58 sem juros</p>
+              <a class="loja-comprar" href="#">Comprar na Lauri</a>
+            </div>
+          </article>
+          <article class="loja-card" data-busca="bota columbia firecamp masculina cinza columbia">
+            <div class="loja-foto">
+              <img src="assets/loja/produtos/p175.jpg" alt="Bota Columbia Firecamp Masculina Cinza" loading="lazy">
+            </div>
+            <div class="loja-info">
+              <p class="loja-nome">Bota Columbia Firecamp Masculina Cinza</p>
+              <p class="loja-por">R$ 1.169,10 <small>no Pix</small></p>
+              <p class="loja-obs">R$ 1.299,00 em até 12x de R$ 108,25 sem juros</p>
+              <a class="loja-comprar" href="#">Comprar na Lauri</a>
+            </div>
+          </article>
+          <article class="loja-card" data-busca="tênis asics gel-dedicate 9 clay masculino azul asics">
+            <div class="loja-foto">
+              <img src="assets/loja/produtos/p176.jpg" alt="Tênis Asics Gel-Dedicate 9 Clay Masculino Azul" loading="lazy">
+            </div>
+            <div class="loja-info">
+              <p class="loja-nome">Tênis Asics Gel-Dedicate 9 Clay Masculino Azul</p>
+              <p class="loja-por">R$ 584,10 <small>no Pix</small></p>
+              <p class="loja-obs">R$ 649,00 em até 12x de R$ 54,08 sem juros</p>
+              <a class="loja-comprar" href="#">Comprar na Lauri</a>
+            </div>
+          </article>
+          <article class="loja-card" data-busca="chuteira futsal joma toledo jr infantil azul joma">
+            <div class="loja-foto">
+              <img src="assets/loja/produtos/p177.jpg" alt="Chuteira Futsal Joma Toledo JR Infantil Azul" loading="lazy">
+            </div>
+            <div class="loja-info">
+              <p class="loja-nome">Chuteira Futsal Joma Toledo JR Infantil Azul</p>
+              <p class="loja-por">R$ 269,10 <small>no Pix</small></p>
+              <p class="loja-obs">R$ 299,00 em até 12x de R$ 24,92 sem juros</p>
+              <a class="loja-comprar" href="#">Comprar na Lauri</a>
+            </div>
+          </article>
+          <article class="loja-card" data-busca="tênis fila racer carbon 3 masculino preto fila">
+            <div class="loja-foto">
+              <img src="assets/loja/produtos/p178.jpg" alt="Tênis Fila Racer Carbon 3 Masculino Preto" loading="lazy">
+            </div>
+            <div class="loja-info">
+              <p class="loja-nome">Tênis Fila Racer Carbon 3 Masculino Preto</p>
+              <p class="loja-por">R$ 1.349,10 <small>no Pix</small></p>
+              <p class="loja-obs">R$ 1.499,00 em até 12x de R$ 124,92 sem juros</p>
+              <a class="loja-comprar" href="#">Comprar na Lauri</a>
+            </div>
+          </article>
+          <article class="loja-card" data-busca="tênis mizuno neo pryzma masculino preto mizuno">
+            <div class="loja-foto">
+              <img src="assets/loja/produtos/p179.jpg" alt="Tênis Mizuno Neo Pryzma Masculino Preto" loading="lazy">
+            </div>
+            <div class="loja-info">
+              <p class="loja-nome">Tênis Mizuno Neo Pryzma Masculino Preto</p>
+              <p class="loja-por">R$ 539,10 <small>no Pix</small></p>
+              <p class="loja-obs">R$ 599,00 em até 12x de R$ 49,92 sem juros</p>
+              <a class="loja-comprar" href="#">Comprar na Lauri</a>
+            </div>
+          </article>
+          <article class="loja-card" data-busca="tênis on running cloudsurfer max masculino branco on running">
+            <div class="loja-foto">
+              <img src="assets/loja/produtos/p180.jpg" alt="Tênis On Running Cloudsurfer Max Masculino Branco" loading="lazy">
+            </div>
+            <div class="loja-info">
+              <p class="loja-nome">Tênis On Running Cloudsurfer Max Masculino Branco</p>
+              <p class="loja-por">R$ 1.259,10 <small>no Pix</small></p>
+              <p class="loja-obs">R$ 1.399,00 em até 12x de R$ 116,58 sem juros</p>
+              <a class="loja-comprar" href="#">Comprar na Lauri</a>
+            </div>
+          </article>
+          <article class="loja-card" data-busca="tênis new balance 550 feminino bege new balance">
+            <div class="loja-foto">
+              <img src="assets/loja/produtos/p181.jpg" alt="Tênis New Balance 550 Feminino Bege" loading="lazy">
+            </div>
+            <div class="loja-info">
+              <p class="loja-nome">Tênis New Balance 550 Feminino Bege</p>
+              <p class="loja-por">R$ 764,10 <small>no Pix</small></p>
+              <p class="loja-obs">R$ 849,00 em até 12x de R$ 70,75 sem juros</p>
+              <a class="loja-comprar" href="#">Comprar na Lauri</a>
+            </div>
+          </article>
+          <article class="loja-card" data-busca="tênis olympikus corre turbo bege olympikus">
+            <div class="loja-foto">
+              <img src="assets/loja/produtos/p182.jpg" alt="Tênis Olympikus Corre Turbo Bege" loading="lazy">
+            </div>
+            <div class="loja-info">
+              <p class="loja-nome">Tênis Olympikus Corre Turbo Bege</p>
+              <p class="loja-por">R$ 629,10 <small>no Pix</small></p>
+              <p class="loja-obs">R$ 699,00 em até 12x de R$ 58,25 sem juros</p>
+              <a class="loja-comprar" href="#">Comprar na Lauri</a>
+            </div>
+          </article>
+          <article class="loja-card" data-busca="tênis skechers skech cloud perfectly plush feminino preto skechers">
+            <div class="loja-foto">
+              <img src="assets/loja/produtos/p183.jpg" alt="Tênis Skechers Skech Cloud Perfectly Plush Feminino Preto" loading="lazy">
+            </div>
+            <div class="loja-info">
+              <p class="loja-nome">Tênis Skechers Skech Cloud Perfectly Plush Feminino Preto</p>
+              <p class="loja-por">R$ 539,10 <small>no Pix</small></p>
+              <p class="loja-obs">R$ 599,00 em até 12x de R$ 49,92 sem juros</p>
+              <a class="loja-comprar" href="#">Comprar na Lauri</a>
+            </div>
+          </article>
+          <article class="loja-card" data-busca="jaqueta columbia glennaker lake ii rain masculina azul columbia">
+            <div class="loja-foto">
+              <img src="assets/loja/produtos/p184.jpg" alt="Jaqueta Columbia Glennaker Lake II Rain Masculina Azul" loading="lazy">
+            </div>
+            <div class="loja-info">
+              <p class="loja-nome">Jaqueta Columbia Glennaker Lake II Rain Masculina Azul</p>
+              <p class="loja-por">R$ 512,10 <small>no Pix</small></p>
+              <p class="loja-obs">R$ 569,00 em até 12x de R$ 47,42 sem juros</p>
+              <a class="loja-comprar" href="#">Comprar na Lauri</a>
+            </div>
+          </article>
+          <article class="loja-card" data-busca="tênis asics gel-excite 11 masculino preto asics">
+            <div class="loja-foto">
+              <img src="assets/loja/produtos/p185.jpg" alt="Tênis Asics Gel-Excite 11 Masculino Preto" loading="lazy">
+            </div>
+            <div class="loja-info">
+              <p class="loja-nome">Tênis Asics Gel-Excite 11 Masculino Preto</p>
+              <p class="loja-por">R$ 449,10 <small>no Pix</small></p>
+              <p class="loja-obs">R$ 499,00 em até 12x de R$ 41,58 sem juros</p>
+              <a class="loja-comprar" href="#">Comprar na Lauri</a>
+            </div>
+          </article>
+          <article class="loja-card" data-busca="chuteira futsal joma maxima branca joma">
+            <div class="loja-foto">
+              <img src="assets/loja/produtos/p186.jpg" alt="Chuteira Futsal Joma Maxima Branca" loading="lazy">
+            </div>
+            <div class="loja-info">
+              <p class="loja-nome">Chuteira Futsal Joma Maxima Branca</p>
+              <p class="loja-por">R$ 296,10 <small>no Pix</small></p>
+              <p class="loja-obs">R$ 329,00 em até 12x de R$ 27,42 sem juros</p>
+              <a class="loja-comprar" href="#">Comprar na Lauri</a>
+            </div>
+          </article>
+          <article class="loja-card" data-busca="tênis fila racer carbon 3 feminino preto fila">
+            <div class="loja-foto">
+              <img src="assets/loja/produtos/p187.jpg" alt="Tênis Fila Racer Carbon 3 Feminino Preto" loading="lazy">
+            </div>
+            <div class="loja-info">
+              <p class="loja-nome">Tênis Fila Racer Carbon 3 Feminino Preto</p>
+              <p class="loja-por">R$ 1.349,10 <small>no Pix</small></p>
+              <p class="loja-obs">R$ 1.499,00 em até 12x de R$ 124,92 sem juros</p>
+              <a class="loja-comprar" href="#">Comprar na Lauri</a>
+            </div>
+          </article>
+          <article class="loja-card" data-busca="chuteira society mizuno morelia classic as preta mizuno">
+            <div class="loja-foto">
+              <img src="assets/loja/produtos/p188.jpg" alt="Chuteira Society Mizuno Morelia Classic AS Preta" loading="lazy">
+            </div>
+            <div class="loja-info">
+              <p class="loja-nome">Chuteira Society Mizuno Morelia Classic AS Preta</p>
+              <p class="loja-por">R$ 449,10 <small>no Pix</small></p>
+              <p class="loja-obs">R$ 499,00 em até 12x de R$ 41,58 sem juros</p>
+              <a class="loja-comprar" href="#">Comprar na Lauri</a>
+            </div>
+          </article>
+          <article class="loja-card" data-busca="tênis on running cloudrunner 3 masculino preto on running">
+            <div class="loja-foto">
+              <img src="assets/loja/produtos/p189.jpg" alt="Tênis On Running Cloudrunner 3 Masculino Preto" loading="lazy">
+            </div>
+            <div class="loja-info">
+              <p class="loja-nome">Tênis On Running Cloudrunner 3 Masculino Preto</p>
+              <p class="loja-por">R$ 899,10 <small>no Pix</small></p>
+              <p class="loja-obs">R$ 999,00 em até 12x de R$ 83,25 sem juros</p>
+              <a class="loja-comprar" href="#">Comprar na Lauri</a>
+            </div>
+          </article>
+          <article class="loja-card" data-busca="tênis new balance fresh foam x more v6 masculino cinza new balance">
+            <div class="loja-foto">
+              <img src="assets/loja/produtos/p190.jpg" alt="Tênis New Balance Fresh Foam X More v6 Masculino Cinza" loading="lazy">
+            </div>
+            <div class="loja-info">
+              <p class="loja-nome">Tênis New Balance Fresh Foam X More v6 Masculino Cinza</p>
+              <p class="loja-por">R$ 989,10 <small>no Pix</small></p>
+              <p class="loja-obs">R$ 1.099,00 em até 12x de R$ 91,58 sem juros</p>
+              <a class="loja-comprar" href="#">Comprar na Lauri</a>
+            </div>
+          </article>
+          <article class="loja-card" data-busca="tênis olympikus corre turbo rosa olympikus">
+            <div class="loja-foto">
+              <img src="assets/loja/produtos/p191.jpg" alt="Tênis Olympikus Corre Turbo Rosa" loading="lazy">
+            </div>
+            <div class="loja-info">
+              <p class="loja-nome">Tênis Olympikus Corre Turbo Rosa</p>
+              <p class="loja-por">R$ 629,10 <small>no Pix</small></p>
+              <p class="loja-obs">R$ 699,00 em até 12x de R$ 58,25 sem juros</p>
+              <a class="loja-comprar" href="#">Comprar na Lauri</a>
+            </div>
+          </article>
+          <article class="loja-card" data-busca="tênis skechers go walk flex grand entry feminino marrom skechers">
+            <div class="loja-foto">
+              <img src="assets/loja/produtos/p192.jpg" alt="Tênis Skechers Go Walk Flex Grand Entry Feminino Marrom" loading="lazy">
+            </div>
+            <div class="loja-info">
+              <p class="loja-nome">Tênis Skechers Go Walk Flex Grand Entry Feminino Marrom</p>
+              <p class="loja-por">R$ 449,10 <small>no Pix</small></p>
+              <p class="loja-obs">R$ 499,00 em até 12x de R$ 41,58 sem juros</p>
+              <a class="loja-comprar" href="#">Comprar na Lauri</a>
+            </div>
+          </article>
+          <article class="loja-card" data-busca="jaqueta columbia glennaker lake ii rain masculina preta columbia">
+            <div class="loja-foto">
+              <img src="assets/loja/produtos/p193.jpg" alt="Jaqueta Columbia Glennaker Lake II Rain Masculina Preta" loading="lazy">
+            </div>
+            <div class="loja-info">
+              <p class="loja-nome">Jaqueta Columbia Glennaker Lake II Rain Masculina Preta</p>
+              <p class="loja-por">R$ 539,10 <small>no Pix</small></p>
+              <p class="loja-obs">R$ 599,00 em até 12x de R$ 49,92 sem juros</p>
+              <a class="loja-comprar" href="#">Comprar na Lauri</a>
+            </div>
+          </article>
+          <article class="loja-card" data-busca="tênis asics gel-cumulus 27 masculino cinza asics">
+            <div class="loja-foto">
+              <img src="assets/loja/produtos/p194.jpg" alt="Tênis Asics Gel-Cumulus 27 Masculino Cinza" loading="lazy">
+            </div>
+            <div class="loja-info">
+              <p class="loja-nome">Tênis Asics Gel-Cumulus 27 Masculino Cinza</p>
+              <p class="loja-por">R$ 809,10 <small>no Pix</small></p>
+              <p class="loja-obs">R$ 899,00 em até 12x de R$ 74,92 sem juros</p>
+              <a class="loja-comprar" href="#">Comprar na Lauri</a>
+            </div>
+          </article>
+          <article class="loja-card" data-busca="chuteira futsal joma top flex rebound golden dourada joma">
+            <div class="loja-foto">
+              <img src="assets/loja/produtos/p195.jpg" alt="Chuteira Futsal Joma Top Flex Rebound Golden Dourada" loading="lazy">
+            </div>
+            <div class="loja-info">
+              <p class="loja-nome">Chuteira Futsal Joma Top Flex Rebound Golden Dourada</p>
+              <p class="loja-por">R$ 719,10 <small>no Pix</small></p>
+              <p class="loja-obs">R$ 799,00 em até 12x de R$ 66,58 sem juros</p>
+              <a class="loja-comprar" href="#">Comprar na Lauri</a>
+            </div>
+          </article>
+          <article class="loja-card" data-busca="tênis mizuno neo aura knit masculino bege mizuno">
+            <div class="loja-foto">
+              <img src="assets/loja/produtos/p196.jpg" alt="Tênis Mizuno Neo Aura Knit Masculino Bege" loading="lazy">
+            </div>
+            <div class="loja-info">
+              <p class="loja-nome">Tênis Mizuno Neo Aura Knit Masculino Bege</p>
+              <p class="loja-por">R$ 719,10 <small>no Pix</small></p>
+              <p class="loja-obs">R$ 799,00 em até 12x de R$ 66,58 sem juros</p>
+              <a class="loja-comprar" href="#">Comprar na Lauri</a>
+            </div>
+          </article>
+          <article class="loja-card" data-busca="tênis on running the roger advantage masculino branco on running">
+            <div class="loja-foto">
+              <img src="assets/loja/produtos/p197.jpg" alt="Tênis On Running The Roger Advantage Masculino Branco" loading="lazy">
+            </div>
+            <div class="loja-info">
+              <p class="loja-nome">Tênis On Running The Roger Advantage Masculino Branco</p>
+              <p class="loja-por">R$ 989,10 <small>no Pix</small></p>
+              <p class="loja-obs">R$ 1.099,00 em até 12x de R$ 91,58 sem juros</p>
+              <a class="loja-comprar" href="#">Comprar na Lauri</a>
+            </div>
+          </article>
+          <article class="loja-card" data-busca="tênis new balance 550 masculino bege new balance">
+            <div class="loja-foto">
+              <img src="assets/loja/produtos/p198.jpg" alt="Tênis New Balance 550 Masculino Bege" loading="lazy">
+            </div>
+            <div class="loja-info">
+              <p class="loja-nome">Tênis New Balance 550 Masculino Bege</p>
+              <p class="loja-por">R$ 764,10 <small>no Pix</small></p>
+              <p class="loja-obs">R$ 849,00 em até 12x de R$ 70,75 sem juros</p>
+              <a class="loja-comprar" href="#">Comprar na Lauri</a>
+            </div>
+          </article>
+          <article class="loja-card" data-busca="tênis olympikus corre max 2 verde olympikus">
+            <div class="loja-foto">
+              <img src="assets/loja/produtos/p199.jpg" alt="Tênis Olympikus Corre Max 2 Verde" loading="lazy">
+            </div>
+            <div class="loja-info">
+              <p class="loja-nome">Tênis Olympikus Corre Max 2 Verde</p>
+              <p class="loja-por">R$ 539,10 <small>no Pix</small></p>
+              <p class="loja-obs">R$ 599,00 em até 12x de R$ 49,92 sem juros</p>
+              <a class="loja-comprar" href="#">Comprar na Lauri</a>
+            </div>
+          </article>
+          <article class="loja-card" data-busca="tênis skechers glide-step atlus masculino branco skechers">
+            <div class="loja-foto">
+              <img src="assets/loja/produtos/p200.jpg" alt="Tênis Skechers Glide-Step Atlus Masculino Branco" loading="lazy">
+            </div>
+            <div class="loja-info">
+              <p class="loja-nome">Tênis Skechers Glide-Step Atlus Masculino Branco</p>
+              <p class="loja-por">R$ 629,10 <small>no Pix</small></p>
+              <p class="loja-obs">R$ 699,00 em até 12x de R$ 58,25 sem juros</p>
+              <a class="loja-comprar" href="#">Comprar na Lauri</a>
+            </div>
+          </article>
+          <article class="loja-card" data-busca="jaqueta columbia powder lite ii feminina preta columbia">
+            <div class="loja-foto">
+              <img src="assets/loja/produtos/p201.jpg" alt="Jaqueta Columbia Powder Lite II Feminina Preta" loading="lazy">
+            </div>
+            <div class="loja-info">
+              <p class="loja-nome">Jaqueta Columbia Powder Lite II Feminina Preta</p>
+              <p class="loja-por">R$ 1.439,10 <small>no Pix</small></p>
+              <p class="loja-obs">R$ 1.599,00 em até 12x de R$ 133,25 sem juros</p>
+              <a class="loja-comprar" href="#">Comprar na Lauri</a>
+            </div>
+          </article>
+          <article class="loja-card" data-busca="tênis asics sonicblast masculino branco asics">
+            <div class="loja-foto">
+              <img src="assets/loja/produtos/p202.jpg" alt="Tênis Asics Sonicblast Masculino Branco" loading="lazy">
+            </div>
+            <div class="loja-info">
+              <p class="loja-nome">Tênis Asics Sonicblast Masculino Branco</p>
+              <p class="loja-por">R$ 1.259,10 <small>no Pix</small></p>
+              <p class="loja-obs">R$ 1.399,00 em até 12x de R$ 116,58 sem juros</p>
+              <a class="loja-comprar" href="#">Comprar na Lauri</a>
+            </div>
+          </article>
+          <article class="loja-card" data-busca="chuteira society joma dribling branca joma">
+            <div class="loja-foto">
+              <img src="assets/loja/produtos/p203.jpg" alt="Chuteira Society Joma Dribling Branca" loading="lazy">
+            </div>
+            <div class="loja-info">
+              <p class="loja-nome">Chuteira Society Joma Dribling Branca</p>
+              <p class="loja-por">R$ 359,10 <small>no Pix</small></p>
+              <p class="loja-obs">R$ 399,00 em até 12x de R$ 33,25 sem juros</p>
+              <a class="loja-comprar" href="#">Comprar na Lauri</a>
+            </div>
+          </article>
+          <article class="loja-card" data-busca="tênis mizuno neo pryzma masculino cinza mizuno">
+            <div class="loja-foto">
+              <img src="assets/loja/produtos/p204.jpg" alt="Tênis Mizuno Neo Pryzma Masculino Cinza" loading="lazy">
+            </div>
+            <div class="loja-info">
+              <p class="loja-nome">Tênis Mizuno Neo Pryzma Masculino Cinza</p>
+              <p class="loja-por">R$ 539,10 <small>no Pix</small></p>
+              <p class="loja-obs">R$ 599,00 em até 12x de R$ 49,92 sem juros</p>
+              <a class="loja-comprar" href="#">Comprar na Lauri</a>
+            </div>
+          </article>
+          <article class="loja-card" data-busca="tênis on running cloudrunner 3 feminino branco on running">
+            <div class="loja-foto">
+              <img src="assets/loja/produtos/p205.jpg" alt="Tênis On Running Cloudrunner 3 Feminino Branco" loading="lazy">
+            </div>
+            <div class="loja-info">
+              <p class="loja-nome">Tênis On Running Cloudrunner 3 Feminino Branco</p>
+              <p class="loja-por">R$ 899,10 <small>no Pix</small></p>
+              <p class="loja-obs">R$ 999,00 em até 12x de R$ 83,25 sem juros</p>
+              <a class="loja-comprar" href="#">Comprar na Lauri</a>
+            </div>
+          </article>
+          <article class="loja-card" data-busca="tênis new balance 530 masculino cinza new balance">
+            <div class="loja-foto">
+              <img src="assets/loja/produtos/p206.jpg" alt="Tênis New Balance 530 Masculino Cinza" loading="lazy">
+            </div>
+            <div class="loja-info">
+              <p class="loja-nome">Tênis New Balance 530 Masculino Cinza</p>
+              <p class="loja-por">R$ 629,10 <small>no Pix</small></p>
+              <p class="loja-obs">R$ 699,00 em até 12x de R$ 58,25 sem juros</p>
+              <a class="loja-comprar" href="#">Comprar na Lauri</a>
+            </div>
+          </article>
+          <article class="loja-card" data-busca="tênis olympikus corre 5 bege olympikus">
+            <div class="loja-foto">
+              <img src="assets/loja/produtos/p207.jpg" alt="Tênis Olympikus Corre 5 Bege" loading="lazy">
+            </div>
+            <div class="loja-info">
+              <p class="loja-nome">Tênis Olympikus Corre 5 Bege</p>
+              <p class="loja-por">R$ 539,10 <small>no Pix</small></p>
+              <p class="loja-obs">R$ 599,00 em até 12x de R$ 49,92 sem juros</p>
+              <a class="loja-comprar" href="#">Comprar na Lauri</a>
+            </div>
+          </article>
+          <article class="loja-card" data-busca="tênis skechers go walk duro masculino cinza skechers">
+            <div class="loja-foto">
+              <img src="assets/loja/produtos/p208.jpg" alt="Tênis Skechers Go Walk Duro Masculino Cinza" loading="lazy">
+            </div>
+            <div class="loja-info">
+              <p class="loja-nome">Tênis Skechers Go Walk Duro Masculino Cinza</p>
+              <p class="loja-por">R$ 584,10 <small>no Pix</small></p>
+              <p class="loja-obs">R$ 649,00 em até 12x de R$ 54,08 sem juros</p>
+              <a class="loja-comprar" href="#">Comprar na Lauri</a>
+            </div>
+          </article>
+          <article class="loja-card" data-busca="calça columbia endless trail running feminina preta columbia">
+            <div class="loja-foto">
+              <img src="assets/loja/produtos/p209.jpg" alt="Calça Columbia Endless Trail Running Feminina Preta" loading="lazy">
+            </div>
+            <div class="loja-info">
+              <p class="loja-nome">Calça Columbia Endless Trail Running Feminina Preta</p>
+              <p class="loja-por">R$ 449,91 <small>no Pix</small></p>
+              <p class="loja-obs">R$ 499,90 em até 12x de R$ 41,66 sem juros</p>
+              <a class="loja-comprar" href="#">Comprar na Lauri</a>
+            </div>
+          </article>
+          <article class="loja-card" data-busca="tênis asics gel-nagoya 9 feminino roxo asics">
+            <div class="loja-foto">
+              <img src="assets/loja/produtos/p210.jpg" alt="Tênis Asics Gel-Nagoya 9 Feminino Roxo" loading="lazy">
+            </div>
+            <div class="loja-info">
+              <p class="loja-nome">Tênis Asics Gel-Nagoya 9 Feminino Roxo</p>
+              <p class="loja-por">R$ 494,10 <small>no Pix</small></p>
+              <p class="loja-obs">R$ 549,00 em até 12x de R$ 45,75 sem juros</p>
+              <a class="loja-comprar" href="#">Comprar na Lauri</a>
+            </div>
+          </article>
+          <article class="loja-card" data-busca="chuteira society joma dribling laranja joma">
+            <div class="loja-foto">
+              <img src="assets/loja/produtos/p211.jpg" alt="Chuteira Society Joma Dribling Laranja" loading="lazy">
+            </div>
+            <div class="loja-info">
+              <p class="loja-nome">Chuteira Society Joma Dribling Laranja</p>
+              <p class="loja-por">R$ 359,10 <small>no Pix</small></p>
+              <p class="loja-obs">R$ 399,00 em até 12x de R$ 33,25 sem juros</p>
+              <a class="loja-comprar" href="#">Comprar na Lauri</a>
+            </div>
+          </article>
+          <article class="loja-card" data-busca="tênis mizuno neo pryzma feminino roxo mizuno">
+            <div class="loja-foto">
+              <img src="assets/loja/produtos/p212.jpg" alt="Tênis Mizuno Neo Pryzma Feminino Roxo" loading="lazy">
+            </div>
+            <div class="loja-info">
+              <p class="loja-nome">Tênis Mizuno Neo Pryzma Feminino Roxo</p>
+              <p class="loja-por">R$ 539,10 <small>no Pix</small></p>
+              <p class="loja-obs">R$ 599,00 em até 12x de R$ 49,92 sem juros</p>
+              <a class="loja-comprar" href="#">Comprar na Lauri</a>
+            </div>
+          </article>
+          <article class="loja-card" data-busca="tênis on running cloudsurfer max feminino branco on running">
+            <div class="loja-foto">
+              <img src="assets/loja/produtos/p213.jpg" alt="Tênis On Running Cloudsurfer Max Feminino Branco" loading="lazy">
+            </div>
+            <div class="loja-info">
+              <p class="loja-nome">Tênis On Running Cloudsurfer Max Feminino Branco</p>
+              <p class="loja-por">R$ 1.259,10 <small>no Pix</small></p>
+              <p class="loja-obs">R$ 1.399,00 em até 12x de R$ 116,58 sem juros</p>
+              <a class="loja-comprar" href="#">Comprar na Lauri</a>
+            </div>
+          </article>
+          <article class="loja-card" data-busca="tênis new balance 603 feminino bege new balance">
+            <div class="loja-foto">
+              <img src="assets/loja/produtos/p214.jpg" alt="Tênis New Balance 603 Feminino Bege" loading="lazy">
+            </div>
+            <div class="loja-info">
+              <p class="loja-nome">Tênis New Balance 603 Feminino Bege</p>
+              <p class="loja-por">R$ 674,10 <small>no Pix</small></p>
+              <p class="loja-obs">R$ 749,00 em até 12x de R$ 62,42 sem juros</p>
+              <a class="loja-comprar" href="#">Comprar na Lauri</a>
+            </div>
+          </article>
+          <article class="loja-card" data-busca="tênis olympikus corre 5 feminino verde olympikus">
+            <div class="loja-foto">
+              <img src="assets/loja/produtos/p215.jpg" alt="Tênis Olympikus Corre 5 Feminino Verde" loading="lazy">
+            </div>
+            <div class="loja-info">
+              <p class="loja-nome">Tênis Olympikus Corre 5 Feminino Verde</p>
+              <p class="loja-por">R$ 539,10 <small>no Pix</small></p>
+              <p class="loja-obs">R$ 599,00 em até 12x de R$ 49,92 sem juros</p>
+              <a class="loja-comprar" href="#">Comprar na Lauri</a>
+            </div>
+          </article>
+          <article class="loja-card" data-busca="tênis skechers vapor foam feminino rosa skechers">
+            <div class="loja-foto">
+              <img src="assets/loja/produtos/p216.jpg" alt="Tênis Skechers Vapor Foam Feminino Rosa" loading="lazy">
+            </div>
+            <div class="loja-info">
+              <p class="loja-nome">Tênis Skechers Vapor Foam Feminino Rosa</p>
+              <p class="loja-por">R$ 449,10 <small>no Pix</small></p>
+              <p class="loja-obs">R$ 499,00 em até 12x de R$ 41,58 sem juros</p>
+              <a class="loja-comprar" href="#">Comprar na Lauri</a>
+            </div>
+          </article>
+          <article class="loja-card" data-busca="jaqueta columbia fast trek ii feminina branca columbia">
+            <div class="loja-foto">
+              <img src="assets/loja/produtos/p217.jpg" alt="Jaqueta Columbia Fast Trek II Feminina Branca" loading="lazy">
+            </div>
+            <div class="loja-info">
+              <p class="loja-nome">Jaqueta Columbia Fast Trek II Feminina Branca</p>
+              <p class="loja-por">R$ 404,91 <small>no Pix</small></p>
+              <p class="loja-obs">R$ 449,90 em até 12x de R$ 37,49 sem juros</p>
+              <a class="loja-comprar" href="#">Comprar na Lauri</a>
+            </div>
+          </article>
+          <article class="loja-card" data-busca="tênis asics novablast 6 lite-show masculino verde asics">
+            <div class="loja-foto">
+              <img src="assets/loja/produtos/p218.jpg" alt="Tênis Asics Novablast 6 Lite-Show Masculino Verde" loading="lazy">
+            </div>
+            <div class="loja-info">
+              <p class="loja-nome">Tênis Asics Novablast 6 Lite-Show Masculino Verde</p>
+              <p class="loja-por">R$ 989,10 <small>no Pix</small></p>
+              <p class="loja-obs">R$ 1.099,00 em até 12x de R$ 91,58 sem juros</p>
+              <a class="loja-comprar" href="#">Comprar na Lauri</a>
+            </div>
+          </article>
+          <article class="loja-card" data-busca="chuteira society joma maxima preta joma">
+            <div class="loja-foto">
+              <img src="assets/loja/produtos/p219.jpg" alt="Chuteira Society Joma Maxima Preta" loading="lazy">
+            </div>
+            <div class="loja-info">
+              <p class="loja-nome">Chuteira Society Joma Maxima Preta</p>
+              <p class="loja-por">R$ 296,10 <small>no Pix</small></p>
+              <p class="loja-obs">R$ 329,00 em até 12x de R$ 27,42 sem juros</p>
+              <a class="loja-comprar" href="#">Comprar na Lauri</a>
+            </div>
+          </article>
+          <article class="loja-card" data-busca="tênis mizuno neo pryzma masculino azul mizuno">
+            <div class="loja-foto">
+              <img src="assets/loja/produtos/p220.jpg" alt="Tênis Mizuno Neo Pryzma Masculino Azul" loading="lazy">
+            </div>
+            <div class="loja-info">
+              <p class="loja-nome">Tênis Mizuno Neo Pryzma Masculino Azul</p>
+              <p class="loja-por">R$ 539,10 <small>no Pix</small></p>
+              <p class="loja-obs">R$ 599,00 em até 12x de R$ 49,92 sem juros</p>
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
@@ -3157,6 +5674,20 @@
       loja.querySelectorAll('.loja-comprar').forEach(function (link) {
         link.addEventListener('click', function (e) { e.preventDefault(); });
       });
+      var busca = document.getElementById('loja-busca-input');
+      var contagem = document.getElementById('loja-contagem');
+      if (busca) {
+        busca.addEventListener('input', function () {
+          var termo = busca.value.trim().toLowerCase();
+          var visiveis = 0;
+          loja.querySelectorAll('.loja-card').forEach(function (card) {
+            var mostra = !termo || (card.getAttribute('data-busca') || '').indexOf(termo) !== -1;
+            card.classList.toggle('oculto', !mostra);
+            if (mostra) visiveis++;
+          });
+          if (contagem) contagem.textContent = 'Mostrando ' + visiveis + ' itens';
+        });
+      }
     })();
   </script>
 </body>
