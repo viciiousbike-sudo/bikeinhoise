@@ -1293,6 +1293,95 @@
     }
     #btn-musica.visivel { display: flex; }
     #btn-musica:active { transform: scale(0.94); }
+
+    /* =========================================================================
+       LOJA BIKEIN'HOUSE (adicionado em 2026-12-19, sem alterar o restante)
+       ========================================================================= */
+    #loja-screen {
+      position: relative;
+      z-index: 30;
+      min-height: 100vh;
+      padding: 16px 16px 48px;
+      background: rgba(0, 0, 0, 0.9);
+    }
+    .loja-wrap { max-width: 760px; margin: 0 auto; }
+    .loja-voltar {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 12px 20px; margin-bottom: 18px;
+      font-size: 0.95rem; text-transform: uppercase; letter-spacing: 0.04em;
+    }
+    .loja-header { text-align: center; padding: 8px 0 4px; }
+    .loja-header .loja-logo {
+      width: min(300px, 78vw); display: block; margin: 0 auto 10px; border-radius: 14px;
+    }
+    .loja-title {
+      margin: 0; font-size: clamp(30px, 8.5vw, 46px); font-weight: 900;
+      letter-spacing: 0.5px; line-height: 1.05; text-transform: uppercase; color: #fff;
+    }
+    .loja-title .loja-verde, .loja-h2 .loja-verde { color: #39ff14; }
+    .loja-subtitulo { margin-top: 10px; color: #b8b8b8; font-size: 16px; line-height: 1.45; }
+    .loja-cupom {
+      margin: 22px 0 6px; background: #39ff14; color: #000; text-align: center;
+      font-weight: 800; font-size: clamp(14px, 4.2vw, 18px); line-height: 1.4;
+      padding: 14px 16px; border-radius: 14px;
+    }
+    .loja-cupom .loja-codigo {
+      background: #000; color: #39ff14; padding: 2px 10px; border-radius: 8px;
+      letter-spacing: 1px; white-space: nowrap;
+    }
+    .loja-secao { margin-top: 34px; }
+    .loja-h2 {
+      margin: 0; font-size: clamp(20px, 5.6vw, 26px); font-weight: 900;
+      text-transform: uppercase; letter-spacing: 0.4px; color: #fff;
+    }
+    .loja-secao-sub { color: #b8b8b8; font-size: 14px; margin-top: 6px; line-height: 1.45; }
+    .loja-marcas { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 16px; }
+    @media (min-width: 560px) { .loja-marcas { grid-template-columns: repeat(3, 1fr); } }
+    .loja-marca {
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+      min-height: 86px; padding: 16px 10px; border-radius: 16px; text-align: center;
+      text-decoration: none; font-weight: 800; font-size: 17px; line-height: 1.2;
+    }
+    .loja-marca .loja-status {
+      font-size: 11px; font-weight: 700; letter-spacing: 1.4px; text-transform: uppercase;
+      padding: 3px 10px; border-radius: 999px;
+    }
+    .loja-marca.loja-ativa { background: #1a2b12; border: 2px solid #39ff14; color: #fff; }
+    .loja-marca.loja-ativa .loja-status { background: #39ff14; color: #000; }
+    .loja-marca.loja-breve { background: #111; border: 1px solid #262626; color: #777; cursor: not-allowed; }
+    .loja-marca.loja-breve .loja-status { border: 1px solid #262626; color: #777; }
+    .loja-produtos { display: grid; grid-template-columns: 1fr; gap: 18px; margin-top: 18px; }
+    @media (min-width: 560px) { .loja-produtos { grid-template-columns: repeat(2, 1fr); } }
+    .loja-card {
+      background: #111; border: 1px solid #262626; border-radius: 18px;
+      overflow: hidden; display: flex; flex-direction: column;
+    }
+    .loja-foto { position: relative; background: #fff; }
+    .loja-foto img { width: 100%; aspect-ratio: 1/1; object-fit: cover; display: block; }
+    .loja-selo {
+      position: absolute; top: 12px; left: 12px; background: #39ff14; color: #000;
+      font-weight: 900; font-size: 15px; padding: 6px 12px; border-radius: 999px;
+    }
+    .loja-info { padding: 16px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+    .loja-nome { margin: 0; font-size: 17px; font-weight: 800; line-height: 1.3; color: #fff; }
+    .loja-de { margin: 0; color: #777; font-size: 14px; }
+    .loja-por { margin: 0; font-size: 26px; font-weight: 900; color: #39ff14; line-height: 1.1; }
+    .loja-por small { font-size: 14px; font-weight: 700; color: #fff; }
+    .loja-obs { margin: 0; color: #b8b8b8; font-size: 13px; line-height: 1.4; }
+    .loja-comprar {
+      margin-top: auto; display: block; text-align: center; background: #39ff14; color: #000;
+      font-weight: 900; font-size: 17px; text-decoration: none; padding: 15px 16px; border-radius: 999px;
+    }
+    .loja-comprar:active { transform: scale(0.98); }
+    .loja-footer {
+      margin-top: 42px; padding-top: 22px; border-top: 1px solid #262626; text-align: center;
+    }
+    .loja-footer .loja-assinatura { margin: 0; font-weight: 800; font-size: 16px; color: #fff; }
+    .loja-footer .loja-assinatura .loja-verde { color: #39ff14; }
+    .loja-footer .loja-aviso {
+      margin: 10px auto 0; color: #b8b8b8; font-size: 14px; line-height: 1.5; max-width: 520px;
+    }
+    .loja-voltar-fim { display: flex; justify-content: center; margin-top: 28px; }
   </style>
 </head>
 <body class="env-1">
@@ -1416,6 +1505,124 @@
         </svg>
         <span>ENTRAR NA OFICINA</span>
       </button>
+      <button id="btn-open-store" type="button" class="neon-btn" style="width:100%; padding:16px 24px; font-size:1.05rem; text-transform:uppercase; letter-spacing:0.04em; margin-top:12px;">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="9" cy="21" r="1.6" fill="currentColor" stroke="none"/>
+          <circle cx="19" cy="21" r="1.6" fill="currentColor" stroke="none"/>
+          <path d="M2.5 3h2l2.6 12.5a2 2 0 0 0 2 1.5h8.7a2 2 0 0 0 2-1.6L21.5 7H6"/>
+        </svg>
+        <span>ENTRAR NA LOJA</span>
+      </button>
+    </div>
+  </section>
+
+
+  <!-- =======================================================================
+       LOJA BIKEIN'HOUSE (adicionada em 2026-12-19)
+       ======================================================================= -->
+  <section id="loja-screen" class="hidden">
+    <div class="loja-wrap">
+      <button type="button" class="neon-btn loja-voltar btn-voltar-loja">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+        <span>Voltar</span>
+      </button>
+
+      <header class="loja-header">
+        <img class="loja-logo" src="assets/loja/logo-bikeinhouse-crop.jpg" alt="BikeIn'House — Oficina de bicicletas a domicílio">
+        <h2 class="loja-title">Loja <span class="loja-verde">BikeIn'House</span></h2>
+        <p class="loja-subtitulo">Vestimenta e itens de esporte das marcas parceiras, com promoção de verdade.</p>
+      </header>
+
+      <div class="loja-cupom">
+        Cupom <span class="loja-codigo">NATAL10</span>: 10% OFF + 10% no Pix<br>Frete grátis Brasil
+      </div>
+
+      <section class="loja-secao" aria-label="Marcas">
+        <h3 class="loja-h2">Escolha a <span class="loja-verde">marca</span></h3>
+        <p class="loja-secao-sub">Um botão para cada marca. A Lauri Esporte já está ativa; as outras entram conforme forem aprovadas.</p>
+        <div class="loja-marcas">
+          <a class="loja-marca loja-ativa" href="#lauri">Lauri Esporte<span class="loja-status">Ativa</span></a>
+          <span class="loja-marca loja-breve" aria-disabled="true">Decathlon<span class="loja-status">Em breve</span></span>
+          <span class="loja-marca loja-breve" aria-disabled="true">Centauro<span class="loja-status">Em breve</span></span>
+          <span class="loja-marca loja-breve" aria-disabled="true">Nike<span class="loja-status">Em breve</span></span>
+          <span class="loja-marca loja-breve" aria-disabled="true">adidas<span class="loja-status">Em breve</span></span>
+          <span class="loja-marca loja-breve" aria-disabled="true">Puma<span class="loja-status">Em breve</span></span>
+          <span class="loja-marca loja-breve" aria-disabled="true">Mizuno<span class="loja-status">Em breve</span></span>
+          <span class="loja-marca loja-breve" aria-disabled="true">Olympikus<span class="loja-status">Em breve</span></span>
+          <span class="loja-marca loja-breve" aria-disabled="true">Under Armour<span class="loja-status">Em breve</span></span>
+          <span class="loja-marca loja-breve" aria-disabled="true">Stanley<span class="loja-status">Em breve</span></span>
+          <span class="loja-marca loja-breve" aria-disabled="true">On Running<span class="loja-status">Em breve</span></span>
+          <span class="loja-marca loja-breve" aria-disabled="true">ASICS<span class="loja-status">Em breve</span></span>
+          <span class="loja-marca loja-breve" aria-disabled="true">Garmin<span class="loja-status">Em breve</span></span>
+        </div>
+      </section>
+
+      <section class="loja-secao" id="lauri" aria-label="Lauri Esporte">
+        <h3 class="loja-h2">Lauri Esporte <span class="loja-verde">em promoção</span></h3>
+        <p class="loja-secao-sub">Principais itens em promoção na loja parceira. Preço no Pix já com o desconto aplicado.</p>
+        <div class="loja-produtos">
+          <article class="loja-card">
+            <div class="loja-foto">
+              <img src="assets/loja/on-cloudmonster-3.jpg" alt="Tênis On Running Cloudmonster 3 Masculino Roxo">
+              <span class="loja-selo">-37%</span>
+            </div>
+            <div class="loja-info">
+              <p class="loja-nome">Tênis On Running Cloudmonster 3 Masculino Roxo</p>
+              <p class="loja-de">De <s>R$ 1.499</s></p>
+              <p class="loja-por">R$ 944,10 <small>no Pix</small></p>
+              <a class="loja-comprar" href="#">Comprar na Lauri</a>
+            </div>
+          </article>
+          <article class="loja-card">
+            <div class="loja-foto">
+              <img src="assets/loja/olympikus-corre-grafeno-3.jpg" alt="Tênis Olympikus Corre Grafeno 3 Vermelho">
+              <span class="loja-selo">-38%</span>
+            </div>
+            <div class="loja-info">
+              <p class="loja-nome">Tênis Olympikus Corre Grafeno 3 Vermelho</p>
+              <p class="loja-de">De <s>R$ 799</s></p>
+              <p class="loja-por">R$ 494,10 <small>no Pix</small></p>
+              <a class="loja-comprar" href="#">Comprar na Lauri</a>
+            </div>
+          </article>
+          <article class="loja-card">
+            <div class="loja-foto">
+              <img src="assets/loja/on-cloudsurfer-2.jpg" alt="Tênis On Running Cloudsurfer 2 Feminino Preto">
+              <span class="loja-selo">-37%</span>
+            </div>
+            <div class="loja-info">
+              <p class="loja-nome">Tênis On Running Cloudsurfer 2 Feminino Preto</p>
+              <p class="loja-de">De <s>R$ 1.199</s></p>
+              <p class="loja-por">R$ 755,10 <small>no Pix</small></p>
+              <a class="loja-comprar" href="#">Comprar na Lauri</a>
+            </div>
+          </article>
+          <article class="loja-card">
+            <div class="loja-foto">
+              <img src="assets/loja/camiseta-columbia.jpg" alt="Camiseta Columbia Basica Bordado Masculina Preta">
+              <span class="loja-selo">-10% no Pix</span>
+            </div>
+            <div class="loja-info">
+              <p class="loja-nome">Camiseta Columbia Basica Bordado Masculina Preta</p>
+              <p class="loja-por">R$ 219–229</p>
+              <p class="loja-obs">-10% no Pix</p>
+              <a class="loja-comprar" href="#">Comprar na Lauri</a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <footer class="loja-footer">
+        <p class="loja-assinatura">BikeIn'House <span class="loja-verde">•</span> Porto Alegre | @bikeinhousee</p>
+        <p class="loja-aviso">Comprando pelo nosso link você ajuda a oficina, sem pagar nada a mais.</p>
+      </footer>
+
+      <div class="loja-voltar-fim">
+        <button type="button" class="neon-btn loja-voltar btn-voltar-loja" style="margin-bottom:0;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+          <span>Voltar</span>
+        </button>
+      </div>
     </div>
   </section>
 
@@ -2925,6 +3132,31 @@
       });
       audio.addEventListener('play', atualizarBotao);
       audio.addEventListener('pause', atualizarBotao);
+    })();
+  </script>
+
+  <!-- LOJA: abrir/fechar sem alterar o fluxo da oficina -->
+  <script>
+    (function () {
+      var btnLoja = document.getElementById('btn-open-store');
+      var splash = document.getElementById('splash-screen');
+      var loja = document.getElementById('loja-screen');
+      if (!btnLoja || !splash || !loja) return;
+      btnLoja.addEventListener('click', function () {
+        splash.classList.add('hidden');
+        loja.classList.remove('hidden');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+      loja.querySelectorAll('.btn-voltar-loja').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          loja.classList.add('hidden');
+          splash.classList.remove('hidden');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      });
+      loja.querySelectorAll('.loja-comprar').forEach(function (link) {
+        link.addEventListener('click', function (e) { e.preventDefault(); });
+      });
     })();
   </script>
 </body>
