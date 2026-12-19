@@ -1446,33 +1446,36 @@
       .loja-filtro-btn { font-size: 15px; padding: 14px 16px; }
     }
 
-    /* Regras de compra da loja (aceite antes de abrir) */
+    /* Regras de compra da loja (aceite antes de abrir) — mesmo estilo das regras da oficina */
     #loja-regras-screen {
       position: relative; z-index: 30; min-height: 100vh;
-      padding: 16px 16px 48px; background: rgba(0, 0, 0, 0.92);
+      display: flex; align-items: center; justify-content: center;
+      padding: 16px;
     }
-    .loja-regras-card {
-      max-width: 560px; margin: 24px auto 0; background: #0d0d0d;
-      border: 2px solid #39ff14; border-radius: 20px; padding: 26px 22px;
-      box-shadow: 0 0 24px rgba(57, 255, 20, 0.18);
+    .loja-regras-logo-wrap { text-align: center; margin: 0 0 6px; }
+    .loja-regras-logo {
+      width: min(250px, 72vw); display: block; margin: 0 auto;
+      border-radius: 16px; border: 1.5px solid rgba(74, 222, 128, 0.36);
+      animation: loja-regras-logo-entra 0.6s ease-out both,
+                 loja-regras-logo-pulsa 3.4s ease-in-out 0.6s infinite;
+      will-change: transform, filter;
+    }
+    @keyframes loja-regras-logo-entra {
+      from { opacity: 0; transform: translateY(12px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes loja-regras-logo-pulsa {
+      0%, 100% { transform: scale(1); filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.82)); }
+      50% { transform: scale(1.018); filter: drop-shadow(0 16px 30px rgba(74, 222, 128, 0.34)); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .loja-regras-logo { animation: none; }
     }
     .loja-regras-titulo {
-      margin: 0 0 16px; font-size: clamp(24px, 7vw, 32px); font-weight: 900;
-      text-transform: uppercase; color: #fff; text-align: center; line-height: 1.1;
+      margin: 0; font-size: 1.5rem; font-weight: 900; line-height: 1.1; color: #fff;
     }
-    .loja-regras-titulo .loja-verde { color: #39ff14; }
-    .loja-regras-texto { color: #e6e6e6; font-size: 16px; line-height: 1.55; }
-    .loja-regras-texto p { margin: 0 0 14px; }
-    .loja-regras-texto strong { color: #39ff14; }
-    .loja-aceite {
-      display: flex; align-items: flex-start; gap: 12px; margin: 20px 0 18px;
-      background: #141414; border: 1px solid #2c2c2c; border-radius: 14px;
-      padding: 16px; cursor: pointer; color: #fff; font-size: 16px; font-weight: 700; line-height: 1.4;
-    }
-    .loja-aceite input {
-      width: 26px; height: 26px; flex: 0 0 auto; margin-top: 1px;
-      accent-color: #39ff14; cursor: pointer;
-    }
+    .loja-regras-titulo .loja-verde { color: #4ade80; }
+    .loja-regras-sub { font-size: 0.85rem; color: #cbd5e1; font-weight: 600; margin-top: 2px; }
     .loja-regras-entrar { width: 100%; padding: 16px 24px; font-size: 1.05rem; text-transform: uppercase; letter-spacing: 0.04em; }
     .loja-regras-entrar:disabled { opacity: 0.35; cursor: not-allowed; filter: grayscale(0.6); }
     .loja-regras-voltar { width: 100%; margin-top: 12px; padding: 14px 24px; font-size: 0.95rem; text-transform: uppercase; letter-spacing: 0.04em; }
@@ -1617,18 +1620,50 @@
 
   <!-- REGRAS DE COMPRA DA LOJA (aceite antes de abrir a loja) -->
   <section id="loja-regras-screen" class="hidden">
-    <div class="loja-regras-card">
-      <h2 class="loja-regras-titulo">Regras de <span class="loja-verde">compra</span></h2>
-      <div class="loja-regras-texto">
-        <p>A <strong>BikeIn'House</strong> é uma oficina de bicicletas. Aqui na loja, a gente só <strong>indica</strong> produtos de lojas parceiras.</p>
-        <p>A compra é feita <strong>direto com a loja parceira</strong> (hoje, a Lauri Esporte). É ela a responsável pelo pagamento, pela entrega, pela troca e pelo reembolso.</p>
-        <p>Preços, estoque e prazos são da loja parceira e <strong>podem mudar</strong> sem aviso. Confira tudo no carrinho antes de pagar.</p>
-        <p>Se tiver cupom, ele é digitado <strong>no carrinho da loja parceira</strong>, na hora de finalizar a compra.</p>
-        <p>Comprando pelo nosso link, você ajuda a oficina a crescer e <strong>não paga nada a mais</strong> por isso.</p>
+    <div class="carbon-panel rules-box">
+      <span class="rivet-corner rivet-tl"></span>
+      <span class="rivet-corner rivet-tr"></span>
+      <span class="rivet-corner rivet-bl"></span>
+      <span class="rivet-corner rivet-br"></span>
+
+      <div class="loja-regras-logo-wrap">
+        <img class="loja-regras-logo" src="assets/loja/logo-bikeinhouse-crop.jpg" alt="BikeIn'House — Oficina de bicicletas a domicílio">
       </div>
-      <label class="loja-aceite" for="loja-aceite-check">
+
+      <div class="rules-header">
+        <div>
+          <h2 class="loja-regras-titulo">Regras de <span class="loja-verde">compra</span></h2>
+          <div class="loja-regras-sub">Loja BikeIn'House • Porto Alegre</div>
+        </div>
+        <span class="pill-badge neon-pill">Frete grátis Brasil</span>
+      </div>
+
+      <div class="rules-list">
+        <div class="carbon-card rule-item">
+          <span class="rule-num">1</span>
+          <p class="rule-text">A <strong>BikeIn'House</strong> é uma oficina de bicicletas. Aqui na loja, a gente só <strong>indica</strong> produtos de lojas parceiras.</p>
+        </div>
+        <div class="carbon-card rule-item">
+          <span class="rule-num">2</span>
+          <p class="rule-text">A compra é feita <strong>direto com a loja parceira</strong> (hoje, a Lauri Esporte). É ela a responsável pelo pagamento, pela entrega, pela troca e pelo reembolso.</p>
+        </div>
+        <div class="carbon-card rule-item">
+          <span class="rule-num">3</span>
+          <p class="rule-text">Preços, estoque e prazos são da loja parceira e <strong>podem mudar</strong> sem aviso. Confira tudo no carrinho antes de pagar.</p>
+        </div>
+        <div class="carbon-card rule-item">
+          <span class="rule-num">4</span>
+          <p class="rule-text">Se tiver cupom, ele é digitado <strong>no carrinho da loja parceira</strong>, na hora de finalizar a compra.</p>
+        </div>
+        <div class="carbon-card rule-item">
+          <span class="rule-num">5</span>
+          <p class="rule-text">Comprando pelo nosso link, você ajuda a oficina a crescer e <strong>não paga nada a mais</strong> por isso.</p>
+        </div>
+      </div>
+
+      <label for="loja-aceite-check" class="accept-box">
         <input type="checkbox" id="loja-aceite-check">
-        <span>Li e aceito as regras de compra</span>
+        <span style="font-size:0.95rem; font-weight:800; color:#ffffff;">Li e aceito as regras de compra</span>
       </label>
       <button id="btn-loja-aceitar" type="button" class="neon-btn loja-regras-entrar" disabled>Entrar na loja</button>
       <button id="btn-loja-regras-voltar" type="button" class="neon-btn loja-regras-voltar">Voltar</button>
