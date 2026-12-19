@@ -4546,6 +4546,13 @@
           <path d="M5 12h14M12 5l7 7-7 7"/>
         </svg>
       </button>
+
+      <button id="btn-rules-voltar" type="button" class="neon-btn" style="width:100%; padding:14px 24px; font-size:0.95rem; text-transform:uppercase; letter-spacing:0.04em; margin-top:12px;">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M15 5l-7 7 7 7"/>
+        </svg>
+        <span>Voltar</span>
+      </button>
     </div>
   </section>
 
@@ -5642,6 +5649,17 @@
         soundEngine.setTheme(0);
         document.getElementById('workshop-screen').classList.add('hidden');
         document.getElementById('rules-screen').classList.remove('hidden');
+      });
+
+      document.getElementById('btn-rules-voltar').addEventListener('click', () => {
+        soundEngine.ringBikeBell(false);
+        if (!appState.rulesAccepted) {
+          document.getElementById('accept-rules-check').checked = false;
+        }
+        document.getElementById('rules-screen').classList.add('hidden');
+        document.getElementById('workshop-screen').classList.add('hidden');
+        document.getElementById('splash-screen').classList.remove('hidden');
+        scrollPageToTop();
       });
 
       document.querySelectorAll('.nav-box-btn').forEach((btn) => {
