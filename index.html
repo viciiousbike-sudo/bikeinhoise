@@ -1413,6 +1413,36 @@
       .loja-selo { font-size: 12px; padding: 4px 9px; top: 8px; left: 8px; }
     }
     .loja-card.oculto { display: none; }
+    /* Busca + botão Filtrar da loja (pedido 2026-12-19) */
+    .loja-filtrar-wrap { margin-top: 12px; }
+    .loja-filtrar-btn {
+      width: 100%; box-sizing: border-box; padding: 13px 16px; border-radius: 999px; cursor: pointer;
+      border: 1px solid #39ff14; background: #000; color: #39ff14;
+      font-size: 15px; font-weight: 900; line-height: 1.2; text-align: center;
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+    }
+    .loja-filtrar-btn:active { transform: scale(0.99); }
+    .loja-filtrar-btn .loja-filtrar-seta { font-size: 12px; transition: transform 0.2s ease; }
+    .loja-filtrar-btn[aria-expanded="true"] .loja-filtrar-seta { transform: rotate(180deg); }
+    .loja-filtrar-painel {
+      margin-top: 8px; border: 1px solid #262626; border-radius: 16px;
+      background: #0a0a0a; padding: 8px; display: flex; flex-direction: column; gap: 6px;
+    }
+    .loja-filtrar-painel[hidden] { display: none; }
+    .loja-filtro-btn {
+      width: 100%; box-sizing: border-box; padding: 13px 14px; border-radius: 12px; cursor: pointer;
+      border: 1px solid #262626; background: #111; color: #fff;
+      font-size: 14px; font-weight: 800; line-height: 1.25; text-align: left;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .loja-filtro-btn:active { transform: scale(0.99); }
+    .loja-filtro-btn .loja-filtro-check { color: #39ff14; font-weight: 900; visibility: hidden; }
+    .loja-filtro-btn.ativo { background: #39ff14; border-color: #39ff14; color: #000; }
+    .loja-filtro-btn.ativo .loja-filtro-check { color: #000; visibility: visible; }
+    @media (min-width: 560px) {
+      .loja-filtrar-btn { font-size: 16px; padding: 14px 18px; }
+      .loja-filtro-btn { font-size: 15px; padding: 14px 16px; }
+    }
   </style>
 </head>
 <body class="env-1">
@@ -1593,10 +1623,22 @@
         <p class="loja-secao-sub">220 itens da loja parceira, promoções primeiro. Preço em verde é no Pix, já com o desconto aplicado.</p>
         <div class="loja-busca">
           <input type="search" id="loja-busca-input" placeholder="Buscar tênis, camiseta, marca..." aria-label="Buscar na loja Lauri Esporte">
+          <div class="loja-filtrar-wrap">
+            <button type="button" class="loja-filtrar-btn" id="loja-filtrar-btn" aria-expanded="false" aria-controls="loja-filtrar-painel">
+              <span id="loja-filtrar-rotulo">Filtrar: Todos</span>
+              <span class="loja-filtrar-seta" aria-hidden="true">▾</span>
+            </button>
+            <div class="loja-filtrar-painel" id="loja-filtrar-painel" role="group" aria-label="Opções de filtro" hidden>
+              <button type="button" class="loja-filtro-btn ativo" data-filtro="padrao" data-rotulo="Todos" aria-pressed="true"><span>Todos</span><span class="loja-filtro-check" aria-hidden="true">✓</span></button>
+              <button type="button" class="loja-filtro-btn" data-filtro="promocoes" data-rotulo="Promoções" aria-pressed="false"><span>Promoções (maior desconto primeiro)</span><span class="loja-filtro-check" aria-hidden="true">✓</span></button>
+              <button type="button" class="loja-filtro-btn" data-filtro="menor" data-rotulo="Menor preço" aria-pressed="false"><span>Menor preço</span><span class="loja-filtro-check" aria-hidden="true">✓</span></button>
+              <button type="button" class="loja-filtro-btn" data-filtro="maior" data-rotulo="Maior preço" aria-pressed="false"><span>Maior preço</span><span class="loja-filtro-check" aria-hidden="true">✓</span></button>
+            </div>
+          </div>
           <p class="loja-contagem" id="loja-contagem">Mostrando 220 itens</p>
         </div>
         <div class="loja-produtos">
-          <article class="loja-card" data-busca="tênis on running cloudmonster 3 masculino roxo on running">
+          <article class="loja-card" data-busca="tênis on running cloudmonster 3 masculino roxo on running" data-pix="944.10" data-desconto="30" data-promo="1" data-ordem="1">
             <div class="loja-foto">
               <img src="assets/loja/produtos/p001.jpg" alt="Tênis On Running Cloudmonster 3 Masculino Roxo" loading="lazy">
               <span class="loja-selo">-37%</span>
@@ -1609,7 +1651,7 @@
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
-          <article class="loja-card" data-busca="tênis olympikus corre grafeno 3 vermelho olympikus">
+          <article class="loja-card" data-busca="tênis olympikus corre grafeno 3 vermelho olympikus" data-pix="494.10" data-desconto="31" data-promo="1" data-ordem="2">
             <div class="loja-foto">
               <img src="assets/loja/produtos/p002.jpg" alt="Tênis Olympikus Corre Grafeno 3 Vermelho" loading="lazy">
               <span class="loja-selo">-38%</span>
@@ -1622,7 +1664,7 @@
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
-          <article class="loja-card" data-busca="tênis on running cloudsurfer 2 feminino preto on running">
+          <article class="loja-card" data-busca="tênis on running cloudsurfer 2 feminino preto on running" data-pix="755.10" data-desconto="30" data-promo="1" data-ordem="3">
             <div class="loja-foto">
               <img src="assets/loja/produtos/p003.jpg" alt="Tênis On Running Cloudsurfer 2 Feminino Preto" loading="lazy">
               <span class="loja-selo">-37%</span>
@@ -1635,7 +1677,7 @@
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
-          <article class="loja-card" data-busca="camiseta columbia basica bordado masculina preta columbia">
+          <article class="loja-card" data-busca="camiseta columbia basica bordado masculina preta columbia" data-pix="206.10" data-desconto="0" data-promo="0" data-ordem="4">
             <div class="loja-foto">
               <img src="assets/loja/produtos/p004.jpg" alt="Camiseta Columbia Basica Bordado Masculina Preta" loading="lazy">
             </div>
@@ -1646,7 +1688,7 @@
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
-          <article class="loja-card" data-busca="tênis on running cloudsurfer max feminino azul on running">
+          <article class="loja-card" data-busca="tênis on running cloudsurfer max feminino azul on running" data-pix="755.10" data-desconto="40" data-promo="1" data-ordem="5">
             <div class="loja-foto">
               <img src="assets/loja/produtos/p005.jpg" alt="Tênis On Running Cloudsurfer Max Feminino Azul" loading="lazy">
               <span class="loja-selo">-46%</span>
@@ -1659,7 +1701,7 @@
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
-          <article class="loja-card" data-busca="tênis olympikus corre grafeno 3 roxo olympikus">
+          <article class="loja-card" data-busca="tênis olympikus corre grafeno 3 roxo olympikus" data-pix="494.10" data-desconto="31" data-promo="1" data-ordem="6">
             <div class="loja-foto">
               <img src="assets/loja/produtos/p006.jpg" alt="Tênis Olympikus Corre Grafeno 3 Roxo" loading="lazy">
               <span class="loja-selo">-38%</span>
@@ -1672,7 +1714,7 @@
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
-          <article class="loja-card" data-busca="tênis on running cloudsurfer 2 masculino preto on running">
+          <article class="loja-card" data-busca="tênis on running cloudsurfer 2 masculino preto on running" data-pix="755.10" data-desconto="30" data-promo="1" data-ordem="7">
             <div class="loja-foto">
               <img src="assets/loja/produtos/p007.jpg" alt="Tênis On Running Cloudsurfer 2 Masculino Preto" loading="lazy">
               <span class="loja-selo">-37%</span>
@@ -1685,7 +1727,7 @@
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
-          <article class="loja-card" data-busca="tênis on running cloudsurfer max masculino laranja on running">
+          <article class="loja-card" data-busca="tênis on running cloudsurfer max masculino laranja on running" data-pix="881.10" data-desconto="30" data-promo="1" data-ordem="8">
             <div class="loja-foto">
               <img src="assets/loja/produtos/p008.jpg" alt="Tênis On Running Cloudsurfer Max Masculino Laranja" loading="lazy">
               <span class="loja-selo">-37%</span>
@@ -1698,7 +1740,7 @@
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
-          <article class="loja-card" data-busca="tênis on running cloudsurfer max feminino azul on running">
+          <article class="loja-card" data-busca="tênis on running cloudsurfer max feminino azul on running" data-pix="881.10" data-desconto="30" data-promo="1" data-ordem="9">
             <div class="loja-foto">
               <img src="assets/loja/produtos/p009.jpg" alt="Tênis On Running Cloudsurfer Max Feminino Azul" loading="lazy">
               <span class="loja-selo">-37%</span>
@@ -1711,7 +1753,7 @@
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
-          <article class="loja-card" data-busca="tênis on running cloudflow 5 masculino laranja on running">
+          <article class="loja-card" data-busca="tênis on running cloudflow 5 masculino laranja on running" data-pix="881.10" data-desconto="30" data-promo="1" data-ordem="10">
             <div class="loja-foto">
               <img src="assets/loja/produtos/p010.jpg" alt="Tênis On Running Cloudflow 5 Masculino Laranja" loading="lazy">
               <span class="loja-selo">-37%</span>
@@ -1724,7 +1766,7 @@
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
-          <article class="loja-card" data-busca="tênis on running cloudsurfer max masculino vermelho on running">
+          <article class="loja-card" data-busca="tênis on running cloudsurfer max masculino vermelho on running" data-pix="881.10" data-desconto="30" data-promo="1" data-ordem="11">
             <div class="loja-foto">
               <img src="assets/loja/produtos/p011.jpg" alt="Tênis On Running Cloudsurfer Max Masculino Vermelho" loading="lazy">
               <span class="loja-selo">-37%</span>
@@ -1737,7 +1779,7 @@
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
-          <article class="loja-card" data-busca="tênis on running cloudsurfer max masculino bege on running">
+          <article class="loja-card" data-busca="tênis on running cloudsurfer max masculino bege on running" data-pix="881.10" data-desconto="30" data-promo="1" data-ordem="12">
             <div class="loja-foto">
               <img src="assets/loja/produtos/p012.jpg" alt="Tênis On Running Cloudsurfer Max Masculino Bege" loading="lazy">
               <span class="loja-selo">-37%</span>
@@ -1750,7 +1792,7 @@
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
-          <article class="loja-card" data-busca="tênis on running cloudflow 5 feminino laranja on running">
+          <article class="loja-card" data-busca="tênis on running cloudflow 5 feminino laranja on running" data-pix="881.10" data-desconto="30" data-promo="1" data-ordem="13">
             <div class="loja-foto">
               <img src="assets/loja/produtos/p013.jpg" alt="Tênis On Running Cloudflow 5 Feminino Laranja" loading="lazy">
               <span class="loja-selo">-37%</span>
@@ -1763,7 +1805,7 @@
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
-          <article class="loja-card" data-busca="tênis olympikus corre 4 masculino preto olympikus">
+          <article class="loja-card" data-busca="tênis olympikus corre 4 masculino preto olympikus" data-pix="404.10" data-desconto="25" data-promo="1" data-ordem="14">
             <div class="loja-foto">
               <img src="assets/loja/produtos/p014.jpg" alt="Tênis Olympikus Corre 4 Masculino Preto" loading="lazy">
               <span class="loja-selo">-33%</span>
@@ -1776,7 +1818,7 @@
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
-          <article class="loja-card" data-busca="tênis olympikus corre 4 laranja olympikus">
+          <article class="loja-card" data-busca="tênis olympikus corre 4 laranja olympikus" data-pix="404.10" data-desconto="25" data-promo="1" data-ordem="15">
             <div class="loja-foto">
               <img src="assets/loja/produtos/p015.jpg" alt="Tênis Olympikus Corre 4 Laranja" loading="lazy">
               <span class="loja-selo">-33%</span>
@@ -1789,7 +1831,7 @@
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
-          <article class="loja-card" data-busca="tênis olympikus corre 4 branco olympikus">
+          <article class="loja-card" data-busca="tênis olympikus corre 4 branco olympikus" data-pix="404.10" data-desconto="25" data-promo="1" data-ordem="16">
             <div class="loja-foto">
               <img src="assets/loja/produtos/p016.jpg" alt="Tênis Olympikus Corre 4 Branco" loading="lazy">
               <span class="loja-selo">-33%</span>
@@ -1802,7 +1844,7 @@
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
-          <article class="loja-card" data-busca="tênis on running cloudsurfer 2 masculino bege on running">
+          <article class="loja-card" data-busca="tênis on running cloudsurfer 2 masculino bege on running" data-pix="809.10" data-desconto="25" data-promo="1" data-ordem="17">
             <div class="loja-foto">
               <img src="assets/loja/produtos/p017.jpg" alt="Tênis On Running Cloudsurfer 2 Masculino Bege" loading="lazy">
               <span class="loja-selo">-33%</span>
@@ -1815,7 +1857,7 @@
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
-          <article class="loja-card" data-busca="tênis on running cloudsurfer 2 masculino cinza on running">
+          <article class="loja-card" data-busca="tênis on running cloudsurfer 2 masculino cinza on running" data-pix="809.10" data-desconto="25" data-promo="1" data-ordem="18">
             <div class="loja-foto">
               <img src="assets/loja/produtos/p018.jpg" alt="Tênis On Running Cloudsurfer 2 Masculino Cinza" loading="lazy">
               <span class="loja-selo">-33%</span>
@@ -1828,7 +1870,7 @@
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
-          <article class="loja-card" data-busca="tênis asics gel-nimbus 28 feminino roxo asics">
+          <article class="loja-card" data-busca="tênis asics gel-nimbus 28 feminino roxo asics" data-pix="899.10" data-desconto="23" data-promo="1" data-ordem="19">
             <div class="loja-foto">
               <img src="assets/loja/produtos/p019.jpg" alt="Tênis Asics Gel-Nimbus 28 Feminino Roxo" loading="lazy">
               <span class="loja-selo">-31%</span>
@@ -1841,7 +1883,7 @@
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
-          <article class="loja-card" data-busca="tênis asics gel-nimbus 28 masculino azul asics">
+          <article class="loja-card" data-busca="tênis asics gel-nimbus 28 masculino azul asics" data-pix="899.10" data-desconto="23" data-promo="1" data-ordem="20">
             <div class="loja-foto">
               <img src="assets/loja/produtos/p020.jpg" alt="Tênis Asics Gel-Nimbus 28 Masculino Azul" loading="lazy">
               <span class="loja-selo">-31%</span>
@@ -1854,7 +1896,7 @@
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
-          <article class="loja-card" data-busca="tênis asics gel-nimbus 28 feminino roxo asics">
+          <article class="loja-card" data-busca="tênis asics gel-nimbus 28 feminino roxo asics" data-pix="899.10" data-desconto="23" data-promo="1" data-ordem="21">
             <div class="loja-foto">
               <img src="assets/loja/produtos/p021.jpg" alt="Tênis Asics Gel-Nimbus 28 Feminino Roxo" loading="lazy">
               <span class="loja-selo">-31%</span>
@@ -1867,7 +1909,7 @@
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
-          <article class="loja-card" data-busca="tênis asics gel-nimbus 28 feminino preto asics">
+          <article class="loja-card" data-busca="tênis asics gel-nimbus 28 feminino preto asics" data-pix="899.10" data-desconto="23" data-promo="1" data-ordem="22">
             <div class="loja-foto">
               <img src="assets/loja/produtos/p022.jpg" alt="Tênis Asics Gel-Nimbus 28 Feminino Preto" loading="lazy">
               <span class="loja-selo">-31%</span>
@@ -1880,7 +1922,7 @@
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
-          <article class="loja-card" data-busca="tênis asics gel-nimbus 28 feminino branco asics">
+          <article class="loja-card" data-busca="tênis asics gel-nimbus 28 feminino branco asics" data-pix="899.10" data-desconto="23" data-promo="1" data-ordem="23">
             <div class="loja-foto">
               <img src="assets/loja/produtos/p023.jpg" alt="Tênis Asics Gel-Nimbus 28 Feminino Branco" loading="lazy">
               <span class="loja-selo">-31%</span>
@@ -1893,7 +1935,7 @@
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
-          <article class="loja-card" data-busca="tênis asics gel-nimbus 28 masculino azul asics">
+          <article class="loja-card" data-busca="tênis asics gel-nimbus 28 masculino azul asics" data-pix="899.10" data-desconto="23" data-promo="1" data-ordem="24">
             <div class="loja-foto">
               <img src="assets/loja/produtos/p024.jpg" alt="Tênis Asics Gel-Nimbus 28 Masculino Azul" loading="lazy">
               <span class="loja-selo">-31%</span>
@@ -1906,7 +1948,7 @@
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
-          <article class="loja-card" data-busca="tênis asics gel-nimbus 28 feminino roxo asics">
+          <article class="loja-card" data-busca="tênis asics gel-nimbus 28 feminino roxo asics" data-pix="899.10" data-desconto="23" data-promo="1" data-ordem="25">
             <div class="loja-foto">
               <img src="assets/loja/produtos/p025.jpg" alt="Tênis Asics Gel-Nimbus 28 Feminino Roxo" loading="lazy">
               <span class="loja-selo">-31%</span>
@@ -1919,7 +1961,7 @@
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
-          <article class="loja-card" data-busca="tênis asics gel-nimbus 28 feminino azul asics">
+          <article class="loja-card" data-busca="tênis asics gel-nimbus 28 feminino azul asics" data-pix="899.10" data-desconto="23" data-promo="1" data-ordem="26">
             <div class="loja-foto">
               <img src="assets/loja/produtos/p026.jpg" alt="Tênis Asics Gel-Nimbus 28 Feminino Azul" loading="lazy">
               <span class="loja-selo">-31%</span>
@@ -1932,7 +1974,7 @@
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
-          <article class="loja-card" data-busca="tênis asics gel-nimbus 28 masculino bege asics">
+          <article class="loja-card" data-busca="tênis asics gel-nimbus 28 masculino bege asics" data-pix="899.10" data-desconto="23" data-promo="1" data-ordem="27">
             <div class="loja-foto">
               <img src="assets/loja/produtos/p027.jpg" alt="Tênis Asics Gel-Nimbus 28 Masculino Bege" loading="lazy">
               <span class="loja-selo">-31%</span>
@@ -1945,7 +1987,7 @@
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
-          <article class="loja-card" data-busca="tênis asics gel-nimbus 28 atc masculino cinza asics">
+          <article class="loja-card" data-busca="tênis asics gel-nimbus 28 atc masculino cinza asics" data-pix="899.10" data-desconto="23" data-promo="1" data-ordem="28">
             <div class="loja-foto">
               <img src="assets/loja/produtos/p028.jpg" alt="Tênis Asics Gel-Nimbus 28 ATC Masculino Cinza" loading="lazy">
               <span class="loja-selo">-31%</span>
@@ -1958,7 +2000,7 @@
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
-          <article class="loja-card" data-busca="tênis asics gel-nimbus 28 masculino verde asics">
+          <article class="loja-card" data-busca="tênis asics gel-nimbus 28 masculino verde asics" data-pix="899.10" data-desconto="23" data-promo="1" data-ordem="29">
             <div class="loja-foto">
               <img src="assets/loja/produtos/p029.jpg" alt="Tênis Asics Gel-Nimbus 28 Masculino Verde" loading="lazy">
               <span class="loja-selo">-31%</span>
@@ -1971,7 +2013,7 @@
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
-          <article class="loja-card" data-busca="tênis asics gel-nimbus 28 feminino preto asics">
+          <article class="loja-card" data-busca="tênis asics gel-nimbus 28 feminino preto asics" data-pix="899.10" data-desconto="23" data-promo="1" data-ordem="30">
             <div class="loja-foto">
               <img src="assets/loja/produtos/p030.jpg" alt="Tênis Asics Gel-Nimbus 28 Feminino Preto" loading="lazy">
               <span class="loja-selo">-31%</span>
@@ -1984,7 +2026,7 @@
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
-          <article class="loja-card" data-busca="tênis asics gel-nimbus 28 feminino azul asics">
+          <article class="loja-card" data-busca="tênis asics gel-nimbus 28 feminino azul asics" data-pix="899.10" data-desconto="23" data-promo="1" data-ordem="31">
             <div class="loja-foto">
               <img src="assets/loja/produtos/p031.jpg" alt="Tênis Asics Gel-Nimbus 28 Feminino Azul" loading="lazy">
               <span class="loja-selo">-31%</span>
@@ -1997,7 +2039,7 @@
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
-          <article class="loja-card" data-busca="tênis asics gel-nimbus 28 tr masculino bege asics">
+          <article class="loja-card" data-busca="tênis asics gel-nimbus 28 tr masculino bege asics" data-pix="989.10" data-desconto="21" data-promo="1" data-ordem="32">
             <div class="loja-foto">
               <img src="assets/loja/produtos/p032.jpg" alt="Tênis Asics Gel-Nimbus 28 Tr Masculino Bege" loading="lazy">
               <span class="loja-selo">-29%</span>
@@ -2010,7 +2052,7 @@
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
-          <article class="loja-card" data-busca="tênis asics gel-nimbus 28 tr feminino bege asics">
+          <article class="loja-card" data-busca="tênis asics gel-nimbus 28 tr feminino bege asics" data-pix="989.10" data-desconto="21" data-promo="1" data-ordem="33">
             <div class="loja-foto">
               <img src="assets/loja/produtos/p033.jpg" alt="Tênis Asics Gel-Nimbus 28 Tr Feminino Bege" loading="lazy">
               <span class="loja-selo">-29%</span>
@@ -2023,7 +2065,7 @@
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
-          <article class="loja-card" data-busca="tênis asics gel-nimbus 28 platinum masculino cinza asics">
+          <article class="loja-card" data-busca="tênis asics gel-nimbus 28 platinum masculino cinza asics" data-pix="989.10" data-desconto="21" data-promo="1" data-ordem="34">
             <div class="loja-foto">
               <img src="assets/loja/produtos/p034.jpg" alt="Tênis Asics Gel-Nimbus 28 Platinum Masculino Cinza" loading="lazy">
               <span class="loja-selo">-29%</span>
@@ -2036,7 +2078,7 @@
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
-          <article class="loja-card" data-busca="tênis asics gel-nimbus 28 platinum feminino cinza asics">
+          <article class="loja-card" data-busca="tênis asics gel-nimbus 28 platinum feminino cinza asics" data-pix="989.10" data-desconto="21" data-promo="1" data-ordem="35">
             <div class="loja-foto">
               <img src="assets/loja/produtos/p035.jpg" alt="Tênis Asics Gel-Nimbus 28 Platinum Feminino Cinza" loading="lazy">
               <span class="loja-selo">-29%</span>
@@ -2049,7 +2091,7 @@
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
-          <article class="loja-card" data-busca="tênis on running cloudpulse next masculino branco on running">
+          <article class="loja-card" data-busca="tênis on running cloudpulse next masculino branco on running" data-pix="719.10" data-desconto="20" data-promo="1" data-ordem="36">
             <div class="loja-foto">
               <img src="assets/loja/produtos/p036.jpg" alt="Tênis On Running Cloudpulse Next Masculino Branco" loading="lazy">
               <span class="loja-selo">-28%</span>
@@ -2062,7 +2104,7 @@
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
-          <article class="loja-card" data-busca="tênis on running cloud 6 feminino vermelho on running">
+          <article class="loja-card" data-busca="tênis on running cloud 6 feminino vermelho on running" data-pix="719.10" data-desconto="20" data-promo="1" data-ordem="37">
             <div class="loja-foto">
               <img src="assets/loja/produtos/p037.jpg" alt="Tênis On Running Cloud 6 Feminino Vermelho" loading="lazy">
               <span class="loja-selo">-28%</span>
@@ -2075,7 +2117,7 @@
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
-          <article class="loja-card" data-busca="tênis on running cloudsurfer 2 feminino cinza on running">
+          <article class="loja-card" data-busca="tênis on running cloudsurfer 2 feminino cinza on running" data-pix="863.10" data-desconto="20" data-promo="1" data-ordem="38">
             <div class="loja-foto">
               <img src="assets/loja/produtos/p038.jpg" alt="Tênis On Running Cloudsurfer 2 Feminino Cinza" loading="lazy">
               <span class="loja-selo">-28%</span>
@@ -2088,7 +2130,7 @@
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
-          <article class="loja-card" data-busca="tênis on running cloudmonster 2 masculino azul on running">
+          <article class="loja-card" data-busca="tênis on running cloudmonster 2 masculino azul on running" data-pix="1007.10" data-desconto="20" data-promo="1" data-ordem="39">
             <div class="loja-foto">
               <img src="assets/loja/produtos/p039.jpg" alt="Tênis On Running Cloudmonster 2 Masculino Azul" loading="lazy">
               <span class="loja-selo">-28%</span>
@@ -2101,7 +2143,7 @@
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
-          <article class="loja-card" data-busca="tênis on running cloudsurfer max feminino branco on running">
+          <article class="loja-card" data-busca="tênis on running cloudsurfer max feminino branco on running" data-pix="1007.10" data-desconto="20" data-promo="1" data-ordem="40">
             <div class="loja-foto">
               <img src="assets/loja/produtos/p040.jpg" alt="Tênis On Running Cloudsurfer Max Feminino Branco" loading="lazy">
               <span class="loja-selo">-28%</span>
@@ -2114,7 +2156,7 @@
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
-          <article class="loja-card" data-busca="tênis on running cloudmonster 2 feminino preto on running">
+          <article class="loja-card" data-busca="tênis on running cloudmonster 2 feminino preto on running" data-pix="1007.10" data-desconto="20" data-promo="1" data-ordem="41">
             <div class="loja-foto">
               <img src="assets/loja/produtos/p041.jpg" alt="Tênis On Running Cloudmonster 2 Feminino Preto" loading="lazy">
               <span class="loja-selo">-28%</span>
@@ -2127,7 +2169,7 @@
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
-          <article class="loja-card" data-busca="tênis on running cloudmonster 2 feminino bege on running">
+          <article class="loja-card" data-busca="tênis on running cloudmonster 2 feminino bege on running" data-pix="1007.10" data-desconto="20" data-promo="1" data-ordem="42">
             <div class="loja-foto">
               <img src="assets/loja/produtos/p042.jpg" alt="Tênis On Running Cloudmonster 2 Feminino Bege" loading="lazy">
               <span class="loja-selo">-28%</span>
@@ -2140,7 +2182,7 @@
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
-          <article class="loja-card" data-busca="tênis on running cloudflow 5 feminino cinza on running">
+          <article class="loja-card" data-busca="tênis on running cloudflow 5 feminino cinza on running" data-pix="1007.10" data-desconto="20" data-promo="1" data-ordem="43">
             <div class="loja-foto">
               <img src="assets/loja/produtos/p043.jpg" alt="Tênis On Running Cloudflow 5 Feminino Cinza" loading="lazy">
               <span class="loja-selo">-28%</span>
@@ -2153,7 +2195,7 @@
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
-          <article class="loja-card" data-busca="tênis on running cloudmonster 3 feminino cinza on running">
+          <article class="loja-card" data-busca="tênis on running cloudmonster 3 feminino cinza on running" data-pix="1079.10" data-desconto="20" data-promo="1" data-ordem="44">
             <div class="loja-foto">
               <img src="assets/loja/produtos/p044.jpg" alt="Tênis On Running Cloudmonster 3 Feminino Cinza" loading="lazy">
               <span class="loja-selo">-28%</span>
@@ -2166,7 +2208,7 @@
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
-          <article class="loja-card" data-busca="tênis on running cloudflow 5 feminino branco on running">
+          <article class="loja-card" data-busca="tênis on running cloudflow 5 feminino branco on running" data-pix="1007.10" data-desconto="20" data-promo="1" data-ordem="45">
             <div class="loja-foto">
               <img src="assets/loja/produtos/p045.jpg" alt="Tênis On Running Cloudflow 5 Feminino Branco" loading="lazy">
               <span class="loja-selo">-28%</span>
@@ -2179,7 +2221,7 @@
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
-          <article class="loja-card" data-busca="tênis on running cloudmonster 3 masculino verde on running">
+          <article class="loja-card" data-busca="tênis on running cloudmonster 3 masculino verde on running" data-pix="1079.10" data-desconto="20" data-promo="1" data-ordem="46">
             <div class="loja-foto">
               <img src="assets/loja/produtos/p046.jpg" alt="Tênis On Running Cloudmonster 3 Masculino Verde" loading="lazy">
               <span class="loja-selo">-28%</span>
@@ -2192,7 +2234,7 @@
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
-          <article class="loja-card" data-busca="tênis on running cloudpulse masculino bege on running">
+          <article class="loja-card" data-busca="tênis on running cloudpulse masculino bege on running" data-pix="809.10" data-desconto="18" data-promo="1" data-ordem="47">
             <div class="loja-foto">
               <img src="assets/loja/produtos/p047.jpg" alt="Tênis On Running Cloudpulse Masculino Bege" loading="lazy">
               <span class="loja-selo">-26%</span>
@@ -2205,7 +2247,7 @@
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
-          <article class="loja-card" data-busca="tênis new balance 1080 v15 masculino preto new balance">
+          <article class="loja-card" data-busca="tênis new balance 1080 v15 masculino preto new balance" data-pix="989.10" data-desconto="15" data-promo="1" data-ordem="48">
             <div class="loja-foto">
               <img src="assets/loja/produtos/p048.jpg" alt="Tênis New Balance 1080 v15 Masculino Preto" loading="lazy">
               <span class="loja-selo">-24%</span>
@@ -2218,7 +2260,7 @@
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
-          <article class="loja-card" data-busca="tênis new balance 1080 v15 feminino bege new balance">
+          <article class="loja-card" data-busca="tênis new balance 1080 v15 feminino bege new balance" data-pix="989.10" data-desconto="15" data-promo="1" data-ordem="49">
             <div class="loja-foto">
               <img src="assets/loja/produtos/p049.jpg" alt="Tênis New Balance 1080 v15 Feminino Bege" loading="lazy">
               <span class="loja-selo">-24%</span>
@@ -2231,7 +2273,7 @@
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
-          <article class="loja-card" data-busca="tênis new balance 1080 v15 masculino branco new balance">
+          <article class="loja-card" data-busca="tênis new balance 1080 v15 masculino branco new balance" data-pix="989.10" data-desconto="15" data-promo="1" data-ordem="50">
             <div class="loja-foto">
               <img src="assets/loja/produtos/p050.jpg" alt="Tênis New Balance 1080 v15 Masculino Branco" loading="lazy">
               <span class="loja-selo">-24%</span>
@@ -2244,7 +2286,7 @@
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
-          <article class="loja-card" data-busca="tênis new balance 1080 v15 masculino verde new balance">
+          <article class="loja-card" data-busca="tênis new balance 1080 v15 masculino verde new balance" data-pix="989.10" data-desconto="15" data-promo="1" data-ordem="51">
             <div class="loja-foto">
               <img src="assets/loja/produtos/p051.jpg" alt="Tênis New Balance 1080 v15 Masculino Verde" loading="lazy">
               <span class="loja-selo">-24%</span>
@@ -2257,7 +2299,7 @@
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
-          <article class="loja-card" data-busca="tênis new balance 1080 v15 masculino verde new balance">
+          <article class="loja-card" data-busca="tênis new balance 1080 v15 masculino verde new balance" data-pix="989.10" data-desconto="15" data-promo="1" data-ordem="52">
             <div class="loja-foto">
               <img src="assets/loja/produtos/p052.jpg" alt="Tênis New Balance 1080 v15 Masculino Verde" loading="lazy">
               <span class="loja-selo">-24%</span>
@@ -2270,7 +2312,7 @@
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
-          <article class="loja-card" data-busca="tênis new balance 1080 v15 feminino branco new balance">
+          <article class="loja-card" data-busca="tênis new balance 1080 v15 feminino branco new balance" data-pix="989.10" data-desconto="15" data-promo="1" data-ordem="53">
             <div class="loja-foto">
               <img src="assets/loja/produtos/p053.jpg" alt="Tênis New Balance 1080 v15 Feminino Branco" loading="lazy">
               <span class="loja-selo">-24%</span>
@@ -2283,7 +2325,7 @@
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
-          <article class="loja-card" data-busca="tênis new balance 1080 v15 masculino branco new balance">
+          <article class="loja-card" data-busca="tênis new balance 1080 v15 masculino branco new balance" data-pix="989.10" data-desconto="15" data-promo="1" data-ordem="54">
             <div class="loja-foto">
               <img src="assets/loja/produtos/p054.jpg" alt="Tênis New Balance 1080 v15 Masculino Branco" loading="lazy">
               <span class="loja-selo">-24%</span>
@@ -2296,7 +2338,7 @@
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
-          <article class="loja-card" data-busca="tênis new balance 1080 v15 feminino preto new balance">
+          <article class="loja-card" data-busca="tênis new balance 1080 v15 feminino preto new balance" data-pix="989.10" data-desconto="15" data-promo="1" data-ordem="55">
             <div class="loja-foto">
               <img src="assets/loja/produtos/p055.jpg" alt="Tênis New Balance 1080 v15 Feminino Preto" loading="lazy">
               <span class="loja-selo">-24%</span>
@@ -2309,7 +2351,7 @@
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
-          <article class="loja-card" data-busca="tênis new balance 1080 v15 feminino rosa new balance">
+          <article class="loja-card" data-busca="tênis new balance 1080 v15 feminino rosa new balance" data-pix="989.10" data-desconto="15" data-promo="1" data-ordem="56">
             <div class="loja-foto">
               <img src="assets/loja/produtos/p056.jpg" alt="Tênis New Balance 1080 v15 Feminino Rosa" loading="lazy">
               <span class="loja-selo">-24%</span>
@@ -2322,7 +2364,7 @@
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
-          <article class="loja-card" data-busca="tênis on running cloud 6 masculino preto on running">
+          <article class="loja-card" data-busca="tênis on running cloud 6 masculino preto on running" data-pix="899.10" data-desconto="0" data-promo="0" data-ordem="57">
             <div class="loja-foto">
               <img src="assets/loja/produtos/p057.jpg" alt="Tênis On Running Cloud 6 Masculino Preto" loading="lazy">
             </div>
@@ -2333,7 +2375,7 @@
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
-          <article class="loja-card" data-busca="tênis new balance 530 feminino cinza new balance">
+          <article class="loja-card" data-busca="tênis new balance 530 feminino cinza new balance" data-pix="674.10" data-desconto="0" data-promo="0" data-ordem="58">
             <div class="loja-foto">
               <img src="assets/loja/produtos/p058.jpg" alt="Tênis New Balance 530 Feminino Cinza" loading="lazy">
             </div>
@@ -2344,7 +2386,7 @@
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
-          <article class="loja-card" data-busca="tênis olympikus corre 5 bege olympikus">
+          <article class="loja-card" data-busca="tênis olympikus corre 5 bege olympikus" data-pix="539.10" data-desconto="0" data-promo="0" data-ordem="59">
             <div class="loja-foto">
               <img src="assets/loja/produtos/p059.jpg" alt="Tênis Olympikus Corre 5 Bege" loading="lazy">
             </div>
@@ -2355,7 +2397,7 @@
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
-          <article class="loja-card" data-busca="bota skechers escape plan feminina preta skechers">
+          <article class="loja-card" data-busca="bota skechers escape plan feminina preta skechers" data-pix="539.10" data-desconto="0" data-promo="0" data-ordem="60">
             <div class="loja-foto">
               <img src="assets/loja/produtos/p060.jpg" alt="Bota Skechers Escape Plan Feminina Preta" loading="lazy">
             </div>
@@ -2366,7 +2408,7 @@
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
-          <article class="loja-card" data-busca="tênis adidas duramo speed 2 preto adidas">
+          <article class="loja-card" data-busca="tênis adidas duramo speed 2 preto adidas" data-pix="539.10" data-desconto="0" data-promo="0" data-ordem="61">
             <div class="loja-foto">
               <img src="assets/loja/produtos/p061.jpg" alt="Tênis Adidas Duramo Speed 2 Preto" loading="lazy">
             </div>
@@ -2377,7 +2419,7 @@
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
-          <article class="loja-card" data-busca="jaqueta columbia watertight ii masculina preta columbia">
+          <article class="loja-card" data-busca="jaqueta columbia watertight ii masculina preta columbia" data-pix="854.10" data-desconto="0" data-promo="0" data-ordem="62">
             <div class="loja-foto">
               <img src="assets/loja/produtos/p062.jpg" alt="Jaqueta Columbia Watertight II Masculina Preta" loading="lazy">
             </div>
@@ -2388,7 +2430,7 @@
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
-          <article class="loja-card" data-busca="tênis asics gel-nagoya 8 masculino cinza asics">
+          <article class="loja-card" data-busca="tênis asics gel-nagoya 8 masculino cinza asics" data-pix="494.10" data-desconto="0" data-promo="0" data-ordem="63">
             <div class="loja-foto">
               <img src="assets/loja/produtos/p063.jpg" alt="Tênis Asics Gel-Nagoya 8 Masculino Cinza" loading="lazy">
             </div>
@@ -2399,7 +2441,7 @@
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
-          <article class="loja-card" data-busca="chuteira futsal joma top flex jr infantil preta joma">
+          <article class="loja-card" data-busca="chuteira futsal joma top flex jr infantil preta joma" data-pix="296.10" data-desconto="0" data-promo="0" data-ordem="64">
             <div class="loja-foto">
               <img src="assets/loja/produtos/p064.jpg" alt="Chuteira Futsal Joma Top Flex Jr Infantil Preta" loading="lazy">
             </div>
@@ -2410,7 +2452,7 @@
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
-          <article class="loja-card" data-busca="tênis fila racer speedzone feminino azul e rosa fila">
+          <article class="loja-card" data-busca="tênis fila racer speedzone feminino azul e rosa fila" data-pix="539.10" data-desconto="0" data-promo="0" data-ordem="65">
             <div class="loja-foto">
               <img src="assets/loja/produtos/p065.jpg" alt="Tênis Fila Racer Speedzone Feminino Azul e Rosa" loading="lazy">
             </div>
@@ -2421,7 +2463,7 @@
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
-          <article class="loja-card" data-busca="tênis mizuno csd sport feminino branco mizuno">
+          <article class="loja-card" data-busca="tênis mizuno csd sport feminino branco mizuno" data-pix="449.10" data-desconto="0" data-promo="0" data-ordem="66">
             <div class="loja-foto">
               <img src="assets/loja/produtos/p066.jpg" alt="Tênis Mizuno CSD Sport Feminino Branco" loading="lazy">
             </div>
@@ -2432,7 +2474,7 @@
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
-          <article class="loja-card" data-busca="bota salomon x ultra pioneer mid gtx masculina preta salomon">
+          <article class="loja-card" data-busca="bota salomon x ultra pioneer mid gtx masculina preta salomon" data-pix="1349.10" data-desconto="0" data-promo="0" data-ordem="67">
             <div class="loja-foto">
               <img src="assets/loja/produtos/p067.jpg" alt="Bota Salomon X Ultra Pioneer MID GTX Masculina Preta" loading="lazy">
             </div>
@@ -2443,7 +2485,7 @@
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
-          <article class="loja-card" data-busca="tênis puma carina feminino rosa puma">
+          <article class="loja-card" data-busca="tênis puma carina feminino rosa puma" data-pix="386.10" data-desconto="0" data-promo="0" data-ordem="68">
             <div class="loja-foto">
               <img src="assets/loja/produtos/p068.jpg" alt="Tênis Puma Carina Feminino Rosa" loading="lazy">
             </div>
@@ -2454,7 +2496,7 @@
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
-          <article class="loja-card" data-busca="tênis on running cloud 6 masculino preto e branco on running">
+          <article class="loja-card" data-busca="tênis on running cloud 6 masculino preto e branco on running" data-pix="899.10" data-desconto="0" data-promo="0" data-ordem="69">
             <div class="loja-foto">
               <img src="assets/loja/produtos/p069.jpg" alt="Tênis On Running Cloud 6 Masculino Preto e Branco" loading="lazy">
             </div>
@@ -2465,7 +2507,7 @@
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
-          <article class="loja-card" data-busca="tênis new balance 530 cinza new balance">
+          <article class="loja-card" data-busca="tênis new balance 530 cinza new balance" data-pix="674.10" data-desconto="0" data-promo="0" data-ordem="70">
             <div class="loja-foto">
               <img src="assets/loja/produtos/p070.jpg" alt="Tênis New Balance 530 Cinza" loading="lazy">
             </div>
@@ -2476,7 +2518,7 @@
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
-          <article class="loja-card" data-busca="tênis olympikus corre 5 cinza olympikus">
+          <article class="loja-card" data-busca="tênis olympikus corre 5 cinza olympikus" data-pix="539.10" data-desconto="0" data-promo="0" data-ordem="71">
             <div class="loja-foto">
               <img src="assets/loja/produtos/p071.jpg" alt="Tênis Olympikus Corre 5 Cinza" loading="lazy">
             </div>
@@ -2487,7 +2529,7 @@
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
-          <article class="loja-card" data-busca="tênis skechers go walk glide-step 2.0 feminino azul skechers">
+          <article class="loja-card" data-busca="tênis skechers go walk glide-step 2.0 feminino azul skechers" data-pix="539.10" data-desconto="0" data-promo="0" data-ordem="72">
             <div class="loja-foto">
               <img src="assets/loja/produtos/p072.jpg" alt="Tênis Skechers Go Walk Glide-Step 2.0 Feminino Azul" loading="lazy">
             </div>
@@ -2498,7 +2540,7 @@
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
-          <article class="loja-card" data-busca="tênis adidas adizero drive rc masculino preto adidas">
+          <article class="loja-card" data-busca="tênis adidas adizero drive rc masculino preto adidas" data-pix="809.10" data-desconto="0" data-promo="0" data-ordem="73">
             <div class="loja-foto">
               <img src="assets/loja/produtos/p073.jpg" alt="Tênis Adidas Adizero Drive RC Masculino Preto" loading="lazy">
             </div>
@@ -2509,7 +2551,7 @@
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
-          <article class="loja-card" data-busca="tênis columbia crestwood waterproof masculino marrom columbia">
+          <article class="loja-card" data-busca="tênis columbia crestwood waterproof masculino marrom columbia" data-pix="809.10" data-desconto="0" data-promo="0" data-ordem="74">
             <div class="loja-foto">
               <img src="assets/loja/produtos/p074.jpg" alt="Tênis Columbia Crestwood Waterproof Masculino Marrom" loading="lazy">
             </div>
@@ -2520,7 +2562,7 @@
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
-          <article class="loja-card" data-busca="tênis asics gel-kayano 33 masculino branco asics">
+          <article class="loja-card" data-busca="tênis asics gel-kayano 33 masculino branco asics" data-pix="1169.10" data-desconto="0" data-promo="0" data-ordem="75">
             <div class="loja-foto">
               <img src="assets/loja/produtos/p075.jpg" alt="Tênis Asics Gel-Kayano 33 Masculino Branco" loading="lazy">
             </div>
@@ -2531,7 +2573,7 @@
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
-          <article class="loja-card" data-busca="chuteira futsal joma top flex rebound white joma">
+          <article class="loja-card" data-busca="chuteira futsal joma top flex rebound white joma" data-pix="692.10" data-desconto="0" data-promo="0" data-ordem="76">
             <div class="loja-foto">
               <img src="assets/loja/produtos/p076.jpg" alt="Chuteira Futsal Joma Top Flex Rebound White" loading="lazy">
             </div>
@@ -2542,7 +2584,7 @@
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
-          <article class="loja-card" data-busca="tênis fila racer speedzone masculino vermelho fila">
+          <article class="loja-card" data-busca="tênis fila racer speedzone masculino vermelho fila" data-pix="539.10" data-desconto="0" data-promo="0" data-ordem="77">
             <div class="loja-foto">
               <img src="assets/loja/produtos/p077.jpg" alt="Tênis Fila Racer Speedzone Masculino Vermelho" loading="lazy">
             </div>
@@ -2553,7 +2595,7 @@
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
-          <article class="loja-card" data-busca="tênis mizuno neo aura knit masculino azul mizuno">
+          <article class="loja-card" data-busca="tênis mizuno neo aura knit masculino azul mizuno" data-pix="719.10" data-desconto="0" data-promo="0" data-ordem="78">
             <div class="loja-foto">
               <img src="assets/loja/produtos/p078.jpg" alt="Tênis Mizuno Neo Aura Knit Masculino Azul" loading="lazy">
             </div>
@@ -2564,7 +2606,7 @@
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
-          <article class="loja-card" data-busca="bota salomon x ultra 4 mid gtx masculina preta salomon">
+          <article class="loja-card" data-busca="bota salomon x ultra 4 mid gtx masculina preta salomon" data-pix="1664.10" data-desconto="0" data-promo="0" data-ordem="79">
             <div class="loja-foto">
               <img src="assets/loja/produtos/p079.jpg" alt="Bota Salomon X Ultra 4 Mid Gtx Masculina Preta" loading="lazy">
             </div>
@@ -2575,7 +2617,7 @@
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
-          <article class="loja-card" data-busca="tênis puma rebound v6 low masculino preto puma">
+          <article class="loja-card" data-busca="tênis puma rebound v6 low masculino preto puma" data-pix="386.10" data-desconto="0" data-promo="0" data-ordem="80">
             <div class="loja-foto">
               <img src="assets/loja/produtos/p080.jpg" alt="Tênis Puma Rebound V6 Low Masculino Preto" loading="lazy">
             </div>
@@ -2586,7 +2628,7 @@
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
-          <article class="loja-card" data-busca="tênis on running cloud 6 feminino branco on running">
+          <article class="loja-card" data-busca="tênis on running cloud 6 feminino branco on running" data-pix="899.10" data-desconto="0" data-promo="0" data-ordem="81">
             <div class="loja-foto">
               <img src="assets/loja/produtos/p081.jpg" alt="Tênis On Running Cloud 6 Feminino Branco" loading="lazy">
             </div>
@@ -2597,7 +2639,7 @@
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
-          <article class="loja-card" data-busca="tênis new balance 55 feminino rosa new balance">
+          <article class="loja-card" data-busca="tênis new balance 55 feminino rosa new balance" data-pix="296.10" data-desconto="0" data-promo="0" data-ordem="82">
             <div class="loja-foto">
               <img src="assets/loja/produtos/p082.jpg" alt="Tênis New Balance 55 Feminino Rosa" loading="lazy">
             </div>
@@ -2608,7 +2650,7 @@
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
-          <article class="loja-card" data-busca="tênis olympikus corre turbo masculino vermelho olympikus">
+          <article class="loja-card" data-busca="tênis olympikus corre turbo masculino vermelho olympikus" data-pix="629.10" data-desconto="0" data-promo="0" data-ordem="83">
             <div class="loja-foto">
               <img src="assets/loja/produtos/p083.jpg" alt="Tênis Olympikus Corre Turbo Masculino Vermelho" loading="lazy">
             </div>
@@ -2619,7 +2661,7 @@
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
-          <article class="loja-card" data-busca="tênis skechers skech cloud feminino cinza skechers">
+          <article class="loja-card" data-busca="tênis skechers skech cloud feminino cinza skechers" data-pix="359.10" data-desconto="0" data-promo="0" data-ordem="84">
             <div class="loja-foto">
               <img src="assets/loja/produtos/p084.jpg" alt="Tênis Skechers Skech Cloud Feminino Cinza" loading="lazy">
             </div>
@@ -2630,7 +2672,7 @@
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
-          <article class="loja-card" data-busca="tênis adidas advantage base feminino preto adidas">
+          <article class="loja-card" data-busca="tênis adidas advantage base feminino preto adidas" data-pix="269.10" data-desconto="0" data-promo="0" data-ordem="85">
             <div class="loja-foto">
               <img src="assets/loja/produtos/p085.jpg" alt="Tênis Adidas Advantage Base Feminino Preto" loading="lazy">
             </div>
@@ -2641,7 +2683,7 @@
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
-          <article class="loja-card" data-busca="tênis asics novablast 6 masculino verde asics">
+          <article class="loja-card" data-busca="tênis asics novablast 6 masculino verde asics" data-pix="899.10" data-desconto="0" data-promo="0" data-ordem="86">
             <div class="loja-foto">
               <img src="assets/loja/produtos/p086.jpg" alt="Tênis Asics Novablast 6 Masculino Verde" loading="lazy">
             </div>
@@ -2652,7 +2694,7 @@
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
-          <article class="loja-card" data-busca="chuteira futsal joma top flex branca joma">
+          <article class="loja-card" data-busca="chuteira futsal joma top flex branca joma" data-pix="584.10" data-desconto="0" data-promo="0" data-ordem="87">
             <div class="loja-foto">
               <img src="assets/loja/produtos/p087.jpg" alt="Chuteira Futsal Joma Top Flex Branca" loading="lazy">
             </div>
@@ -2663,7 +2705,7 @@
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
-          <article class="loja-card" data-busca="tênis fila racer speedzone feminino preto fila">
+          <article class="loja-card" data-busca="tênis fila racer speedzone feminino preto fila" data-pix="539.10" data-desconto="0" data-promo="0" data-ordem="88">
             <div class="loja-foto">
               <img src="assets/loja/produtos/p088.jpg" alt="Tênis Fila Racer Speedzone Feminino Preto" loading="lazy">
             </div>
@@ -2674,7 +2716,7 @@
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
-          <article class="loja-card" data-busca="tênis mizuno neo zen 2 feminino cinza mizuno">
+          <article class="loja-card" data-busca="tênis mizuno neo zen 2 feminino cinza mizuno" data-pix="899.10" data-desconto="0" data-promo="0" data-ordem="89">
             <div class="loja-foto">
               <img src="assets/loja/produtos/p089.jpg" alt="Tênis Mizuno Neo Zen 2 Feminino Cinza" loading="lazy">
             </div>
@@ -2685,7 +2727,7 @@
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
-          <article class="loja-card" data-busca="bota salomon x ultra 5 mid gtx masculina cinza salomon">
+          <article class="loja-card" data-busca="bota salomon x ultra 5 mid gtx masculina cinza salomon" data-pix="1664.10" data-desconto="0" data-promo="0" data-ordem="90">
             <div class="loja-foto">
               <img src="assets/loja/produtos/p090.jpg" alt="Bota Salomon X Ultra 5 Mid GTX Masculina Cinza" loading="lazy">
             </div>
@@ -2696,7 +2738,7 @@
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
-          <article class="loja-card" data-busca="tênis on running cloud 6 feminino bege on running">
+          <article class="loja-card" data-busca="tênis on running cloud 6 feminino bege on running" data-pix="899.10" data-desconto="0" data-promo="0" data-ordem="91">
             <div class="loja-foto">
               <img src="assets/loja/produtos/p091.jpg" alt="Tênis On Running Cloud 6 Feminino Bege" loading="lazy">
             </div>
@@ -2707,7 +2749,7 @@
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
-          <article class="loja-card" data-busca="tênis new balance 530 rosa new balance">
+          <article class="loja-card" data-busca="tênis new balance 530 rosa new balance" data-pix="674.10" data-desconto="0" data-promo="0" data-ordem="92">
             <div class="loja-foto">
               <img src="assets/loja/produtos/p092.jpg" alt="Tênis New Balance 530 Rosa" loading="lazy">
             </div>
@@ -2718,7 +2760,7 @@
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
-          <article class="loja-card" data-busca="tênis olympikus corre 4 bege olympikus">
+          <article class="loja-card" data-busca="tênis olympikus corre 4 bege olympikus" data-pix="539.10" data-desconto="0" data-promo="0" data-ordem="93">
             <div class="loja-foto">
               <img src="assets/loja/produtos/p093.jpg" alt="Tênis Olympikus Corre 4 Bege" loading="lazy">
             </div>
@@ -2729,7 +2771,7 @@
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
-          <article class="loja-card" data-busca="tênis skechers glide-step pro masculino preto skechers">
+          <article class="loja-card" data-busca="tênis skechers glide-step pro masculino preto skechers" data-pix="539.10" data-desconto="0" data-promo="0" data-ordem="94">
             <div class="loja-foto">
               <img src="assets/loja/produtos/p094.jpg" alt="Tênis Skechers Glide-Step Pro Masculino Preto" loading="lazy">
             </div>
@@ -2740,7 +2782,7 @@
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
-          <article class="loja-card" data-busca="tênis adidas advantage base masculino branco adidas">
+          <article class="loja-card" data-busca="tênis adidas advantage base masculino branco adidas" data-pix="269.10" data-desconto="0" data-promo="0" data-ordem="95">
             <div class="loja-foto">
               <img src="assets/loja/produtos/p095.jpg" alt="Tênis Adidas Advantage Base Masculino Branco" loading="lazy">
             </div>
@@ -2751,7 +2793,7 @@
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
-          <article class="loja-card" data-busca="camiseta columbia basic logo ii branded masculina branca columbia">
+          <article class="loja-card" data-busca="camiseta columbia basic logo ii branded masculina branca columbia" data-pix="206.10" data-desconto="0" data-promo="0" data-ordem="96">
             <div class="loja-foto">
               <img src="assets/loja/produtos/p096.jpg" alt="Camiseta Columbia Basic Logo II Branded Masculina Branca" loading="lazy">
             </div>
@@ -2762,7 +2804,7 @@
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
-          <article class="loja-card" data-busca="tênis asics novablast 6 platinum masculino cinza asics">
+          <article class="loja-card" data-busca="tênis asics novablast 6 platinum masculino cinza asics" data-pix="989.10" data-desconto="0" data-promo="0" data-ordem="97">
             <div class="loja-foto">
               <img src="assets/loja/produtos/p097.jpg" alt="Tênis Asics Novablast 6 Platinum Masculino Cinza" loading="lazy">
             </div>
@@ -2773,7 +2815,7 @@
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
-          <article class="loja-card" data-busca="chuteira futsal joma top flex plus branca joma">
+          <article class="loja-card" data-busca="chuteira futsal joma top flex plus branca joma" data-pix="809.10" data-desconto="0" data-promo="0" data-ordem="98">
             <div class="loja-foto">
               <img src="assets/loja/produtos/p098.jpg" alt="Chuteira Futsal Joma Top Flex Plus Branca" loading="lazy">
             </div>
@@ -2784,7 +2826,7 @@
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
-          <article class="loja-card" data-busca="tênis fila racer t2 xtreme masculino cinza fila">
+          <article class="loja-card" data-busca="tênis fila racer t2 xtreme masculino cinza fila" data-pix="719.10" data-desconto="0" data-promo="0" data-ordem="99">
             <div class="loja-foto">
               <img src="assets/loja/produtos/p099.jpg" alt="Tênis Fila Racer T2 Xtreme Masculino Cinza" loading="lazy">
             </div>
@@ -2795,7 +2837,7 @@
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
-          <article class="loja-card" data-busca="tênis mizuno wave vitality 8 masculino cinza mizuno">
+          <article class="loja-card" data-busca="tênis mizuno wave vitality 8 masculino cinza mizuno" data-pix="494.10" data-desconto="0" data-promo="0" data-ordem="100">
             <div class="loja-foto">
               <img src="assets/loja/produtos/p100.jpg" alt="Tênis Mizuno Wave Vitality 8 Masculino Cinza" loading="lazy">
             </div>
@@ -2806,7 +2848,7 @@
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
-          <article class="loja-card" data-busca="bota salomon quest rove gtx masculino preto salomon">
+          <article class="loja-card" data-busca="bota salomon quest rove gtx masculino preto salomon" data-pix="1529.10" data-desconto="0" data-promo="0" data-ordem="101">
             <div class="loja-foto">
               <img src="assets/loja/produtos/p101.jpg" alt="Bota Salomon Quest Rove GTX Masculino Preto" loading="lazy">
             </div>
@@ -2817,7 +2859,7 @@
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
-          <article class="loja-card" data-busca="tênis on running cloud 6 feminino preto e branco on running">
+          <article class="loja-card" data-busca="tênis on running cloud 6 feminino preto e branco on running" data-pix="899.10" data-desconto="0" data-promo="0" data-ordem="102">
             <div class="loja-foto">
               <img src="assets/loja/produtos/p102.jpg" alt="Tênis On Running Cloud 6 Feminino Preto e Branco" loading="lazy">
             </div>
@@ -2828,7 +2870,7 @@
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
-          <article class="loja-card" data-busca="tênis new balance 530 cinza new balance">
+          <article class="loja-card" data-busca="tênis new balance 530 cinza new balance" data-pix="674.10" data-desconto="0" data-promo="0" data-ordem="103">
             <div class="loja-foto">
               <img src="assets/loja/produtos/p103.jpg" alt="Tênis New Balance 530 Cinza" loading="lazy">
             </div>
@@ -2839,7 +2881,7 @@
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
-          <article class="loja-card" data-busca="tênis olympikus corre 5 preto olympikus">
+          <article class="loja-card" data-busca="tênis olympikus corre 5 preto olympikus" data-pix="539.10" data-desconto="0" data-promo="0" data-ordem="104">
             <div class="loja-foto">
               <img src="assets/loja/produtos/p104.jpg" alt="Tênis Olympikus Corre 5 Preto" loading="lazy">
             </div>
@@ -2850,7 +2892,7 @@
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
-          <article class="loja-card" data-busca="tênis skechers go walk flex hands up masculino cinza skechers">
+          <article class="loja-card" data-busca="tênis skechers go walk flex hands up masculino cinza skechers" data-pix="494.10" data-desconto="0" data-promo="0" data-ordem="105">
             <div class="loja-foto">
               <img src="assets/loja/produtos/p105.jpg" alt="Tênis Skechers Go Walk Flex Hands Up Masculino Cinza" loading="lazy">
             </div>
@@ -2861,7 +2903,7 @@
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
-          <article class="loja-card" data-busca="tênis adidas advantage base masculino branco adidas">
+          <article class="loja-card" data-busca="tênis adidas advantage base masculino branco adidas" data-pix="269.10" data-desconto="0" data-promo="0" data-ordem="106">
             <div class="loja-foto">
               <img src="assets/loja/produtos/p106.jpg" alt="Tênis Adidas Advantage Base Masculino Branco" loading="lazy">
             </div>
@@ -2872,7 +2914,7 @@
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
-          <article class="loja-card" data-busca="camiseta columbia basic logo ii branded masculina preta columbia">
+          <article class="loja-card" data-busca="camiseta columbia basic logo ii branded masculina preta columbia" data-pix="206.10" data-desconto="0" data-promo="0" data-ordem="107">
             <div class="loja-foto">
               <img src="assets/loja/produtos/p107.jpg" alt="Camiseta Columbia Basic Logo II Branded Masculina Preta" loading="lazy">
             </div>
@@ -2883,7 +2925,7 @@
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
-          <article class="loja-card" data-busca="tênis asics novablast 6 feminino bege asics">
+          <article class="loja-card" data-busca="tênis asics novablast 6 feminino bege asics" data-pix="899.10" data-desconto="0" data-promo="0" data-ordem="108">
             <div class="loja-foto">
               <img src="assets/loja/produtos/p108.jpg" alt="Tênis Asics Novablast 6 Feminino Bege" loading="lazy">
             </div>
@@ -2894,7 +2936,7 @@
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
-          <article class="loja-card" data-busca="chuteira futsal joma top flex rebound azul joma">
+          <article class="loja-card" data-busca="chuteira futsal joma top flex rebound azul joma" data-pix="719.10" data-desconto="0" data-promo="0" data-ordem="109">
             <div class="loja-foto">
               <img src="assets/loja/produtos/p109.jpg" alt="Chuteira Futsal Joma Top Flex Rebound Azul" loading="lazy">
             </div>
@@ -2905,7 +2947,7 @@
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
-          <article class="loja-card" data-busca="tênis fila float maxxi 2 masculino vermelho fila">
+          <article class="loja-card" data-busca="tênis fila float maxxi 2 masculino vermelho fila" data-pix="629.10" data-desconto="0" data-promo="0" data-ordem="110">
             <div class="loja-foto">
               <img src="assets/loja/produtos/p110.jpg" alt="Tênis Fila Float Maxxi 2 Masculino Vermelho" loading="lazy">
             </div>
@@ -2916,7 +2958,7 @@
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
-          <article class="loja-card" data-busca="tênis mizuno cool ride 4 masculino branco mizuno">
+          <article class="loja-card" data-busca="tênis mizuno cool ride 4 masculino branco mizuno" data-pix="359.10" data-desconto="0" data-promo="0" data-ordem="111">
             <div class="loja-foto">
               <img src="assets/loja/produtos/p111.jpg" alt="Tênis Mizuno Cool Ride 4 Masculino Branco" loading="lazy">
             </div>
@@ -2927,7 +2969,7 @@
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
-          <article class="loja-card" data-busca="tênis on running cloudsurfer max masculino preto on running">
+          <article class="loja-card" data-busca="tênis on running cloudsurfer max masculino preto on running" data-pix="1259.10" data-desconto="0" data-promo="0" data-ordem="112">
             <div class="loja-foto">
               <img src="assets/loja/produtos/p112.jpg" alt="Tênis On Running Cloudsurfer Max Masculino Preto" loading="lazy">
             </div>
@@ -2938,7 +2980,7 @@
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
-          <article class="loja-card" data-busca="tênis new balance fuelcell rebel v5 masculino verde new balance">
+          <article class="loja-card" data-busca="tênis new balance fuelcell rebel v5 masculino verde new balance" data-pix="989.10" data-desconto="0" data-promo="0" data-ordem="113">
             <div class="loja-foto">
               <img src="assets/loja/produtos/p113.jpg" alt="Tênis New Balance Fuelcell Rebel v5 Masculino Verde" loading="lazy">
             </div>
@@ -2949,7 +2991,7 @@
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
-          <article class="loja-card" data-busca="tênis olympikus corre 5 vanderlei masculino bronze olympikus">
+          <article class="loja-card" data-busca="tênis olympikus corre 5 vanderlei masculino bronze olympikus" data-pix="539.10" data-desconto="0" data-promo="0" data-ordem="114">
             <div class="loja-foto">
               <img src="assets/loja/produtos/p114.jpg" alt="Tênis Olympikus Corre 5 Vanderlei Masculino Bronze" loading="lazy">
             </div>
@@ -2960,7 +3002,7 @@
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
-          <article class="loja-card" data-busca="tênis skechers go run consistent 2.0 feminino branco skechers">
+          <article class="loja-card" data-busca="tênis skechers go run consistent 2.0 feminino branco skechers" data-pix="404.10" data-desconto="0" data-promo="0" data-ordem="115">
             <div class="loja-foto">
               <img src="assets/loja/produtos/p115.jpg" alt="Tênis Skechers Go Run Consistent 2.0 Feminino Branco" loading="lazy">
             </div>
@@ -2971,7 +3013,7 @@
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
-          <article class="loja-card" data-busca="tênis adidas latin run 2 feminino preto adidas">
+          <article class="loja-card" data-busca="tênis adidas latin run 2 feminino preto adidas" data-pix="359.10" data-desconto="0" data-promo="0" data-ordem="116">
             <div class="loja-foto">
               <img src="assets/loja/produtos/p116.jpg" alt="Tênis Adidas Latin Run 2 Feminino Preto" loading="lazy">
             </div>
@@ -2982,7 +3024,7 @@
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
-          <article class="loja-card" data-busca="jaqueta columbia glennaker lake ii rain masculina preta columbia">
+          <article class="loja-card" data-busca="jaqueta columbia glennaker lake ii rain masculina preta columbia" data-pix="539.10" data-desconto="0" data-promo="0" data-ordem="117">
             <div class="loja-foto">
               <img src="assets/loja/produtos/p117.jpg" alt="Jaqueta Columbia Glennaker Lake II Rain Masculina Preta" loading="lazy">
             </div>
@@ -2993,7 +3035,7 @@
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
-          <article class="loja-card" data-busca="tênis asics gel-excite 11 masculino cinza asics">
+          <article class="loja-card" data-busca="tênis asics gel-excite 11 masculino cinza asics" data-pix="449.10" data-desconto="0" data-promo="0" data-ordem="118">
             <div class="loja-foto">
               <img src="assets/loja/produtos/p118.jpg" alt="Tênis Asics Gel-Excite 11 Masculino Cinza" loading="lazy">
             </div>
@@ -3004,7 +3046,7 @@
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
-          <article class="loja-card" data-busca="chuteira futsal joma top flex rebound branca joma">
+          <article class="loja-card" data-busca="chuteira futsal joma top flex rebound branca joma" data-pix="719.10" data-desconto="0" data-promo="0" data-ordem="119">
             <div class="loja-foto">
               <img src="assets/loja/produtos/p119.jpg" alt="Chuteira Futsal Joma Top Flex Rebound Branca" loading="lazy">
             </div>
@@ -3015,7 +3057,7 @@
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
-          <article class="loja-card" data-busca="tênis fila racer carbon 3 masculino branco e azul fila">
+          <article class="loja-card" data-busca="tênis fila racer carbon 3 masculino branco e azul fila" data-pix="1349.10" data-desconto="0" data-promo="0" data-ordem="120">
             <div class="loja-foto">
               <img src="assets/loja/produtos/p120.jpg" alt="Tênis Fila Racer Carbon 3 Masculino Branco e Azul" loading="lazy">
             </div>
@@ -3026,7 +3068,7 @@
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
-          <article class="loja-card" data-busca="tênis mizuno wave legend 5 feminino bege mizuno">
+          <article class="loja-card" data-busca="tênis mizuno wave legend 5 feminino bege mizuno" data-pix="539.10" data-desconto="0" data-promo="0" data-ordem="121">
             <div class="loja-foto">
               <img src="assets/loja/produtos/p121.jpg" alt="Tênis Mizuno Wave Legend 5 Feminino Bege" loading="lazy">
             </div>
@@ -3037,7 +3079,7 @@
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
-          <article class="loja-card" data-busca="tênis on running cloud 6 masculino azul on running">
+          <article class="loja-card" data-busca="tênis on running cloud 6 masculino azul on running" data-pix="899.10" data-desconto="0" data-promo="0" data-ordem="122">
             <div class="loja-foto">
               <img src="assets/loja/produtos/p122.jpg" alt="Tênis On Running Cloud 6 Masculino Azul" loading="lazy">
             </div>
@@ -3048,7 +3090,7 @@
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
-          <article class="loja-card" data-busca="tênis new balance fuelcell supercomp elite v5 masculino branco new balance">
+          <article class="loja-card" data-busca="tênis new balance fuelcell supercomp elite v5 masculino branco new balance" data-pix="2069.10" data-desconto="0" data-promo="0" data-ordem="123">
             <div class="loja-foto">
               <img src="assets/loja/produtos/p123.jpg" alt="Tênis New Balance Fuelcell Supercomp Elite v5 Masculino Branco" loading="lazy">
             </div>
@@ -3059,7 +3101,7 @@
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
-          <article class="loja-card" data-busca="tênis olympikus corre max masculino cinza olympikus">
+          <article class="loja-card" data-busca="tênis olympikus corre max masculino cinza olympikus" data-pix="494.10" data-desconto="0" data-promo="0" data-ordem="124">
             <div class="loja-foto">
               <img src="assets/loja/produtos/p124.jpg" alt="Tênis Olympikus Corre Max Masculino Cinza" loading="lazy">
             </div>
@@ -3070,7 +3112,7 @@
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
-          <article class="loja-card" data-busca="tênis skechers go walk 8 - britt feminino marrom skechers">
+          <article class="loja-card" data-busca="tênis skechers go walk 8 - britt feminino marrom skechers" data-pix="539.10" data-desconto="0" data-promo="0" data-ordem="125">
             <div class="loja-foto">
               <img src="assets/loja/produtos/p125.jpg" alt="Tênis Skechers Go Walk 8 - Britt Feminino Marrom" loading="lazy">
             </div>
@@ -3081,7 +3123,7 @@
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
-          <article class="loja-card" data-busca="tênis adidas adizero drive rc masculino azul adidas">
+          <article class="loja-card" data-busca="tênis adidas adizero drive rc masculino azul adidas" data-pix="809.10" data-desconto="0" data-promo="0" data-ordem="126">
             <div class="loja-foto">
               <img src="assets/loja/produtos/p126.jpg" alt="Tênis Adidas Adizero Drive RC Masculino Azul" loading="lazy">
             </div>
@@ -3092,7 +3134,7 @@
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
-          <article class="loja-card" data-busca="jaqueta columbia glennaker lake ii rain masculina azul columbia">
+          <article class="loja-card" data-busca="jaqueta columbia glennaker lake ii rain masculina azul columbia" data-pix="512.10" data-desconto="0" data-promo="0" data-ordem="127">
             <div class="loja-foto">
               <img src="assets/loja/produtos/p127.jpg" alt="Jaqueta Columbia Glennaker Lake II Rain Masculina Azul" loading="lazy">
             </div>
@@ -3103,7 +3145,7 @@
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
-          <article class="loja-card" data-busca="tênis asics novablast 6 masculino azul asics">
+          <article class="loja-card" data-busca="tênis asics novablast 6 masculino azul asics" data-pix="899.10" data-desconto="0" data-promo="0" data-ordem="128">
             <div class="loja-foto">
               <img src="assets/loja/produtos/p128.jpg" alt="Tênis Asics Novablast 6 Masculino Azul" loading="lazy">
             </div>
@@ -3114,7 +3156,7 @@
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
-          <article class="loja-card" data-busca="chuteira society joma dribling preta joma">
+          <article class="loja-card" data-busca="chuteira society joma dribling preta joma" data-pix="359.10" data-desconto="0" data-promo="0" data-ordem="129">
             <div class="loja-foto">
               <img src="assets/loja/produtos/p129.jpg" alt="Chuteira Society Joma Dribling Preta" loading="lazy">
             </div>
@@ -3125,7 +3167,7 @@
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
-          <article class="loja-card" data-busca="tênis fila float maxxi 2 pro feminino verde fila">
+          <article class="loja-card" data-busca="tênis fila float maxxi 2 pro feminino verde fila" data-pix="809.10" data-desconto="0" data-promo="0" data-ordem="130">
             <div class="loja-foto">
               <img src="assets/loja/produtos/p130.jpg" alt="Tênis Fila Float Maxxi 2 Pro Feminino Verde" loading="lazy">
             </div>
@@ -3136,7 +3178,7 @@
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
-          <article class="loja-card" data-busca="tênis mizuno neo pryzma feminino bege mizuno">
+          <article class="loja-card" data-busca="tênis mizuno neo pryzma feminino bege mizuno" data-pix="539.10" data-desconto="0" data-promo="0" data-ordem="131">
             <div class="loja-foto">
               <img src="assets/loja/produtos/p131.jpg" alt="Tênis Mizuno Neo Pryzma Feminino Bege" loading="lazy">
             </div>
@@ -3147,7 +3189,7 @@
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
-          <article class="loja-card" data-busca="tênis on running the roger advantage masculino preto on running">
+          <article class="loja-card" data-busca="tênis on running the roger advantage masculino preto on running" data-pix="989.10" data-desconto="0" data-promo="0" data-ordem="132">
             <div class="loja-foto">
               <img src="assets/loja/produtos/p132.jpg" alt="Tênis On Running The Roger Advantage Masculino Preto" loading="lazy">
             </div>
@@ -3158,7 +3200,7 @@
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
-          <article class="loja-card" data-busca="tênis new balance fresh foam 520 v9 masculino cinza new balance">
+          <article class="loja-card" data-busca="tênis new balance fresh foam 520 v9 masculino cinza new balance" data-pix="449.10" data-desconto="0" data-promo="0" data-ordem="133">
             <div class="loja-foto">
               <img src="assets/loja/produtos/p133.jpg" alt="Tênis New Balance Fresh Foam 520 v9 Masculino Cinza" loading="lazy">
             </div>
@@ -3169,7 +3211,7 @@
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
-          <article class="loja-card" data-busca="tênis olympikus corre 5 cinza olympikus">
+          <article class="loja-card" data-busca="tênis olympikus corre 5 cinza olympikus" data-pix="539.10" data-desconto="0" data-promo="0" data-ordem="134">
             <div class="loja-foto">
               <img src="assets/loja/produtos/p134.jpg" alt="Tênis Olympikus Corre 5 Cinza" loading="lazy">
             </div>
@@ -3180,7 +3222,7 @@
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
-          <article class="loja-card" data-busca="tênis skechers go run consistent 2.0 feminino preto skechers">
+          <article class="loja-card" data-busca="tênis skechers go run consistent 2.0 feminino preto skechers" data-pix="404.10" data-desconto="0" data-promo="0" data-ordem="135">
             <div class="loja-foto">
               <img src="assets/loja/produtos/p135.jpg" alt="Tênis Skechers Go Run Consistent 2.0 Feminino Preto" loading="lazy">
             </div>
@@ -3191,7 +3233,7 @@
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
-          <article class="loja-card" data-busca="tênis adidas adizero drive rc masculino vermelho adidas">
+          <article class="loja-card" data-busca="tênis adidas adizero drive rc masculino vermelho adidas" data-pix="809.10" data-desconto="0" data-promo="0" data-ordem="136">
             <div class="loja-foto">
               <img src="assets/loja/produtos/p136.jpg" alt="Tênis Adidas Adizero Drive RC Masculino Vermelho" loading="lazy">
             </div>
@@ -3202,7 +3244,7 @@
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
-          <article class="loja-card" data-busca="jaqueta columbia watertight ii masculina azul columbia">
+          <article class="loja-card" data-busca="jaqueta columbia watertight ii masculina azul columbia" data-pix="854.10" data-desconto="0" data-promo="0" data-ordem="137">
             <div class="loja-foto">
               <img src="assets/loja/produtos/p137.jpg" alt="Jaqueta Columbia Watertight II Masculina Azul" loading="lazy">
             </div>
@@ -3213,7 +3255,7 @@
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
-          <article class="loja-card" data-busca="tênis asics gel-excite 11 masculino azul asics">
+          <article class="loja-card" data-busca="tênis asics gel-excite 11 masculino azul asics" data-pix="449.10" data-desconto="0" data-promo="0" data-ordem="138">
             <div class="loja-foto">
               <img src="assets/loja/produtos/p138.jpg" alt="Tênis Asics Gel-Excite 11 Masculino Azul" loading="lazy">
             </div>
@@ -3224,7 +3266,7 @@
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
-          <article class="loja-card" data-busca="tênis joma ace masculino azul joma">
+          <article class="loja-card" data-busca="tênis joma ace masculino azul joma" data-pix="899.10" data-desconto="0" data-promo="0" data-ordem="139">
             <div class="loja-foto">
               <img src="assets/loja/produtos/p139.jpg" alt="Tênis Joma Ace Masculino Azul" loading="lazy">
             </div>
@@ -3235,7 +3277,7 @@
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
-          <article class="loja-card" data-busca="tênis fila float maxxi 2 masculino cinza fila">
+          <article class="loja-card" data-busca="tênis fila float maxxi 2 masculino cinza fila" data-pix="629.10" data-desconto="0" data-promo="0" data-ordem="140">
             <div class="loja-foto">
               <img src="assets/loja/produtos/p140.jpg" alt="Tênis Fila Float Maxxi 2 Masculino Cinza" loading="lazy">
             </div>
@@ -3246,7 +3288,7 @@
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
-          <article class="loja-card" data-busca="tênis mizuno cool ride 4 masculino preto mizuno">
+          <article class="loja-card" data-busca="tênis mizuno cool ride 4 masculino preto mizuno" data-pix="359.10" data-desconto="0" data-promo="0" data-ordem="141">
             <div class="loja-foto">
               <img src="assets/loja/produtos/p141.jpg" alt="Tênis Mizuno Cool Ride 4 Masculino Preto" loading="lazy">
             </div>
@@ -3257,7 +3299,7 @@
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
-          <article class="loja-card" data-busca="tênis on running cloudmonster 3 masculino preto on running">
+          <article class="loja-card" data-busca="tênis on running cloudmonster 3 masculino preto on running" data-pix="1349.10" data-desconto="0" data-promo="0" data-ordem="142">
             <div class="loja-foto">
               <img src="assets/loja/produtos/p142.jpg" alt="Tênis On Running Cloudmonster 3 Masculino Preto" loading="lazy">
             </div>
@@ -3268,7 +3310,7 @@
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
-          <article class="loja-card" data-busca="tênis new balance 550 feminino cinza new balance">
+          <article class="loja-card" data-busca="tênis new balance 550 feminino cinza new balance" data-pix="764.10" data-desconto="0" data-promo="0" data-ordem="143">
             <div class="loja-foto">
               <img src="assets/loja/produtos/p143.jpg" alt="Tênis New Balance 550 Feminino Cinza" loading="lazy">
             </div>
@@ -3279,7 +3321,7 @@
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
-          <article class="loja-card" data-busca="tênis olympikus corre max verde olympikus">
+          <article class="loja-card" data-busca="tênis olympikus corre max verde olympikus" data-pix="494.10" data-desconto="0" data-promo="0" data-ordem="144">
             <div class="loja-foto">
               <img src="assets/loja/produtos/p144.jpg" alt="Tênis Olympikus Corre Max Verde" loading="lazy">
             </div>
@@ -3290,7 +3332,7 @@
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
-          <article class="loja-card" data-busca="tênis skechers glide-step vortex avalin feminino bege skechers">
+          <article class="loja-card" data-busca="tênis skechers glide-step vortex avalin feminino bege skechers" data-pix="431.10" data-desconto="0" data-promo="0" data-ordem="145">
             <div class="loja-foto">
               <img src="assets/loja/produtos/p145.jpg" alt="Tênis Skechers Glide-Step Vortex Avalin Feminino Bege" loading="lazy">
             </div>
@@ -3301,7 +3343,7 @@
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
-          <article class="loja-card" data-busca="tênis adidas litecourt preto adidas">
+          <article class="loja-card" data-busca="tênis adidas litecourt preto adidas" data-pix="359.10" data-desconto="0" data-promo="0" data-ordem="146">
             <div class="loja-foto">
               <img src="assets/loja/produtos/p146.jpg" alt="Tênis Adidas Litecourt Preto" loading="lazy">
             </div>
@@ -3312,7 +3354,7 @@
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
-          <article class="loja-card" data-busca="bota columbia crestwood mid waterproof masculina marrom columbia">
+          <article class="loja-card" data-busca="bota columbia crestwood mid waterproof masculina marrom columbia" data-pix="989.10" data-desconto="0" data-promo="0" data-ordem="147">
             <div class="loja-foto">
               <img src="assets/loja/produtos/p147.jpg" alt="Bota Columbia Crestwood Mid Waterproof Masculina Marrom" loading="lazy">
             </div>
@@ -3323,7 +3365,7 @@
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
-          <article class="loja-card" data-busca="tênis asics gel-challenger 15 clay masculino branco asics">
+          <article class="loja-card" data-busca="tênis asics gel-challenger 15 clay masculino branco asics" data-pix="809.10" data-desconto="0" data-promo="0" data-ordem="148">
             <div class="loja-foto">
               <img src="assets/loja/produtos/p148.jpg" alt="Tênis Asics Gel-Challenger 15 Clay Masculino Branco" loading="lazy">
             </div>
@@ -3334,7 +3376,7 @@
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
-          <article class="loja-card" data-busca="chuteira futsal joma caneta preta joma">
+          <article class="loja-card" data-busca="chuteira futsal joma caneta preta joma" data-pix="404.10" data-desconto="0" data-promo="0" data-ordem="149">
             <div class="loja-foto">
               <img src="assets/loja/produtos/p149.jpg" alt="Chuteira Futsal Joma Caneta Preta" loading="lazy">
             </div>
@@ -3345,7 +3387,7 @@
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
-          <article class="loja-card" data-busca="tênis fila racer carbon feminino azul fila">
+          <article class="loja-card" data-busca="tênis fila racer carbon feminino azul fila" data-pix="809.10" data-desconto="0" data-promo="0" data-ordem="150">
             <div class="loja-foto">
               <img src="assets/loja/produtos/p150.jpg" alt="Tênis Fila Racer Carbon Feminino Azul" loading="lazy">
             </div>
@@ -3356,7 +3398,7 @@
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
-          <article class="loja-card" data-busca="tênis mizuno cool ride 4 feminino rosa mizuno">
+          <article class="loja-card" data-busca="tênis mizuno cool ride 4 feminino rosa mizuno" data-pix="359.10" data-desconto="0" data-promo="0" data-ordem="151">
             <div class="loja-foto">
               <img src="assets/loja/produtos/p151.jpg" alt="Tênis Mizuno Cool Ride 4 Feminino Rosa" loading="lazy">
             </div>
@@ -3367,7 +3409,7 @@
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
-          <article class="loja-card" data-busca="tênis on running cloudmonster 3 masculino branco on running">
+          <article class="loja-card" data-busca="tênis on running cloudmonster 3 masculino branco on running" data-pix="1349.10" data-desconto="0" data-promo="0" data-ordem="152">
             <div class="loja-foto">
               <img src="assets/loja/produtos/p152.jpg" alt="Tênis On Running Cloudmonster 3 Masculino Branco" loading="lazy">
             </div>
@@ -3378,7 +3420,7 @@
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
-          <article class="loja-card" data-busca="tênis new balance 550 feminino bege new balance">
+          <article class="loja-card" data-busca="tênis new balance 550 feminino bege new balance" data-pix="764.10" data-desconto="0" data-promo="0" data-ordem="153">
             <div class="loja-foto">
               <img src="assets/loja/produtos/p153.jpg" alt="Tênis New Balance 550 Feminino Bege" loading="lazy">
             </div>
@@ -3389,7 +3431,7 @@
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
-          <article class="loja-card" data-busca="tênis olympikus corre max masculino preto olympikus">
+          <article class="loja-card" data-busca="tênis olympikus corre max masculino preto olympikus" data-pix="494.10" data-desconto="0" data-promo="0" data-ordem="154">
             <div class="loja-foto">
               <img src="assets/loja/produtos/p154.jpg" alt="Tênis Olympikus Corre Max Masculino Preto" loading="lazy">
             </div>
@@ -3400,7 +3442,7 @@
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
-          <article class="loja-card" data-busca="tênis skechers bobs moda flex feminino bege skechers">
+          <article class="loja-card" data-busca="tênis skechers bobs moda flex feminino bege skechers" data-pix="341.10" data-desconto="0" data-promo="0" data-ordem="155">
             <div class="loja-foto">
               <img src="assets/loja/produtos/p155.jpg" alt="Tênis Skechers Bobs Moda Flex Feminino Bege" loading="lazy">
             </div>
@@ -3411,7 +3453,7 @@
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
-          <article class="loja-card" data-busca="tênis adidas vs pace 2.0 masculino branco adidas">
+          <article class="loja-card" data-busca="tênis adidas vs pace 2.0 masculino branco adidas" data-pix="327.51" data-desconto="0" data-promo="0" data-ordem="156">
             <div class="loja-foto">
               <img src="assets/loja/produtos/p156.jpg" alt="Tênis Adidas VS Pace 2.0 Masculino Branco" loading="lazy">
             </div>
@@ -3422,7 +3464,7 @@
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
-          <article class="loja-card" data-busca="tênis columbia crestwood waterproof masculino preto columbia">
+          <article class="loja-card" data-busca="tênis columbia crestwood waterproof masculino preto columbia" data-pix="809.10" data-desconto="0" data-promo="0" data-ordem="157">
             <div class="loja-foto">
               <img src="assets/loja/produtos/p157.jpg" alt="Tênis Columbia Crestwood Waterproof Masculino Preto" loading="lazy">
             </div>
@@ -3433,7 +3475,7 @@
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
-          <article class="loja-card" data-busca="tênis asics gel-dedicate 9 clay feminino branco asics">
+          <article class="loja-card" data-busca="tênis asics gel-dedicate 9 clay feminino branco asics" data-pix="584.10" data-desconto="0" data-promo="0" data-ordem="158">
             <div class="loja-foto">
               <img src="assets/loja/produtos/p158.jpg" alt="Tênis Asics Gel-Dedicate 9 Clay Feminino Branco" loading="lazy">
             </div>
@@ -3444,7 +3486,7 @@
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
-          <article class="loja-card" data-busca="chuteira futsal joma top flex plus masculino branco joma">
+          <article class="loja-card" data-busca="chuteira futsal joma top flex plus masculino branco joma" data-pix="809.10" data-desconto="0" data-promo="0" data-ordem="159">
             <div class="loja-foto">
               <img src="assets/loja/produtos/p159.jpg" alt="Chuteira Futsal Joma Top Flex Plus Masculino Branco" loading="lazy">
             </div>
@@ -3455,7 +3497,7 @@
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
-          <article class="loja-card" data-busca="tênis fila racer carbon feminino vermelho fila">
+          <article class="loja-card" data-busca="tênis fila racer carbon feminino vermelho fila" data-pix="809.10" data-desconto="0" data-promo="0" data-ordem="160">
             <div class="loja-foto">
               <img src="assets/loja/produtos/p160.jpg" alt="Tênis Fila Racer Carbon Feminino Vermelho" loading="lazy">
             </div>
@@ -3466,7 +3508,7 @@
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
-          <article class="loja-card" data-busca="tênis mizuno hyperwarp pro masculino cinza mizuno">
+          <article class="loja-card" data-busca="tênis mizuno hyperwarp pro masculino cinza mizuno" data-pix="1799.10" data-desconto="0" data-promo="0" data-ordem="161">
             <div class="loja-foto">
               <img src="assets/loja/produtos/p161.jpg" alt="Tênis Mizuno Hyperwarp Pro Masculino Cinza" loading="lazy">
             </div>
@@ -3477,7 +3519,7 @@
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
-          <article class="loja-card" data-busca="tênis on running cloud 6 masculino cinza on running">
+          <article class="loja-card" data-busca="tênis on running cloud 6 masculino cinza on running" data-pix="899.10" data-desconto="0" data-promo="0" data-ordem="162">
             <div class="loja-foto">
               <img src="assets/loja/produtos/p162.jpg" alt="Tênis On Running Cloud 6 Masculino Cinza" loading="lazy">
             </div>
@@ -3488,7 +3530,7 @@
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
-          <article class="loja-card" data-busca="tênis new balance fresh foam 680 v8 masculino cinza new balance">
+          <article class="loja-card" data-busca="tênis new balance fresh foam 680 v8 masculino cinza new balance" data-pix="539.10" data-desconto="0" data-promo="0" data-ordem="163">
             <div class="loja-foto">
               <img src="assets/loja/produtos/p163.jpg" alt="Tênis New Balance Fresh Foam 680 v8 Masculino Cinza" loading="lazy">
             </div>
@@ -3499,7 +3541,7 @@
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
-          <article class="loja-card" data-busca="tênis olympikus corre max cinza olympikus">
+          <article class="loja-card" data-busca="tênis olympikus corre max cinza olympikus" data-pix="494.10" data-desconto="0" data-promo="0" data-ordem="164">
             <div class="loja-foto">
               <img src="assets/loja/produtos/p164.jpg" alt="Tênis Olympikus Corre Max Cinza" loading="lazy">
             </div>
@@ -3510,7 +3552,7 @@
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
-          <article class="loja-card" data-busca="tênis skechers bobs moda flex feminino preto skechers">
+          <article class="loja-card" data-busca="tênis skechers bobs moda flex feminino preto skechers" data-pix="341.10" data-desconto="0" data-promo="0" data-ordem="165">
             <div class="loja-foto">
               <img src="assets/loja/produtos/p165.jpg" alt="Tênis Skechers Bobs Moda Flex Feminino Preto" loading="lazy">
             </div>
@@ -3521,7 +3563,7 @@
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
-          <article class="loja-card" data-busca="bota columbia firecamp masculina preta columbia">
+          <article class="loja-card" data-busca="bota columbia firecamp masculina preta columbia" data-pix="1169.10" data-desconto="0" data-promo="0" data-ordem="166">
             <div class="loja-foto">
               <img src="assets/loja/produtos/p166.jpg" alt="Bota Columbia Firecamp Masculina Preta" loading="lazy">
             </div>
@@ -3532,7 +3574,7 @@
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
-          <article class="loja-card" data-busca="tênis asics novablast 6 masculino bege asics">
+          <article class="loja-card" data-busca="tênis asics novablast 6 masculino bege asics" data-pix="899.10" data-desconto="0" data-promo="0" data-ordem="167">
             <div class="loja-foto">
               <img src="assets/loja/produtos/p167.jpg" alt="Tênis Asics Novablast 6 Masculino Bege" loading="lazy">
             </div>
@@ -3543,7 +3585,7 @@
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
-          <article class="loja-card" data-busca="chuteira society joma top flex preta joma">
+          <article class="loja-card" data-busca="chuteira society joma top flex preta joma" data-pix="584.10" data-desconto="0" data-promo="0" data-ordem="168">
             <div class="loja-foto">
               <img src="assets/loja/produtos/p168.jpg" alt="Chuteira Society Joma Top Flex Preta" loading="lazy">
             </div>
@@ -3554,7 +3596,7 @@
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
-          <article class="loja-card" data-busca="tênis fila racer t2 xtreme masculino laranja fila">
+          <article class="loja-card" data-busca="tênis fila racer t2 xtreme masculino laranja fila" data-pix="719.10" data-desconto="0" data-promo="0" data-ordem="169">
             <div class="loja-foto">
               <img src="assets/loja/produtos/p169.jpg" alt="Tênis Fila Racer T2 Xtreme Masculino Laranja" loading="lazy">
             </div>
@@ -3565,7 +3607,7 @@
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
-          <article class="loja-card" data-busca="tênis mizuno neo vista 3 feminino branco mizuno">
+          <article class="loja-card" data-busca="tênis mizuno neo vista 3 feminino branco mizuno" data-pix="1259.10" data-desconto="0" data-promo="0" data-ordem="170">
             <div class="loja-foto">
               <img src="assets/loja/produtos/p170.jpg" alt="Tênis Mizuno Neo Vista 3 Feminino Branco" loading="lazy">
             </div>
@@ -3576,7 +3618,7 @@
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
-          <article class="loja-card" data-busca="tênis on running cloud 6 masculino branco on running">
+          <article class="loja-card" data-busca="tênis on running cloud 6 masculino branco on running" data-pix="899.10" data-desconto="0" data-promo="0" data-ordem="171">
             <div class="loja-foto">
               <img src="assets/loja/produtos/p171.jpg" alt="Tênis On Running Cloud 6 Masculino Branco" loading="lazy">
             </div>
@@ -3587,7 +3629,7 @@
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
-          <article class="loja-card" data-busca="tênis new balance fuelcell supercomp elite v5 masculino bege new balance">
+          <article class="loja-card" data-busca="tênis new balance fuelcell supercomp elite v5 masculino bege new balance" data-pix="2069.10" data-desconto="0" data-promo="0" data-ordem="172">
             <div class="loja-foto">
               <img src="assets/loja/produtos/p172.jpg" alt="Tênis New Balance Fuelcell Supercomp Elite v5 Masculino Bege" loading="lazy">
             </div>
@@ -3598,7 +3640,7 @@
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
-          <article class="loja-card" data-busca="tênis olympikus corre turbo preto olympikus">
+          <article class="loja-card" data-busca="tênis olympikus corre turbo preto olympikus" data-pix="629.10" data-desconto="0" data-promo="0" data-ordem="173">
             <div class="loja-foto">
               <img src="assets/loja/produtos/p173.jpg" alt="Tênis Olympikus Corre Turbo Preto" loading="lazy">
             </div>
@@ -3609,7 +3651,7 @@
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
-          <article class="loja-card" data-busca="tênis skechers arch fit 2.0 big league feminino cinza skechers">
+          <article class="loja-card" data-busca="tênis skechers arch fit 2.0 big league feminino cinza skechers" data-pix="449.10" data-desconto="0" data-promo="0" data-ordem="174">
             <div class="loja-foto">
               <img src="assets/loja/produtos/p174.jpg" alt="Tênis Skechers Arch Fit 2.0 Big League Feminino Cinza" loading="lazy">
             </div>
@@ -3620,7 +3662,7 @@
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
-          <article class="loja-card" data-busca="bota columbia firecamp masculina cinza columbia">
+          <article class="loja-card" data-busca="bota columbia firecamp masculina cinza columbia" data-pix="1169.10" data-desconto="0" data-promo="0" data-ordem="175">
             <div class="loja-foto">
               <img src="assets/loja/produtos/p175.jpg" alt="Bota Columbia Firecamp Masculina Cinza" loading="lazy">
             </div>
@@ -3631,7 +3673,7 @@
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
-          <article class="loja-card" data-busca="tênis asics gel-dedicate 9 clay masculino azul asics">
+          <article class="loja-card" data-busca="tênis asics gel-dedicate 9 clay masculino azul asics" data-pix="584.10" data-desconto="0" data-promo="0" data-ordem="176">
             <div class="loja-foto">
               <img src="assets/loja/produtos/p176.jpg" alt="Tênis Asics Gel-Dedicate 9 Clay Masculino Azul" loading="lazy">
             </div>
@@ -3642,7 +3684,7 @@
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
-          <article class="loja-card" data-busca="chuteira futsal joma toledo jr infantil azul joma">
+          <article class="loja-card" data-busca="chuteira futsal joma toledo jr infantil azul joma" data-pix="269.10" data-desconto="0" data-promo="0" data-ordem="177">
             <div class="loja-foto">
               <img src="assets/loja/produtos/p177.jpg" alt="Chuteira Futsal Joma Toledo JR Infantil Azul" loading="lazy">
             </div>
@@ -3653,7 +3695,7 @@
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
-          <article class="loja-card" data-busca="tênis fila racer carbon 3 masculino preto fila">
+          <article class="loja-card" data-busca="tênis fila racer carbon 3 masculino preto fila" data-pix="1349.10" data-desconto="0" data-promo="0" data-ordem="178">
             <div class="loja-foto">
               <img src="assets/loja/produtos/p178.jpg" alt="Tênis Fila Racer Carbon 3 Masculino Preto" loading="lazy">
             </div>
@@ -3664,7 +3706,7 @@
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
-          <article class="loja-card" data-busca="tênis mizuno neo pryzma masculino preto mizuno">
+          <article class="loja-card" data-busca="tênis mizuno neo pryzma masculino preto mizuno" data-pix="539.10" data-desconto="0" data-promo="0" data-ordem="179">
             <div class="loja-foto">
               <img src="assets/loja/produtos/p179.jpg" alt="Tênis Mizuno Neo Pryzma Masculino Preto" loading="lazy">
             </div>
@@ -3675,7 +3717,7 @@
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
-          <article class="loja-card" data-busca="tênis on running cloudsurfer max masculino branco on running">
+          <article class="loja-card" data-busca="tênis on running cloudsurfer max masculino branco on running" data-pix="1259.10" data-desconto="0" data-promo="0" data-ordem="180">
             <div class="loja-foto">
               <img src="assets/loja/produtos/p180.jpg" alt="Tênis On Running Cloudsurfer Max Masculino Branco" loading="lazy">
             </div>
@@ -3686,7 +3728,7 @@
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
-          <article class="loja-card" data-busca="tênis new balance 550 feminino bege new balance">
+          <article class="loja-card" data-busca="tênis new balance 550 feminino bege new balance" data-pix="764.10" data-desconto="0" data-promo="0" data-ordem="181">
             <div class="loja-foto">
               <img src="assets/loja/produtos/p181.jpg" alt="Tênis New Balance 550 Feminino Bege" loading="lazy">
             </div>
@@ -3697,7 +3739,7 @@
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
-          <article class="loja-card" data-busca="tênis olympikus corre turbo bege olympikus">
+          <article class="loja-card" data-busca="tênis olympikus corre turbo bege olympikus" data-pix="629.10" data-desconto="0" data-promo="0" data-ordem="182">
             <div class="loja-foto">
               <img src="assets/loja/produtos/p182.jpg" alt="Tênis Olympikus Corre Turbo Bege" loading="lazy">
             </div>
@@ -3708,7 +3750,7 @@
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
-          <article class="loja-card" data-busca="tênis skechers skech cloud perfectly plush feminino preto skechers">
+          <article class="loja-card" data-busca="tênis skechers skech cloud perfectly plush feminino preto skechers" data-pix="539.10" data-desconto="0" data-promo="0" data-ordem="183">
             <div class="loja-foto">
               <img src="assets/loja/produtos/p183.jpg" alt="Tênis Skechers Skech Cloud Perfectly Plush Feminino Preto" loading="lazy">
             </div>
@@ -3719,7 +3761,7 @@
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
-          <article class="loja-card" data-busca="jaqueta columbia glennaker lake ii rain masculina azul columbia">
+          <article class="loja-card" data-busca="jaqueta columbia glennaker lake ii rain masculina azul columbia" data-pix="512.10" data-desconto="0" data-promo="0" data-ordem="184">
             <div class="loja-foto">
               <img src="assets/loja/produtos/p184.jpg" alt="Jaqueta Columbia Glennaker Lake II Rain Masculina Azul" loading="lazy">
             </div>
@@ -3730,7 +3772,7 @@
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
-          <article class="loja-card" data-busca="tênis asics gel-excite 11 masculino preto asics">
+          <article class="loja-card" data-busca="tênis asics gel-excite 11 masculino preto asics" data-pix="449.10" data-desconto="0" data-promo="0" data-ordem="185">
             <div class="loja-foto">
               <img src="assets/loja/produtos/p185.jpg" alt="Tênis Asics Gel-Excite 11 Masculino Preto" loading="lazy">
             </div>
@@ -3741,7 +3783,7 @@
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
-          <article class="loja-card" data-busca="chuteira futsal joma maxima branca joma">
+          <article class="loja-card" data-busca="chuteira futsal joma maxima branca joma" data-pix="296.10" data-desconto="0" data-promo="0" data-ordem="186">
             <div class="loja-foto">
               <img src="assets/loja/produtos/p186.jpg" alt="Chuteira Futsal Joma Maxima Branca" loading="lazy">
             </div>
@@ -3752,7 +3794,7 @@
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
-          <article class="loja-card" data-busca="tênis fila racer carbon 3 feminino preto fila">
+          <article class="loja-card" data-busca="tênis fila racer carbon 3 feminino preto fila" data-pix="1349.10" data-desconto="0" data-promo="0" data-ordem="187">
             <div class="loja-foto">
               <img src="assets/loja/produtos/p187.jpg" alt="Tênis Fila Racer Carbon 3 Feminino Preto" loading="lazy">
             </div>
@@ -3763,7 +3805,7 @@
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
-          <article class="loja-card" data-busca="chuteira society mizuno morelia classic as preta mizuno">
+          <article class="loja-card" data-busca="chuteira society mizuno morelia classic as preta mizuno" data-pix="449.10" data-desconto="0" data-promo="0" data-ordem="188">
             <div class="loja-foto">
               <img src="assets/loja/produtos/p188.jpg" alt="Chuteira Society Mizuno Morelia Classic AS Preta" loading="lazy">
             </div>
@@ -3774,7 +3816,7 @@
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
-          <article class="loja-card" data-busca="tênis on running cloudrunner 3 masculino preto on running">
+          <article class="loja-card" data-busca="tênis on running cloudrunner 3 masculino preto on running" data-pix="899.10" data-desconto="0" data-promo="0" data-ordem="189">
             <div class="loja-foto">
               <img src="assets/loja/produtos/p189.jpg" alt="Tênis On Running Cloudrunner 3 Masculino Preto" loading="lazy">
             </div>
@@ -3785,7 +3827,7 @@
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
-          <article class="loja-card" data-busca="tênis new balance fresh foam x more v6 masculino cinza new balance">
+          <article class="loja-card" data-busca="tênis new balance fresh foam x more v6 masculino cinza new balance" data-pix="989.10" data-desconto="0" data-promo="0" data-ordem="190">
             <div class="loja-foto">
               <img src="assets/loja/produtos/p190.jpg" alt="Tênis New Balance Fresh Foam X More v6 Masculino Cinza" loading="lazy">
             </div>
@@ -3796,7 +3838,7 @@
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
-          <article class="loja-card" data-busca="tênis olympikus corre turbo rosa olympikus">
+          <article class="loja-card" data-busca="tênis olympikus corre turbo rosa olympikus" data-pix="629.10" data-desconto="0" data-promo="0" data-ordem="191">
             <div class="loja-foto">
               <img src="assets/loja/produtos/p191.jpg" alt="Tênis Olympikus Corre Turbo Rosa" loading="lazy">
             </div>
@@ -3807,7 +3849,7 @@
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
-          <article class="loja-card" data-busca="tênis skechers go walk flex grand entry feminino marrom skechers">
+          <article class="loja-card" data-busca="tênis skechers go walk flex grand entry feminino marrom skechers" data-pix="449.10" data-desconto="0" data-promo="0" data-ordem="192">
             <div class="loja-foto">
               <img src="assets/loja/produtos/p192.jpg" alt="Tênis Skechers Go Walk Flex Grand Entry Feminino Marrom" loading="lazy">
             </div>
@@ -3818,7 +3860,7 @@
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
-          <article class="loja-card" data-busca="jaqueta columbia glennaker lake ii rain masculina preta columbia">
+          <article class="loja-card" data-busca="jaqueta columbia glennaker lake ii rain masculina preta columbia" data-pix="539.10" data-desconto="0" data-promo="0" data-ordem="193">
             <div class="loja-foto">
               <img src="assets/loja/produtos/p193.jpg" alt="Jaqueta Columbia Glennaker Lake II Rain Masculina Preta" loading="lazy">
             </div>
@@ -3829,7 +3871,7 @@
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
-          <article class="loja-card" data-busca="tênis asics gel-cumulus 27 masculino cinza asics">
+          <article class="loja-card" data-busca="tênis asics gel-cumulus 27 masculino cinza asics" data-pix="809.10" data-desconto="0" data-promo="0" data-ordem="194">
             <div class="loja-foto">
               <img src="assets/loja/produtos/p194.jpg" alt="Tênis Asics Gel-Cumulus 27 Masculino Cinza" loading="lazy">
             </div>
@@ -3840,7 +3882,7 @@
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
-          <article class="loja-card" data-busca="chuteira futsal joma top flex rebound golden dourada joma">
+          <article class="loja-card" data-busca="chuteira futsal joma top flex rebound golden dourada joma" data-pix="719.10" data-desconto="0" data-promo="0" data-ordem="195">
             <div class="loja-foto">
               <img src="assets/loja/produtos/p195.jpg" alt="Chuteira Futsal Joma Top Flex Rebound Golden Dourada" loading="lazy">
             </div>
@@ -3851,7 +3893,7 @@
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
-          <article class="loja-card" data-busca="tênis mizuno neo aura knit masculino bege mizuno">
+          <article class="loja-card" data-busca="tênis mizuno neo aura knit masculino bege mizuno" data-pix="719.10" data-desconto="0" data-promo="0" data-ordem="196">
             <div class="loja-foto">
               <img src="assets/loja/produtos/p196.jpg" alt="Tênis Mizuno Neo Aura Knit Masculino Bege" loading="lazy">
             </div>
@@ -3862,7 +3904,7 @@
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
-          <article class="loja-card" data-busca="tênis on running the roger advantage masculino branco on running">
+          <article class="loja-card" data-busca="tênis on running the roger advantage masculino branco on running" data-pix="989.10" data-desconto="0" data-promo="0" data-ordem="197">
             <div class="loja-foto">
               <img src="assets/loja/produtos/p197.jpg" alt="Tênis On Running The Roger Advantage Masculino Branco" loading="lazy">
             </div>
@@ -3873,7 +3915,7 @@
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
-          <article class="loja-card" data-busca="tênis new balance 550 masculino bege new balance">
+          <article class="loja-card" data-busca="tênis new balance 550 masculino bege new balance" data-pix="764.10" data-desconto="0" data-promo="0" data-ordem="198">
             <div class="loja-foto">
               <img src="assets/loja/produtos/p198.jpg" alt="Tênis New Balance 550 Masculino Bege" loading="lazy">
             </div>
@@ -3884,7 +3926,7 @@
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
-          <article class="loja-card" data-busca="tênis olympikus corre max 2 verde olympikus">
+          <article class="loja-card" data-busca="tênis olympikus corre max 2 verde olympikus" data-pix="539.10" data-desconto="0" data-promo="0" data-ordem="199">
             <div class="loja-foto">
               <img src="assets/loja/produtos/p199.jpg" alt="Tênis Olympikus Corre Max 2 Verde" loading="lazy">
             </div>
@@ -3895,7 +3937,7 @@
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
-          <article class="loja-card" data-busca="tênis skechers glide-step atlus masculino branco skechers">
+          <article class="loja-card" data-busca="tênis skechers glide-step atlus masculino branco skechers" data-pix="629.10" data-desconto="0" data-promo="0" data-ordem="200">
             <div class="loja-foto">
               <img src="assets/loja/produtos/p200.jpg" alt="Tênis Skechers Glide-Step Atlus Masculino Branco" loading="lazy">
             </div>
@@ -3906,7 +3948,7 @@
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
-          <article class="loja-card" data-busca="jaqueta columbia powder lite ii feminina preta columbia">
+          <article class="loja-card" data-busca="jaqueta columbia powder lite ii feminina preta columbia" data-pix="1439.10" data-desconto="0" data-promo="0" data-ordem="201">
             <div class="loja-foto">
               <img src="assets/loja/produtos/p201.jpg" alt="Jaqueta Columbia Powder Lite II Feminina Preta" loading="lazy">
             </div>
@@ -3917,7 +3959,7 @@
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
-          <article class="loja-card" data-busca="tênis asics sonicblast masculino branco asics">
+          <article class="loja-card" data-busca="tênis asics sonicblast masculino branco asics" data-pix="1259.10" data-desconto="0" data-promo="0" data-ordem="202">
             <div class="loja-foto">
               <img src="assets/loja/produtos/p202.jpg" alt="Tênis Asics Sonicblast Masculino Branco" loading="lazy">
             </div>
@@ -3928,7 +3970,7 @@
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
-          <article class="loja-card" data-busca="chuteira society joma dribling branca joma">
+          <article class="loja-card" data-busca="chuteira society joma dribling branca joma" data-pix="359.10" data-desconto="0" data-promo="0" data-ordem="203">
             <div class="loja-foto">
               <img src="assets/loja/produtos/p203.jpg" alt="Chuteira Society Joma Dribling Branca" loading="lazy">
             </div>
@@ -3939,7 +3981,7 @@
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
-          <article class="loja-card" data-busca="tênis mizuno neo pryzma masculino cinza mizuno">
+          <article class="loja-card" data-busca="tênis mizuno neo pryzma masculino cinza mizuno" data-pix="539.10" data-desconto="0" data-promo="0" data-ordem="204">
             <div class="loja-foto">
               <img src="assets/loja/produtos/p204.jpg" alt="Tênis Mizuno Neo Pryzma Masculino Cinza" loading="lazy">
             </div>
@@ -3950,7 +3992,7 @@
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
-          <article class="loja-card" data-busca="tênis on running cloudrunner 3 feminino branco on running">
+          <article class="loja-card" data-busca="tênis on running cloudrunner 3 feminino branco on running" data-pix="899.10" data-desconto="0" data-promo="0" data-ordem="205">
             <div class="loja-foto">
               <img src="assets/loja/produtos/p205.jpg" alt="Tênis On Running Cloudrunner 3 Feminino Branco" loading="lazy">
             </div>
@@ -3961,7 +4003,7 @@
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
-          <article class="loja-card" data-busca="tênis new balance 530 masculino cinza new balance">
+          <article class="loja-card" data-busca="tênis new balance 530 masculino cinza new balance" data-pix="629.10" data-desconto="0" data-promo="0" data-ordem="206">
             <div class="loja-foto">
               <img src="assets/loja/produtos/p206.jpg" alt="Tênis New Balance 530 Masculino Cinza" loading="lazy">
             </div>
@@ -3972,7 +4014,7 @@
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
-          <article class="loja-card" data-busca="tênis olympikus corre 5 bege olympikus">
+          <article class="loja-card" data-busca="tênis olympikus corre 5 bege olympikus" data-pix="539.10" data-desconto="0" data-promo="0" data-ordem="207">
             <div class="loja-foto">
               <img src="assets/loja/produtos/p207.jpg" alt="Tênis Olympikus Corre 5 Bege" loading="lazy">
             </div>
@@ -3983,7 +4025,7 @@
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
-          <article class="loja-card" data-busca="tênis skechers go walk duro masculino cinza skechers">
+          <article class="loja-card" data-busca="tênis skechers go walk duro masculino cinza skechers" data-pix="584.10" data-desconto="0" data-promo="0" data-ordem="208">
             <div class="loja-foto">
               <img src="assets/loja/produtos/p208.jpg" alt="Tênis Skechers Go Walk Duro Masculino Cinza" loading="lazy">
             </div>
@@ -3994,7 +4036,7 @@
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
-          <article class="loja-card" data-busca="calça columbia endless trail running feminina preta columbia">
+          <article class="loja-card" data-busca="calça columbia endless trail running feminina preta columbia" data-pix="449.91" data-desconto="0" data-promo="0" data-ordem="209">
             <div class="loja-foto">
               <img src="assets/loja/produtos/p209.jpg" alt="Calça Columbia Endless Trail Running Feminina Preta" loading="lazy">
             </div>
@@ -4005,7 +4047,7 @@
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
-          <article class="loja-card" data-busca="tênis asics gel-nagoya 9 feminino roxo asics">
+          <article class="loja-card" data-busca="tênis asics gel-nagoya 9 feminino roxo asics" data-pix="494.10" data-desconto="0" data-promo="0" data-ordem="210">
             <div class="loja-foto">
               <img src="assets/loja/produtos/p210.jpg" alt="Tênis Asics Gel-Nagoya 9 Feminino Roxo" loading="lazy">
             </div>
@@ -4016,7 +4058,7 @@
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
-          <article class="loja-card" data-busca="chuteira society joma dribling laranja joma">
+          <article class="loja-card" data-busca="chuteira society joma dribling laranja joma" data-pix="359.10" data-desconto="0" data-promo="0" data-ordem="211">
             <div class="loja-foto">
               <img src="assets/loja/produtos/p211.jpg" alt="Chuteira Society Joma Dribling Laranja" loading="lazy">
             </div>
@@ -4027,7 +4069,7 @@
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
-          <article class="loja-card" data-busca="tênis mizuno neo pryzma feminino roxo mizuno">
+          <article class="loja-card" data-busca="tênis mizuno neo pryzma feminino roxo mizuno" data-pix="539.10" data-desconto="0" data-promo="0" data-ordem="212">
             <div class="loja-foto">
               <img src="assets/loja/produtos/p212.jpg" alt="Tênis Mizuno Neo Pryzma Feminino Roxo" loading="lazy">
             </div>
@@ -4038,7 +4080,7 @@
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
-          <article class="loja-card" data-busca="tênis on running cloudsurfer max feminino branco on running">
+          <article class="loja-card" data-busca="tênis on running cloudsurfer max feminino branco on running" data-pix="1259.10" data-desconto="0" data-promo="0" data-ordem="213">
             <div class="loja-foto">
               <img src="assets/loja/produtos/p213.jpg" alt="Tênis On Running Cloudsurfer Max Feminino Branco" loading="lazy">
             </div>
@@ -4049,7 +4091,7 @@
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
-          <article class="loja-card" data-busca="tênis new balance 603 feminino bege new balance">
+          <article class="loja-card" data-busca="tênis new balance 603 feminino bege new balance" data-pix="674.10" data-desconto="0" data-promo="0" data-ordem="214">
             <div class="loja-foto">
               <img src="assets/loja/produtos/p214.jpg" alt="Tênis New Balance 603 Feminino Bege" loading="lazy">
             </div>
@@ -4060,7 +4102,7 @@
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
-          <article class="loja-card" data-busca="tênis olympikus corre 5 feminino verde olympikus">
+          <article class="loja-card" data-busca="tênis olympikus corre 5 feminino verde olympikus" data-pix="539.10" data-desconto="0" data-promo="0" data-ordem="215">
             <div class="loja-foto">
               <img src="assets/loja/produtos/p215.jpg" alt="Tênis Olympikus Corre 5 Feminino Verde" loading="lazy">
             </div>
@@ -4071,7 +4113,7 @@
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
-          <article class="loja-card" data-busca="tênis skechers vapor foam feminino rosa skechers">
+          <article class="loja-card" data-busca="tênis skechers vapor foam feminino rosa skechers" data-pix="449.10" data-desconto="0" data-promo="0" data-ordem="216">
             <div class="loja-foto">
               <img src="assets/loja/produtos/p216.jpg" alt="Tênis Skechers Vapor Foam Feminino Rosa" loading="lazy">
             </div>
@@ -4082,7 +4124,7 @@
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
-          <article class="loja-card" data-busca="jaqueta columbia fast trek ii feminina branca columbia">
+          <article class="loja-card" data-busca="jaqueta columbia fast trek ii feminina branca columbia" data-pix="404.91" data-desconto="0" data-promo="0" data-ordem="217">
             <div class="loja-foto">
               <img src="assets/loja/produtos/p217.jpg" alt="Jaqueta Columbia Fast Trek II Feminina Branca" loading="lazy">
             </div>
@@ -4093,7 +4135,7 @@
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
-          <article class="loja-card" data-busca="tênis asics novablast 6 lite-show masculino verde asics">
+          <article class="loja-card" data-busca="tênis asics novablast 6 lite-show masculino verde asics" data-pix="989.10" data-desconto="0" data-promo="0" data-ordem="218">
             <div class="loja-foto">
               <img src="assets/loja/produtos/p218.jpg" alt="Tênis Asics Novablast 6 Lite-Show Masculino Verde" loading="lazy">
             </div>
@@ -4104,7 +4146,7 @@
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
-          <article class="loja-card" data-busca="chuteira society joma maxima preta joma">
+          <article class="loja-card" data-busca="chuteira society joma maxima preta joma" data-pix="296.10" data-desconto="0" data-promo="0" data-ordem="219">
             <div class="loja-foto">
               <img src="assets/loja/produtos/p219.jpg" alt="Chuteira Society Joma Maxima Preta" loading="lazy">
             </div>
@@ -4115,7 +4157,7 @@
               <a class="loja-comprar" href="#">Comprar na Lauri</a>
             </div>
           </article>
-          <article class="loja-card" data-busca="tênis mizuno neo pryzma masculino azul mizuno">
+          <article class="loja-card" data-busca="tênis mizuno neo pryzma masculino azul mizuno" data-pix="539.10" data-desconto="0" data-promo="0" data-ordem="220">
             <div class="loja-foto">
               <img src="assets/loja/produtos/p220.jpg" alt="Tênis Mizuno Neo Pryzma Masculino Azul" loading="lazy">
             </div>
@@ -5676,18 +5718,77 @@
       });
       var busca = document.getElementById('loja-busca-input');
       var contagem = document.getElementById('loja-contagem');
-      if (busca) {
-        busca.addEventListener('input', function () {
-          var termo = busca.value.trim().toLowerCase();
-          var visiveis = 0;
-          loja.querySelectorAll('.loja-card').forEach(function (card) {
-            var mostra = !termo || (card.getAttribute('data-busca') || '').indexOf(termo) !== -1;
-            card.classList.toggle('oculto', !mostra);
-            if (mostra) visiveis++;
+      var grade = loja.querySelector('.loja-produtos');
+      var cards = Array.prototype.slice.call(loja.querySelectorAll('.loja-card'));
+      var botoesFiltro = Array.prototype.slice.call(loja.querySelectorAll('.loja-filtro-btn'));
+      var filtroAtual = 'padrao';
+      function normalizar(txt) {
+        return (txt || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+      }
+      function aplicarLoja() {
+        var termo = busca ? normalizar(busca.value.trim()) : '';
+        var ordenados = cards.slice();
+        if (filtroAtual === 'promocoes') {
+          ordenados.sort(function (a, b) {
+            return (parseFloat(b.getAttribute('data-desconto')) || 0) - (parseFloat(a.getAttribute('data-desconto')) || 0)
+              || (parseFloat(a.getAttribute('data-pix')) || 0) - (parseFloat(b.getAttribute('data-pix')) || 0);
           });
-          if (contagem) contagem.textContent = 'Mostrando ' + visiveis + ' itens';
+        } else if (filtroAtual === 'menor') {
+          ordenados.sort(function (a, b) {
+            return (parseFloat(a.getAttribute('data-pix')) || 0) - (parseFloat(b.getAttribute('data-pix')) || 0);
+          });
+        } else if (filtroAtual === 'maior') {
+          ordenados.sort(function (a, b) {
+            return (parseFloat(b.getAttribute('data-pix')) || 0) - (parseFloat(a.getAttribute('data-pix')) || 0);
+          });
+        } else {
+          ordenados.sort(function (a, b) {
+            return (parseInt(a.getAttribute('data-ordem'), 10) || 0) - (parseInt(b.getAttribute('data-ordem'), 10) || 0);
+          });
+        }
+        var visiveis = 0;
+        ordenados.forEach(function (card) {
+          var mostra = (!termo || normalizar(card.getAttribute('data-busca')).indexOf(termo) !== -1)
+            && (filtroAtual !== 'promocoes' || card.getAttribute('data-promo') === '1');
+          card.classList.toggle('oculto', !mostra);
+          if (mostra) visiveis++;
+          if (grade) grade.appendChild(card);
+        });
+        if (contagem) {
+          contagem.textContent = 'Mostrando ' + visiveis + (visiveis === 1 ? ' item' : ' itens')
+            + (filtroAtual === 'promocoes' ? ' em promoção, maior desconto primeiro' : '');
+        }
+      }
+      if (busca) busca.addEventListener('input', aplicarLoja);
+      var btnFiltrar = document.getElementById('loja-filtrar-btn');
+      var painelFiltrar = document.getElementById('loja-filtrar-painel');
+      var rotuloFiltrar = document.getElementById('loja-filtrar-rotulo');
+      function fecharPainelFiltrar() {
+        if (painelFiltrar) painelFiltrar.hidden = true;
+        if (btnFiltrar) btnFiltrar.setAttribute('aria-expanded', 'false');
+      }
+      if (btnFiltrar && painelFiltrar) {
+        btnFiltrar.addEventListener('click', function () {
+          var abrir = painelFiltrar.hidden;
+          painelFiltrar.hidden = !abrir;
+          btnFiltrar.setAttribute('aria-expanded', abrir ? 'true' : 'false');
         });
       }
+      botoesFiltro.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          filtroAtual = btn.getAttribute('data-filtro') || 'padrao';
+          botoesFiltro.forEach(function (b) {
+            var ativo = b === btn;
+            b.classList.toggle('ativo', ativo);
+            b.setAttribute('aria-pressed', ativo ? 'true' : 'false');
+          });
+          if (rotuloFiltrar) {
+            rotuloFiltrar.textContent = 'Filtrar: ' + (btn.getAttribute('data-rotulo') || 'Todos');
+          }
+          fecharPainelFiltrar();
+          aplicarLoja();
+        });
+      });
     })();
   </script>
 </body>
