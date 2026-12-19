@@ -1,4 +1,4 @@
-const CACHE_NAME = 'bikeinhouse-v10-loja';
+const CACHE_NAME = 'bikeinhouse-v11-loja-200';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
@@ -6,11 +6,10 @@ const ASSETS_TO_CACHE = [
   './privacidade.html',
   './icon-512.png',
   './assets/musica-bikeinhouse.mp3',
-  './assets/loja/logo-bikeinhouse-crop.jpg',
-  './assets/loja/on-cloudmonster-3.jpg',
-  './assets/loja/olympikus-corre-grafeno-3.jpg',
-  './assets/loja/on-cloudsurfer-2.jpg',
-  './assets/loja/camiseta-columbia.jpg'
+  './assets/loja/logo-bikeinhouse-crop.jpg'
+  // Imagens dos 220 produtos (assets/loja/produtos/) NÃO entram no precache
+  // para não pesar a instalação: são cacheadas em runtime, conforme o
+  // cliente rola a loja (handler fetch abaixo).
 ];
 
 self.addEventListener('install', (event) => {
@@ -36,8 +35,10 @@ self.addEventListener('fetch', (event) => {
   event.respondWith(
     fetch(event.request)
       .then((response) => {
-        const copy = response.clone();
-        caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
+        if (response && response.ok) {
+          const copy = response.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
+        }
         return response;
       })
       .catch(() => caches.match(event.request).then((cached) => cached || caches.match('./index.html')))
