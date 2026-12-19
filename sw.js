@@ -1,11 +1,16 @@
-const CACHE_NAME = 'bikeinhouse-v9-selo-ampliar-pequeno';
+const CACHE_NAME = 'bikeinhouse-v10-loja';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
   './manifest.json',
   './privacidade.html',
   './icon-512.png',
-  './assets/musica-bikeinhouse.mp3'
+  './assets/musica-bikeinhouse.mp3',
+  './assets/loja/logo-bikeinhouse-crop.jpg',
+  './assets/loja/on-cloudmonster-3.jpg',
+  './assets/loja/olympikus-corre-grafeno-3.jpg',
+  './assets/loja/on-cloudsurfer-2.jpg',
+  './assets/loja/camiseta-columbia.jpg'
 ];
 
 self.addEventListener('install', (event) => {
